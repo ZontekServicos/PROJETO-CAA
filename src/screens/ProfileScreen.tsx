@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { usePreferences } from '../hooks/usePreferences';
+import { setPreference } from '../services/preferences';
 
 const settingsGroups = [
   {
@@ -16,6 +18,7 @@ const settingsGroups = [
     title: 'Comunicação',
     icon: '🔊',
     items: [
+      { id: 'speak-on-tap', label: 'Falar ao tocar', type: 'toggle' },
       { id: 'auto-read', label: 'Leitura automática', type: 'toggle' },
       { id: 'voice-speed', label: 'Velocidade da voz', type: 'slider' },
       { id: 'volume', label: 'Volume', type: 'slider' },
@@ -55,6 +58,21 @@ export default function ProfileScreen() {
   });
 
   const [activeSection, setActiveSection] = useState<'profile' | 'settings' | 'caregiver'>('profile');
+
+  const prefs = usePreferences();
+
+  // Real, persisted preferences are read/written here; the remaining rows are
+  // still local placeholders for the caregiver area to build on.
+  const isToggleOn = (id: string) =>
+    id === 'speak-on-tap' ? prefs.speakOnTap : Boolean(toggles[id]);
+
+  const handleToggle = (id: string) => {
+    if (id === 'speak-on-tap') {
+      setPreference('speakOnTap', !prefs.speakOnTap);
+      return;
+    }
+    setToggles((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   return (
     <div className="flex flex-col h-full" style={{ background: '#F5F7FF' }}>
@@ -158,14 +176,14 @@ export default function ProfileScreen() {
                       <span className="flex-1 font-600 text-sm" style={{ color: '#374151' }}>{item.label}</span>
                       {item.type === 'toggle' && (
                         <button
-                          onClick={() => setToggles((prev) => ({ ...prev, [item.id]: !prev[item.id] }))}
+                          onClick={() => handleToggle(item.id)}
                           className="relative flex-shrink-0 rounded-full transition-all"
                           style={{
                             width: 48,
                             height: 28,
-                            background: toggles[item.id] ? '#4F6EF7' : '#D1D5DB',
+                            background: isToggleOn(item.id) ? '#4F6EF7' : '#D1D5DB',
                           }}
-                          aria-checked={toggles[item.id]}
+                          aria-checked={isToggleOn(item.id)}
                           role="switch"
                         >
                           <span
@@ -173,7 +191,7 @@ export default function ProfileScreen() {
                             style={{
                               width: 20,
                               height: 20,
-                              left: toggles[item.id] ? 24 : 4,
+                              left: isToggleOn(item.id) ? 24 : 4,
                               boxShadow: '0 1px 4px rgba(0,0,0,0.2)',
                             }}
                           />

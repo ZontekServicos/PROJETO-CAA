@@ -1,7 +1,31 @@
+import type { CAACard } from "../types"
+import { buildPhrase } from "../utils/phrase"
+
+/**
+ * Centralized Text-to-Speech.
+ *
+ * Every component talks to the app through this module instead of touching
+ * `window.speechSynthesis` directly. Two guarantees matter for the CAA flow:
+ *
+ * 1. Audios never overlap. Starting a new utterance always cancels the current
+ *    one first (`stop()` then `speak()`).
+ * 2. Callers can observe `onStart`, `onEnd` and `onError`. `onEnd` fires only on
+ *    a natural completion and is what the FALAR button uses to clear the bar.
+ *    A manual `stop()` (e.g. the user tapping another card) fires nothing.
+ */
+
+export interface SpeakCallbacks {
+  onStart?: () => void
+  onEnd?: () => void
+  onError?: () => void
+}
+
+type SpeakArg = SpeakCallbacks | (() => void)
+
 let rate = 0.9
 let selectedVoice: SpeechSynthesisVoice | null = null
 let activeUtterance: SpeechSynthesisUtterance | null = null
-let activeOnEnd: (() => void) | undefined
+let speaking = false
 
 function getSpeechSynthesis(): SpeechSynthesis | null {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) {
@@ -11,12 +35,21 @@ function getSpeechSynthesis(): SpeechSynthesis | null {
   return window.speechSynthesis
 }
 
+function normalizeCallbacks(arg?: SpeakArg): SpeakCallbacks {
+  if (!arg) return {}
+  if (typeof arg === "function") return { onEnd: arg }
+  return arg
+}
+
+export function isSpeaking(): boolean {
+  return speaking
+}
+
+/** Interrupt whatever is playing. Does not invoke any pending callback. */
 export function stop(): void {
-  const onEnd = activeOnEnd
   activeUtterance = null
-  activeOnEnd = undefined
+  speaking = false
   getSpeechSynthesis()?.cancel()
-  onEnd?.()
 }
 
 export function setRate(nextRate: number): void {
@@ -28,35 +61,58 @@ export function setVoice(voice: SpeechSynthesisVoice | null): void {
   selectedVoice = voice
 }
 
-export function speak(text: string, onEnd?: () => void): boolean {
+export function speak(text: string, arg?: SpeakArg): boolean {
+  const callbacks = normalizeCallbacks(arg)
   const normalizedText = text.trim()
   const synthesis = getSpeechSynthesis()
 
   if (!normalizedText || !synthesis) {
-    onEnd?.()
+    callbacks.onError?.()
     return false
   }
 
+  // Never overlap: drop the current utterance before queuing the next word.
   activeUtterance = null
-  activeOnEnd = undefined
+  speaking = false
   synthesis.cancel()
+
   const utterance = new SpeechSynthesisUtterance(normalizedText)
   utterance.lang = "pt-BR"
   utterance.rate = rate
   utterance.pitch = 1
   if (selectedVoice) utterance.voice = selectedVoice
 
-  const finish = () => {
+  utterance.onstart = () => {
     if (activeUtterance !== utterance) return
-    activeUtterance = null
-    activeOnEnd = undefined
-    onEnd?.()
+    speaking = true
+    callbacks.onStart?.()
   }
 
-  utterance.onend = finish
-  utterance.onerror = finish
+  utterance.onend = () => {
+    if (activeUtterance !== utterance) return
+    activeUtterance = null
+    speaking = false
+    callbacks.onEnd?.()
+  }
+
+  utterance.onerror = () => {
+    if (activeUtterance !== utterance) return
+    activeUtterance = null
+    speaking = false
+    callbacks.onError?.()
+  }
+
   activeUtterance = utterance
-  activeOnEnd = onEnd
   synthesis.speak(utterance)
   return true
+}
+
+/** Speak a single card/word. Interrupts any current speech. */
+export function speakItem(item: { word: string }, arg?: SpeakArg): boolean {
+  return speak(item.word, arg)
+}
+
+/** Speak the whole communication built from the selected cards. */
+export function speakPhrase(items: readonly CAACard[], arg?: SpeakArg): boolean {
+  return speak(buildPhrase(items), arg)
 }

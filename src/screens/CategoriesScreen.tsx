@@ -1,9 +1,9 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { CAACard } from "../types";
 import { categories, categoryCards, basicCards } from "../data/cards";
 import CommunicationCard from "../components/CommunicationCard";
-import { speak } from "../services/speechService";
-import { buildPhrase } from "../utils/phrase";
+import { speak, speakPhrase, stop } from "../services/speechService";
+import { getPreferences } from "../services/preferences";
 
 export default function CategoriesScreen() {
   const [activeCategory, setActiveCategory] = useState<string | null>(
@@ -12,6 +12,9 @@ export default function CategoriesScreen() {
   const [selectedCards, setSelectedCards] = useState<CAACard[]>([]);
   const [search, setSearch] = useState("");
   const [activeSubcategory, setActiveSubcategory] = useState<string>("todos");
+  const [isSpeaking, setIsSpeaking] = useState(false);
+
+  useEffect(() => stop, []);
 
   const currentCat = categories.find(
     (category) => category.id === activeCategory,
@@ -57,15 +60,27 @@ export default function CategoriesScreen() {
 
   const handleCategorySelect = (categoryId: string) => {
     setActiveCategory(categoryId);
-    const nextCategory = categories.find(
-      (category) => category.id === categoryId,
-    );
-    setActiveSubcategory(nextCategory?.subcategories?.[0]?.id ?? "todos");
+    setActiveSubcategory("todos");
     setSearch("");
   };
 
   const handleCardSelect = (card: CAACard) => {
+    stop();
+    setIsSpeaking(false);
     setSelectedCards((prev) => [...prev, card]);
+    if (getPreferences().speakOnTap) speak(card.word);
+  };
+
+  const handleSpeak = () => {
+    if (selectedCards.length === 0 || isSpeaking) return;
+    setIsSpeaking(true);
+    speakPhrase(selectedCards, {
+      onEnd: () => {
+        setIsSpeaking(false);
+        setSelectedCards([]);
+      },
+      onError: () => setIsSpeaking(false),
+    });
   };
 
   if (activeCategory && currentCat) {
@@ -109,11 +124,12 @@ export default function CategoriesScreen() {
 
           {selectedCards.length > 0 && (
             <button
-              onClick={() => speak(buildPhrase(selectedCards))}
+              onClick={handleSpeak}
+              disabled={isSpeaking}
               className="flex items-center gap-1 rounded-xl px-3 py-2 font-700 text-sm text-white"
               style={{ background: "#059669" }}
             >
-              🔊 Falar
+              🔊 {isSpeaking ? "Falando..." : "Falar"}
             </button>
           )}
         </div>

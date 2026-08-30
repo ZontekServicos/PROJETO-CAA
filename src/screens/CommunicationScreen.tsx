@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect, useMemo } from "react";
 import type { CAACard } from "../types";
 import {
   basicCards,
@@ -6,10 +6,11 @@ import {
   categoryCards,
   quickAnswers,
 } from "../data/cards";
+import { getSuggestedIds } from "../data/suggestions";
 import CommunicationCard from "../components/CommunicationCard";
 import PhraseBar from "../components/PhraseBar";
-import { speak } from "../services/speechService";
-import { buildPhrase } from "../utils/phrase";
+import { speak, speakPhrase, stop } from "../services/speechService";
+import { getPreferences } from "../services/preferences";
 
 const communicationCards = Array.from(
   new Map(
@@ -20,6 +21,8 @@ const communicationCards = Array.from(
   ).values(),
 );
 
+const cardsById = new Map(communicationCards.map((card) => [card.id, card]));
+
 const categoryFilters = [
   { id: "principais", label: "Principais" },
   { id: "pessoas", label: "Pessoas" },
@@ -28,6 +31,7 @@ const categoryFilters = [
   { id: "comida", label: "Comida" },
   { id: "banheiro", label: "Banheiro" },
   { id: "lugares", label: "Lugares" },
+  { id: "brinquedos", label: "Brinquedos" },
   { id: "emocoes", label: "Emoções" },
   { id: "saude", label: "Dor / Saúde" },
   { id: "escola", label: "Escola" },
@@ -40,10 +44,14 @@ const categoryFilters = [
 export default function CommunicationScreen() {
   const [selectedCards, setSelectedCards] = useState<CAACard[]>([]);
   const [activeCategory, setActiveCategory] = useState("principais");
-  const [activeSubcategory, setActiveSubcategory] = useState("frases");
+  const [activeSubcategory, setActiveSubcategory] = useState("todos");
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [speakingCardId, setSpeakingCardId] = useState<string | null>(null);
+  const [speakError, setSpeakError] = useState(false);
   const [search, setSearch] = useState("");
-  const [showQuickAnswers, setShowQuickAnswers] = useState(true);
+  const [showQuickAnswers, setShowQuickAnswers] = useState(false);
+
+  useEffect(() => stop, []);
 
   const categoryData =
     categories.find((category) => category.id === activeCategory) ?? null;
@@ -71,38 +79,87 @@ export default function CommunicationScreen() {
     return matchesSearch && matchesSubcategory;
   });
 
+  // Deterministic "next concept" hints. They only highlight — every category
+  // stays reachable regardless of what is suggested.
+  const suggestedCards = useMemo(() => {
+    return getSuggestedIds(selectedCards)
+      .map((id) => cardsById.get(id))
+      .filter((card): card is CAACard => Boolean(card))
+      .slice(0, 8);
+  }, [selectedCards]);
+
+  const suggestedIds = useMemo(
+    () => new Set(suggestedCards.map((card) => card.id)),
+    [suggestedCards],
+  );
+
   const handleCategoryChange = (categoryId: string) => {
     setActiveCategory(categoryId);
-    const nextCategory = categories.find(
-      (category) => category.id === categoryId,
-    );
-    setActiveSubcategory(nextCategory?.subcategories?.[0]?.id ?? "todos");
+    setActiveSubcategory("todos");
     setSearch("");
   };
 
   const handleCardSelect = useCallback((card: CAACard) => {
+    // Any new tap interrupts whatever is playing (no overlapping audio).
+    stop();
+    setIsSpeaking(false);
+    setSpeakError(false);
     setSelectedCards((prev) => [...prev, card]);
+
+    // "Falar ao tocar": speak this single word right away.
+    if (getPreferences().speakOnTap) {
+      setSpeakingCardId(card.id);
+      const clear = () =>
+        setSpeakingCardId((current) => (current === card.id ? null : current));
+      speak(card.word, { onEnd: clear, onError: clear });
+    } else {
+      setSpeakingCardId(null);
+    }
   }, []);
 
-  const handleRemoveLast = useCallback(() => {
-    setSelectedCards((prev) => prev.slice(0, -1));
+  const handleRemove = useCallback((index: number) => {
+    stop();
+    setIsSpeaking(false);
+    setSpeakingCardId(null);
+    setSpeakError(false);
+    setSelectedCards((prev) => prev.filter((_, cardIndex) => cardIndex !== index));
   }, []);
 
   const handleClear = useCallback(() => {
+    stop();
+    setIsSpeaking(false);
+    setSpeakingCardId(null);
+    setSpeakError(false);
     setSelectedCards([]);
   }, []);
 
+  // FALAR: speak the whole communication. Keep the cards visible while it plays
+  // and only clear them once the audio finishes. On error, keep them for retry.
   const handleSpeak = useCallback(() => {
     if (selectedCards.length === 0 || isSpeaking) return;
 
-    const phrase = buildPhrase(selectedCards);
+    setSpeakError(false);
+    setSpeakingCardId(null);
     setIsSpeaking(true);
-    speak(phrase, () => setIsSpeaking(false));
+    speakPhrase(selectedCards, {
+      onEnd: () => {
+        setIsSpeaking(false);
+        setSelectedCards([]);
+      },
+      onError: () => {
+        setIsSpeaking(false);
+        setSpeakError(true);
+      },
+    });
   }, [selectedCards, isSpeaking]);
 
   const handleQuickAnswer = (text: string) => {
+    stop();
     setIsSpeaking(true);
-    speak(`${text}.`, () => setIsSpeaking(false));
+    speak(text, {
+      onEnd: () => setIsSpeaking(false),
+      onError: () => setIsSpeaking(false),
+    });
   };
 
   return (
@@ -141,11 +198,42 @@ export default function CommunicationScreen() {
 
       <PhraseBar
         selectedCards={selectedCards}
-        onRemoveLast={handleRemoveLast}
+        onRemove={handleRemove}
         onClear={handleClear}
         onSpeak={handleSpeak}
         isSpeaking={isSpeaking}
+        error={speakError}
       />
+
+      {suggestedCards.length > 0 && (
+        <div className="bg-white border-b border-gray-100 px-3 py-2.5">
+          <p className="text-xs font-700 mb-2" style={{ color: "#9CA3AF" }}>
+            SUGESTÕES
+          </p>
+          <div
+            className="flex gap-2 overflow-x-auto pb-1"
+            style={{ scrollbarWidth: "none" }}
+          >
+            {suggestedCards.map((card) => (
+              <button
+                key={`suggestion-${card.id}`}
+                onClick={() => handleCardSelect(card)}
+                className="card-press flex-shrink-0 flex items-center gap-1.5 rounded-xl px-3 py-2 border-2 font-700 text-sm"
+                style={{
+                  background: card.bgColor,
+                  color: card.textColor,
+                  borderColor: card.textColor,
+                  minHeight: 44,
+                }}
+                aria-label={`Sugestão: ${card.word}`}
+              >
+                <span style={{ fontSize: 18 }}>{card.emoji}</span>
+                <span>{card.word}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       {showQuickAnswers && (
         <div
@@ -287,6 +375,8 @@ export default function CommunicationScreen() {
                 isSelected={selectedCards.some(
                   (selected) => selected.id === card.id,
                 )}
+                isSpeaking={speakingCardId === card.id}
+                isSuggested={suggestedIds.has(card.id)}
               />
             ))}
           </div>

@@ -307,6 +307,8 @@ export const categoryCards: Record<string, CAACard[]> = {
       ["parque-lugar", "🌳", "Parque", "lazer"],
       ["mercado-lugar", "🛒", "Mercado", "cotidiano"],
       ["banheiro-lugar", "🚻", "Banheiro", "cotidiano"],
+      ["quarto-lugar", "🛏️", "Quarto", "residencia"],
+      ["terapia-lugar", "🧠", "Terapia", "saude"],
     ],
     { bgColor: "#D1FAE5", textColor: "#065F46", borderColor: "#A7F3D0" },
   ),
@@ -671,6 +673,8 @@ export const categoryCards: Record<string, CAACard[]> = {
         ["animado", "🤩", "Animado", "estado"],
         ["com-sono", "🥱", "Com sono", "estado"],
         ["agitado", "🤯", "Agitado", "estado"],
+        ["barulho", "🔊", "Barulho", "sensacoes"],
+        ["silencio", "🤫", "Silêncio", "sensacoes"],
       ],
       { bgColor: "#FCE7F3", textColor: "#831843", borderColor: "#FBCFE8" },
     ),
@@ -738,6 +742,13 @@ export const categoryCards: Record<string, CAACard[]> = {
         ["dor-costas", "🧍", "Dor nas costas", "tronco"],
         ["enjoo", "🤢", "Enjoo", "sintomas"],
         ["cansaco", "😮‍💨", "Cansaço", "sintomas"],
+        ["parte-cabeca", "🧠", "Cabeça", "partes-do-corpo"],
+        ["parte-garganta", "🗣️", "Garganta", "partes-do-corpo"],
+        ["parte-barriga", "🫄", "Barriga", "partes-do-corpo"],
+        ["parte-braco", "💪", "Braço", "partes-do-corpo"],
+        ["parte-mao", "✋", "Mão", "partes-do-corpo"],
+        ["parte-perna", "🦵", "Perna", "partes-do-corpo"],
+        ["parte-pe", "🦶", "Pé", "partes-do-corpo"],
       ],
       { bgColor: "#FEE2E2", textColor: "#991B1B", borderColor: "#FECACA" },
     ),
@@ -866,30 +877,91 @@ export const categoryCards: Record<string, CAACard[]> = {
       { bgColor: "#E0F2FE", textColor: "#0F172A", borderColor: "#BAE6FD" },
     ),
   ],
+  brinquedos: createCards(
+    "brinquedos",
+    [
+      ["brinquedo", "🧸", "Brinquedo", "brinquedos"],
+      ["brinq-bola", "⚽", "Bola", "brinquedos"],
+      ["brinq-boneca", "🪆", "Boneca", "brinquedos"],
+      ["brinq-carrinho", "🚗", "Carrinho", "brinquedos"],
+      ["brinq-blocos", "🧱", "Blocos", "brinquedos"],
+      ["brinq-massinha", "🎨", "Massinha", "brinquedos"],
+      ["brinq-musica", "🎵", "Música", "brinquedos"],
+    ],
+    { bgColor: "#EDE9FE", textColor: "#5B21B6", borderColor: "#DDD6FE" },
+  ),
 }
 
-const principalIds = new Set([
-  "eu",
-  "quero",
-  "nao-quero",
-  "ir",
-  "sair",
-  "sim",
-  "nao",
-  "mais",
-  "parar",
-  "agua",
-  "comida",
-  "banheiro",
-  "ajuda",
-  "dor",
-])
+// Extra core concepts that don't live in any other category.
+const coreExtras: CAACard[] = createCards(
+  "principais",
+  [
+    ["gosto", "❤️", "Gosto", "preferencias"],
+    ["nao-gosto", "💔", "Não gosto", "preferencias"],
+  ],
+  { bgColor: "#FCE7F3", textColor: "#9D174D", borderColor: "#FBCFE8" },
+)
 
+const allDefinedCards: CAACard[] = [
+  ...basicCards,
+  ...Object.values(categoryCards).flat(),
+  ...coreExtras,
+]
+
+// Clone a card from anywhere into the simplified "Principais" board, grouped by
+// a plain-language subcategory. Cloning keeps the source category untouched.
+function coreCard(id: string, subcategory: string): CAACard {
+  const source = allDefinedCards.find((card) => card.id === id)
+  if (!source) {
+    throw new Error(`Cartão principal não encontrado: ${id}`)
+  }
+
+  return {
+    ...source,
+    category: "principais",
+    categoryId: "principais",
+    subcategory,
+    subcategoryId: subcategory,
+  }
+}
+
+// Simplified core board: person, desires, preferences, actions, states and a few
+// quick answers. Kept short on purpose — 1 to 3 cards is the target phrase.
 categoryCards.principais = [
-  ...basicCards.filter((card) => principalIds.has(card.id)),
-  categoryCards.acoes.find((card) => card.id === "esperar"),
-  categoryCards.terapia.find((card) => card.id === "acabou-terapia"),
-].filter((card): card is CAACard => Boolean(card))
+  coreCard("eu", "pessoa"),
+
+  coreCard("quero", "desejos"),
+  coreCard("nao-quero", "desejos"),
+
+  ...coreExtras, // "preferencias": Gosto / Não gosto
+
+  coreCard("comer", "acoes"),
+  coreCard("beber", "acoes"),
+  coreCard("ir", "acoes"),
+  coreCard("sair", "acoes"),
+  coreCard("brincar-acao", "acoes"),
+  coreCard("dormir", "acoes"),
+  coreCard("sentar-acao", "acoes"),
+  coreCard("esperar", "acoes"),
+  coreCard("parar", "acoes"),
+  coreCard("mais", "acoes"),
+
+  coreCard("feliz", "estados"),
+  coreCard("triste", "estados"),
+  coreCard("irritado", "estados"),
+  coreCard("bravo", "estados"),
+  coreCard("cansado", "estados"),
+  coreCard("entediado", "estados"),
+  coreCard("com-medo", "estados"),
+  coreCard("calmo", "estados"),
+  coreCard("dor", "estados"),
+
+  coreCard("sim", "respostas"),
+  coreCard("nao", "respostas"),
+  coreCard("agua", "respostas"),
+  coreCard("banheiro", "respostas"),
+  coreCard("ajuda", "respostas"),
+]
 
 const categoryDefinitions: Category[] = [
   {
@@ -1004,6 +1076,15 @@ const categoryDefinitions: Category[] = [
     cardCount: 5,
   },
   {
+    id: "brinquedos",
+    name: "Brinquedos",
+    emoji: "🧸",
+    bgColor: "#EDE9FE",
+    textColor: "#5B21B6",
+    borderColor: "#DDD6FE",
+    cardCount: 7,
+  },
+  {
     id: "alfabeto",
     name: "Alfabeto",
     emoji: "🔤",
@@ -1040,6 +1121,15 @@ const subcategoryLabels: Record<string, string> = {
   "zero-a-dez": "0–10",
   "onze-a-vinte": "11–20",
   dezenas: "Dezenas",
+  "partes-do-corpo": "Partes do corpo",
+  sensacoes: "Sensações",
+  brinquedos: "Brinquedos",
+  pessoa: "Pessoa",
+  desejos: "Desejos",
+  preferencias: "Preferências",
+  acoes: "Ações",
+  estados: "Estados",
+  respostas: "Respostas",
 }
 
 export const categories: Category[] = categoryDefinitions.map((category) => {
