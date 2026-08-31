@@ -1,4 +1,5 @@
 import type { CAACard } from '../types';
+import { Icon } from '../ui/icons';
 
 interface CommunicationCardProps {
   card: CAACard;
@@ -11,6 +12,16 @@ interface CommunicationCardProps {
   size?: 'normal' | 'small';
 }
 
+/**
+ * A single CAA card: concept pictogram + written word, always together.
+ *
+ * Visual states are deliberately quiet and clearly distinct:
+ *   normal    → clean white surface, hairline border
+ *   pressed   → small scale-down (.press)
+ *   selected  → soft color tint + accent ring + check badge
+ *   suggested → tiny dot hint, nothing more
+ *   speaking  → gentle ring pulse + small audio badge
+ */
 export default function CommunicationCard({
   card,
   onSelect,
@@ -22,55 +33,65 @@ export default function CommunicationCard({
   const isSmall = size === 'small';
   const showSuggestedHint = Boolean(isSuggested) && !isSelected && !isSpeaking;
 
+  const discSize = isSmall ? 40 : 52;
+  const emojiSize = isSmall ? 24 : 30;
+
+  const borderColor = isSelected || isSpeaking ? card.textColor : 'var(--hairline)';
+  const borderWidth = isSelected || isSpeaking ? 2 : 1;
+
   return (
     <button
       onClick={() => onSelect(card)}
       type="button"
       aria-pressed={Boolean(isSelected)}
-      aria-label={`${card.word}${isSpeaking ? ", falando" : ""}`}
-      className={`card-press flex flex-col items-center justify-center rounded-2xl border-2 transition-all relative overflow-hidden${
+      aria-label={`${card.word}${isSpeaking ? ', falando' : ''}`}
+      className={`press relative flex flex-col items-center justify-center overflow-hidden${
         isSpeaking ? ' speaking-glow' : ''
       }${showSuggestedHint ? ' suggested-hint' : ''}`}
       style={{
-        background: isSelected ? card.textColor : card.bgColor,
-        borderColor: isSpeaking
-          ? card.textColor
-          : isSelected
-            ? card.textColor
-            : showSuggestedHint
-              ? card.textColor
-              : card.borderColor,
-        boxShadow: isSelected
-          ? `0 4px 12px ${card.textColor}40`
-          : '0 2px 6px rgba(0,0,0,0.08)',
-        minHeight: isSmall ? 80 : 100,
-        gap: isSmall ? 4 : 6,
-        padding: isSmall ? '8px 4px' : '10px 6px',
+        background: isSelected ? card.bgColor : 'var(--surface)',
+        border: `${borderWidth}px solid ${borderColor}`,
+        borderRadius: 'var(--r-lg)',
+        boxShadow: isSelected ? 'none' : 'var(--shadow-soft)',
+        minHeight: isSmall ? 88 : 108,
+        gap: isSmall ? 6 : 8,
+        padding: isSmall ? '10px 6px' : '12px 8px',
       }}
     >
-      {isSelected && (
+      {isSelected && !isSpeaking && (
         <span
-          className="absolute top-1 right-1 rounded-full flex items-center justify-center text-white"
-          style={{ background: card.textColor, width: 16, height: 16, fontSize: 9 }}
+          className="absolute flex items-center justify-center rounded-full text-white"
+          style={{ top: 6, right: 6, background: card.textColor, width: 18, height: 18 }}
         >
-          ✓
+          <Icon.check size={12} strokeWidth={3} aria-hidden="true" />
         </span>
       )}
       {isSpeaking && (
         <span
-          className="absolute top-1 right-1 rounded-full flex items-center justify-center"
-          style={{ width: 16, height: 16, fontSize: 10 }}
+          className="absolute flex items-center justify-center rounded-full"
+          style={{ top: 6, right: 6, width: 18, height: 18, color: card.textColor }}
           aria-hidden="true"
         >
-          🔊
+          <Icon.speak size={14} strokeWidth={2.4} />
         </span>
       )}
-      <span style={{ fontSize: isSmall ? 26 : 34, lineHeight: 1 }}>{card.emoji}</span>
+
       <span
-        className="font-700 text-center leading-tight"
+        className="flex items-center justify-center rounded-full flex-shrink-0"
         style={{
-          color: isSelected ? '#fff' : card.textColor,
-          fontSize: isSmall ? 11 : 13,
+          width: discSize,
+          height: discSize,
+          background: isSelected ? 'rgba(255,255,255,0.6)' : card.bgColor,
+        }}
+      >
+        <span style={{ fontSize: emojiSize, lineHeight: 1 }}>{card.emoji}</span>
+      </span>
+
+      <span
+        className="text-center leading-tight"
+        style={{
+          color: 'var(--ink)',
+          fontSize: isSmall ? 12 : 13.5,
           fontWeight: 700,
           maxWidth: '100%',
           wordBreak: 'break-word',

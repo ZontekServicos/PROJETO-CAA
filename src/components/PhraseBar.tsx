@@ -1,5 +1,6 @@
 import type { CAACard } from '../types';
 import { buildPhrase } from '../utils/phrase';
+import { Icon } from '../ui/icons';
 
 interface PhraseBarProps {
   selectedCards: CAACard[];
@@ -11,83 +12,123 @@ interface PhraseBarProps {
   error?: boolean;
 }
 
-export default function PhraseBar({ selectedCards, onRemove, onClear, onSpeak, isSpeaking, error }: PhraseBarProps) {
+export default function PhraseBar({
+  selectedCards,
+  onRemove,
+  onClear,
+  onSpeak,
+  isSpeaking,
+  error,
+}: PhraseBarProps) {
   const phrase = buildPhrase(selectedCards);
   const hasCards = selectedCards.length > 0;
 
   return (
-    <div className="flex flex-col gap-2 px-3 pt-3 pb-2 bg-white border-b border-gray-100">
-      {/* Chips row */}
-      <div className="flex items-center gap-1.5 min-h-12 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
+    <div
+      className="flex flex-col gap-2 px-3 pt-2.5 pb-2.5 bg-white"
+      style={{ borderBottom: '1px solid var(--hairline)' }}
+    >
+      {/* Chips row — the communication being built is the visual priority */}
+      <div
+        className="flex items-center gap-2 overflow-x-auto no-scrollbar"
+        style={{ minHeight: 46 }}
+      >
         {hasCards ? (
           selectedCards.map((card, idx) => (
             <button
               key={`${card.id}-${idx}`}
               type="button"
               onClick={() => onRemove(idx)}
-              className="chip-pop flex-shrink-0 flex items-center gap-1 rounded-xl px-2 py-1.5 border"
-              style={{ background: card.bgColor, borderColor: card.borderColor, minHeight: 44 }}
+              className="chip-pop press flex-shrink-0 flex items-center gap-1.5 rounded-xl pl-2 pr-1.5 py-1.5"
+              style={{
+                background: card.bgColor,
+                border: `1px solid ${card.borderColor}`,
+                minHeight: 44,
+              }}
               aria-label={`Remover ${card.word}`}
             >
               <span style={{ fontSize: 18 }}>{card.emoji}</span>
-              <span className="font-700 text-sm" style={{ color: card.textColor }}>
+              <span className="text-sm" style={{ color: 'var(--ink)', fontWeight: 700 }}>
                 {card.word}
               </span>
-              <span aria-hidden="true" className="font-800" style={{ color: card.textColor }}>×</span>
+              <span
+                className="flex items-center justify-center rounded-full"
+                style={{ width: 18, height: 18, background: 'rgba(255,255,255,0.55)', color: card.textColor }}
+                aria-hidden="true"
+              >
+                <Icon.close size={12} strokeWidth={3} />
+              </span>
             </button>
           ))
         ) : (
-          <p className="text-sm text-gray-400 font-500 italic px-1">
-            Toque nos cartões para montar uma frase...
+          <p className="text-sm px-1" style={{ color: 'var(--ink-faint)', fontWeight: 600 }}>
+            Escolha uma opção
           </p>
         )}
       </div>
 
       {error && hasCards && (
-        <p role="alert" className="text-xs font-700 px-1" style={{ color: '#991B1B' }}>
+        <p role="alert" className="text-xs px-1" style={{ color: '#B42318', fontWeight: 700 }}>
           Não foi possível falar agora. Toque em FALAR para tentar de novo.
         </p>
       )}
 
-      {/* Action buttons */}
+      {/* Action row — FALAR sits right next to the phrase, large and obvious */}
       <div className="flex items-center gap-2">
         <button
+          type="button"
           onClick={() => onRemove(selectedCards.length - 1)}
           disabled={!hasCards}
-          className="flex items-center gap-1 rounded-xl px-3 py-2 text-sm font-700 transition-opacity"
-          style={{ background: '#FEF3C7', color: '#92400E', opacity: hasCards ? 1 : 0.4 }}
+          className="press flex items-center justify-center rounded-xl"
+          style={{
+            width: 46,
+            height: 46,
+            background: '#F1F3F8',
+            color: 'var(--ink-soft)',
+            opacity: hasCards ? 1 : 0.4,
+          }}
           aria-label="Apagar último cartão"
         >
-          <span>⌫</span>
-          <span className="hidden sm:inline">Apagar</span>
+          <Icon.erase size={20} strokeWidth={2} aria-hidden="true" />
         </button>
 
         <button
+          type="button"
           onClick={onClear}
           disabled={!hasCards}
-          className="flex items-center gap-1 rounded-xl px-3 py-2 text-sm font-700 transition-opacity"
-          style={{ background: '#FEE2E2', color: '#991B1B', opacity: hasCards ? 1 : 0.4 }}
-          aria-label="Limpar frase"
+          className="press flex items-center justify-center rounded-xl"
+          style={{
+            width: 46,
+            height: 46,
+            background: '#F1F3F8',
+            color: 'var(--ink-soft)',
+            opacity: hasCards ? 1 : 0.4,
+          }}
+          aria-label="Limpar tudo"
         >
-          <span>✕</span>
-          <span className="hidden sm:inline">Limpar</span>
+          <Icon.clear size={19} strokeWidth={2} aria-hidden="true" />
         </button>
 
         <button
+          type="button"
           onClick={onSpeak}
           disabled={!hasCards || isSpeaking}
-          className={`flex-1 flex items-center justify-center gap-2 rounded-xl py-2.5 font-800 text-white transition-all ${hasCards && !isSpeaking ? 'speak-pulse' : ''}`}
+          className={`flex-1 flex items-center justify-center gap-2 rounded-xl font-800 text-white press ${
+            isSpeaking ? 'speak-pulse' : ''
+          }`}
           style={{
-            background: hasCards ? (isSpeaking ? '#047857' : '#059669') : '#D1D5DB',
+            minHeight: 46,
+            background: hasCards ? (isSpeaking ? 'var(--color-speak-dark)' : 'var(--color-speak)') : '#CBD5E1',
             fontSize: 15,
-            boxShadow: hasCards ? '0 4px 12px rgba(5,150,105,0.4)' : 'none',
+            letterSpacing: 0.3,
+            boxShadow: hasCards && !isSpeaking ? '0 4px 14px rgba(5,150,105,0.28)' : 'none',
             cursor: hasCards && !isSpeaking ? 'pointer' : 'not-allowed',
           }}
-          aria-label={`Falar: ${phrase}`}
+          aria-label={hasCards ? `Falar: ${phrase}` : 'Falar'}
           aria-live="polite"
         >
-          <span style={{ fontSize: 20 }}>{isSpeaking ? '🔊' : '🔊'}</span>
-          {isSpeaking ? 'Falando...' : 'FALAR'}
+          <Icon.speak size={20} strokeWidth={2.4} aria-hidden="true" />
+          {isSpeaking ? 'Falando…' : 'FALAR'}
         </button>
       </div>
     </div>

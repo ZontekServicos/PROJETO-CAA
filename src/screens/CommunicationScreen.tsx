@@ -11,6 +11,7 @@ import CommunicationCard from "../components/CommunicationCard";
 import PhraseBar from "../components/PhraseBar";
 import { speak, speakPhrase, stop } from "../services/speechService";
 import { getPreferences } from "../services/preferences";
+import { Icon, categoryIcon } from "../ui/icons";
 
 const communicationCards = Array.from(
   new Map(
@@ -46,9 +47,11 @@ export default function CommunicationScreen() {
   const [activeCategory, setActiveCategory] = useState("principais");
   const [activeSubcategory, setActiveSubcategory] = useState("todos");
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [isQuickAnswerSpeaking, setIsQuickAnswerSpeaking] = useState(false);
   const [speakingCardId, setSpeakingCardId] = useState<string | null>(null);
   const [speakError, setSpeakError] = useState(false);
   const [search, setSearch] = useState("");
+  const [showSearch, setShowSearch] = useState(false);
   const [showQuickAnswers, setShowQuickAnswers] = useState(false);
 
   useEffect(() => stop, []);
@@ -58,14 +61,13 @@ export default function CommunicationScreen() {
 
   const subcategories = categoryData?.subcategories?.length
     ? [
-        { id: "todos", name: "Todos", emoji: "📚" },
+        { id: "todos", name: "Todos" },
         ...categoryData.subcategories.map((subcategory) => ({
           id: subcategory.id,
           name: subcategory.name,
-          emoji: subcategory.emoji,
         })),
       ]
-    : [{ id: "todos", name: "Todos", emoji: "📚" }];
+    : [];
 
   const visibleCards =
     categoryData?.subcategories?.flatMap((subcategory) => subcategory.items) ??
@@ -103,6 +105,7 @@ export default function CommunicationScreen() {
     // Any new tap interrupts whatever is playing (no overlapping audio).
     stop();
     setIsSpeaking(false);
+    setIsQuickAnswerSpeaking(false);
     setSpeakError(false);
     setSelectedCards((prev) => [...prev, card]);
 
@@ -155,45 +158,62 @@ export default function CommunicationScreen() {
 
   const handleQuickAnswer = (text: string) => {
     stop();
-    setIsSpeaking(true);
+    setIsSpeaking(false);
+    setSpeakingCardId(null);
+    setIsQuickAnswerSpeaking(true);
     speak(text, {
-      onEnd: () => setIsSpeaking(false),
-      onError: () => setIsSpeaking(false),
+      onEnd: () => setIsQuickAnswerSpeaking(false),
+      onError: () => setIsQuickAnswerSpeaking(false),
     });
   };
 
+  const headerBtn = (active: boolean) => ({
+    background: active ? "var(--color-primary)" : "#F1F3F8",
+    color: active ? "#fff" : "var(--ink-soft)",
+  });
+
   return (
-    <div className="flex flex-col h-full" style={{ background: "#F5F7FF" }}>
-      <div className="flex items-center justify-between px-4 pt-4 pb-2 bg-white border-b border-gray-100">
-        <div className="flex items-center gap-3">
+    <div className="flex flex-col h-full" style={{ background: "var(--surface-sunken)" }}>
+      {/* Header — kept quiet so it never competes with the communication */}
+      <div
+        className="flex items-center justify-between px-4 py-3 bg-white"
+        style={{ borderBottom: "1px solid var(--hairline)" }}
+      >
+        <div className="flex items-center gap-2.5">
           <div
             className="flex items-center justify-center rounded-full"
-            style={{ width: 40, height: 40, background: "#EEF1FE" }}
+            style={{ width: 36, height: 36, background: "#EEF1FE" }}
           >
-            <span style={{ fontSize: 22 }}>🧑</span>
+            <span style={{ fontSize: 20 }}>🧑</span>
           </div>
-          <div>
-            <p className="text-xs font-600" style={{ color: "#9CA3AF" }}>
-              Olá!
-            </p>
-            <p className="font-800 text-sm" style={{ color: "#1E1E2E" }}>
-              Comunicação
-            </p>
-          </div>
+          <p className="font-800" style={{ color: "var(--ink)", fontSize: 15 }}>
+            Comunicação
+          </p>
         </div>
 
-        <button
-          onClick={() => setShowQuickAnswers((prev) => !prev)}
-          className="flex items-center justify-center rounded-xl text-sm font-700 px-3 py-2 transition-colors"
-          style={{
-            background: showQuickAnswers ? "#4F6EF7" : "#EEF1FE",
-            color: showQuickAnswers ? "white" : "#4F6EF7",
-          }}
-          aria-expanded={showQuickAnswers}
-          aria-controls="quick-answers"
-        >
-          ⚡ Rápido
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setShowSearch((prev) => !prev)}
+            className="press flex items-center justify-center rounded-xl"
+            style={{ width: 40, height: 40, ...headerBtn(showSearch) }}
+            aria-pressed={showSearch}
+            aria-label="Buscar cartões"
+          >
+            <Icon.search size={19} strokeWidth={2} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowQuickAnswers((prev) => !prev)}
+            className="press flex items-center gap-1.5 rounded-xl px-3"
+            style={{ height: 40, fontSize: 13, fontWeight: 700, ...headerBtn(showQuickAnswers) }}
+            aria-expanded={showQuickAnswers}
+            aria-controls="quick-answers"
+          >
+            <Icon.quick size={16} strokeWidth={2.2} aria-hidden="true" />
+            Rápido
+          </button>
+        </div>
       </div>
 
       <PhraseBar
@@ -205,29 +225,68 @@ export default function CommunicationScreen() {
         error={speakError}
       />
 
-      {suggestedCards.length > 0 && (
-        <div className="bg-white border-b border-gray-100 px-3 py-2.5">
-          <p className="text-xs font-700 mb-2" style={{ color: "#9CA3AF" }}>
-            SUGESTÕES
-          </p>
+      {showSearch && (
+        <div
+          className="px-3 py-2 bg-white"
+          style={{ borderBottom: "1px solid var(--hairline)" }}
+        >
           <div
-            className="flex gap-2 overflow-x-auto pb-1"
-            style={{ scrollbarWidth: "none" }}
+            className="flex items-center gap-2 rounded-xl px-3"
+            style={{ background: "var(--surface-sunken)", border: "1px solid var(--hairline)", height: 44 }}
           >
+            <Icon.search size={17} strokeWidth={2} style={{ color: "var(--ink-faint)" }} aria-hidden="true" />
+            <input
+              type="text"
+              value={search}
+              autoFocus
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="O que você quer dizer?"
+              className="flex-1 bg-transparent outline-none text-sm"
+              style={{ color: "var(--ink)", fontWeight: 500 }}
+              aria-label="Buscar cartões de comunicação"
+            />
+            {search && (
+              <button
+                type="button"
+                onClick={() => setSearch("")}
+                className="flex items-center justify-center"
+                style={{ color: "var(--ink-faint)" }}
+                aria-label="Limpar busca"
+              >
+                <Icon.close size={16} strokeWidth={2.4} aria-hidden="true" />
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {suggestedCards.length > 0 && (
+        <div
+          className="bg-white px-3 py-2.5"
+          style={{ borderBottom: "1px solid var(--hairline)" }}
+        >
+          <div className="flex items-center gap-1.5 mb-2" style={{ color: "var(--ink-faint)" }}>
+            <Icon.suggestions size={13} strokeWidth={2.4} aria-hidden="true" />
+            <span style={{ fontSize: 12, fontWeight: 700 }}>Sugestões</span>
+          </div>
+          <div className="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
             {suggestedCards.map((card) => (
               <button
                 key={`suggestion-${card.id}`}
+                type="button"
                 onClick={() => handleCardSelect(card)}
-                className="card-press flex-shrink-0 flex items-center gap-1.5 rounded-xl px-3 py-2 border-2 font-700 text-sm"
+                className="press flex-shrink-0 flex items-center gap-1.5 rounded-xl px-2.5"
                 style={{
-                  background: card.bgColor,
-                  color: card.textColor,
-                  borderColor: card.textColor,
-                  minHeight: 44,
+                  background: "var(--surface)",
+                  border: `1px solid ${card.borderColor}`,
+                  color: "var(--ink)",
+                  fontSize: 13,
+                  fontWeight: 700,
+                  minHeight: 40,
                 }}
                 aria-label={`Sugestão: ${card.word}`}
               >
-                <span style={{ fontSize: 18 }}>{card.emoji}</span>
+                <span style={{ fontSize: 16 }}>{card.emoji}</span>
                 <span>{card.word}</span>
               </button>
             ))}
@@ -238,24 +297,31 @@ export default function CommunicationScreen() {
       {showQuickAnswers && (
         <div
           id="quick-answers"
-          className="bg-white border-b border-gray-100 px-3 py-3"
+          className="bg-white px-3 py-3"
+          style={{ borderBottom: "1px solid var(--hairline)" }}
         >
-          <p className="text-xs font-700 mb-2" style={{ color: "#9CA3AF" }}>
-            FRASES RÁPIDAS
+          <p className="mb-2" style={{ color: "var(--ink-faint)", fontSize: 12, fontWeight: 700 }}>
+            Frases rápidas
           </p>
           <div className="flex flex-wrap gap-2">
             {quickAnswers.map((qa) => (
               <button
                 key={qa.id}
+                type="button"
                 onClick={() => handleQuickAnswer(qa.text)}
-                className="card-press flex items-center gap-1.5 rounded-xl px-3 py-2 font-700 text-sm border"
+                disabled={isQuickAnswerSpeaking}
+                className="press flex items-center gap-1.5 rounded-xl px-3"
                 style={{
-                  background: qa.bg,
-                  color: qa.color,
-                  borderColor: qa.bg,
+                  background: "var(--surface)",
+                  border: "1px solid var(--hairline)",
+                  color: "var(--ink)",
+                  fontSize: 13,
+                  fontWeight: 700,
+                  minHeight: 40,
+                  opacity: isQuickAnswerSpeaking ? 0.65 : 1,
                 }}
               >
-                <span>{qa.emoji}</span>
+                <span style={{ fontSize: 15 }}>{qa.emoji}</span>
                 <span>{qa.text}</span>
               </button>
             ))}
@@ -263,108 +329,77 @@ export default function CommunicationScreen() {
         </div>
       )}
 
-      <div className="px-3 py-2 bg-white border-b border-gray-100">
-        <div
-          className="flex items-center gap-2 rounded-xl px-3 py-2.5 border"
-          style={{ background: "#F5F7FF", borderColor: "#E2E8F0" }}
-        >
-          <span style={{ fontSize: 18, opacity: 0.5 }}>🔍</span>
-          <input
-            type="text"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="O que você quer dizer?"
-            className="flex-1 bg-transparent outline-none font-500 text-sm"
-            style={{ color: "#1E1E2E" }}
-            aria-label="Buscar cartões de comunicação"
-          />
-          {search && (
-            <button
-              onClick={() => setSearch("")}
-              className="text-gray-400 font-700"
-              aria-label="Limpar busca"
-            >
-              ✕
-            </button>
-          )}
-        </div>
-      </div>
-
+      {/* Secondary navigation: categories, then subcategories (lighter) */}
       <div
-        className="flex gap-2 px-3 py-2 overflow-x-auto bg-white border-b border-gray-100"
-        style={{ scrollbarWidth: "none" }}
+        className="flex gap-2 px-3 py-2 overflow-x-auto no-scrollbar bg-white"
+        style={{ borderBottom: subcategories.length ? "none" : "1px solid var(--hairline)" }}
       >
         {categoryFilters.map((cat) => {
           const isActive = cat.id === activeCategory;
+          const CatIcon = categoryIcon(cat.id);
           return (
             <button
               key={cat.id}
+              type="button"
               onClick={() => handleCategoryChange(cat.id)}
-              className="flex-shrink-0 rounded-xl px-3 py-1.5 text-sm font-700 transition-colors"
+              className="press flex-shrink-0 flex items-center gap-1.5 rounded-xl px-3"
               style={{
-                background: isActive ? "#4F6EF7" : "#EEF1FE",
-                color: isActive ? "white" : "#4F6EF7",
                 minHeight: 44,
+                fontSize: 13,
+                fontWeight: 700,
+                background: isActive ? "var(--color-primary)" : "var(--surface)",
+                color: isActive ? "#fff" : "var(--ink-soft)",
+                border: isActive ? "1px solid var(--color-primary)" : "1px solid var(--hairline)",
               }}
               aria-pressed={isActive}
             >
+              <CatIcon size={15} strokeWidth={2.2} aria-hidden="true" />
               {cat.label}
             </button>
           );
         })}
       </div>
 
-      {categoryData && (
-        <div className="bg-white border-b border-gray-100 px-3 py-3">
-          <div className="flex items-center gap-2 mb-3">
-            <span style={{ fontSize: 24 }}>{categoryData.emoji}</span>
-            <div>
-              <p className="text-xs font-700" style={{ color: "#9CA3AF" }}>
-                Categoria
-              </p>
-              <p className="font-800 text-sm" style={{ color: "#1E1E2E" }}>
-                {categoryData.name}
-              </p>
-            </div>
-          </div>
-
-          <div
-            className="flex gap-2 overflow-x-auto pb-1"
-            style={{ scrollbarWidth: "none" }}
-          >
-            {subcategories.map((subcategory) => {
-              const isActive = activeSubcategory === subcategory.id;
-              return (
-                <button
-                  key={subcategory.id}
-                  onClick={() => setActiveSubcategory(subcategory.id)}
-                  className="flex-shrink-0 rounded-xl px-3 py-1.5 text-xs font-700"
-                  style={{
-                    background: isActive ? "#4F6EF7" : "#EEF1FE",
-                    color: isActive ? "white" : "#4F6EF7",
-                    minHeight: 44,
-                  }}
-                  aria-pressed={isActive}
-                >
-                  {subcategory.emoji} {subcategory.name}
-                </button>
-              );
-            })}
-          </div>
+      {subcategories.length > 0 && (
+        <div
+          className="flex gap-1.5 px-3 pb-2 pt-0.5 overflow-x-auto no-scrollbar bg-white"
+          style={{ borderBottom: "1px solid var(--hairline)" }}
+        >
+          {subcategories.map((subcategory) => {
+            const isActive = activeSubcategory === subcategory.id;
+            return (
+              <button
+                key={subcategory.id}
+                type="button"
+                onClick={() => setActiveSubcategory(subcategory.id)}
+                className="press flex-shrink-0 rounded-full px-3"
+                style={{
+                  minHeight: 40,
+                  fontSize: 12.5,
+                  fontWeight: 700,
+                  background: isActive ? "var(--color-primary-light)" : "transparent",
+                  color: isActive ? "var(--color-primary-dark)" : "var(--ink-faint)",
+                }}
+                aria-pressed={isActive}
+              >
+                {subcategory.name}
+              </button>
+            );
+          })}
         </div>
       )}
 
       <div className="flex-1 overflow-y-auto p-3">
         {filtered.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-16 gap-3">
-            <span style={{ fontSize: 48 }}>🔍</span>
-            <p className="font-600 text-center" style={{ color: "#9CA3AF" }}>
-              Nenhum cartão encontrado nesta categoria
+          <div className="flex flex-col items-center justify-center py-16 gap-3" style={{ color: "var(--ink-faint)" }}>
+            <Icon.search size={40} strokeWidth={1.6} aria-hidden="true" />
+            <p className="text-center" style={{ fontWeight: 600 }}>
+              Nenhum cartão encontrado
             </p>
           </div>
         ) : (
           <div
-            className="grid gap-2.5"
+            className="grid gap-2"
             style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}
           >
             {filtered.map((card) => (
