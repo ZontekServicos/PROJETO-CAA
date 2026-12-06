@@ -1,0 +1,158 @@
+{
+  "id": "escola",
+  "name": "Escola",
+  "emoji": "📚",
+  "bgColor": "#FEF9C3",
+  "textColor": "#854D0E",
+  "borderColor": "#FDE047",
+  "subcategories": [
+    {
+      "id": "rotina",
+      "name": "Rotina",
+      "emoji": "📁"
+    },
+    {
+      "id": "atividades",
+      "name": "Atividades",
+      "emoji": "📁"
+    },
+    {
+      "id": "alimentacao",
+      "name": "Alimentação",
+      "emoji": "📁"
+    },
+    {
+      "id": "lugares",
+      "name": "Lugares",
+      "emoji": "📁"
+    },
+    {
+      "id": "materiais",
+      "name": "Materiais",
+      "emoji": "📁"
+    }
+  ],
+  "cards": [
+    {
+      "id": "ir-escola",
+      "word": "Ir para escola",
+      "emoji": "🏫",
+      "bgColor": "#FEF9C3",
+      "textColor": "#854D0E",
+      "borderColor": "#FDE047",
+      "subcategory": "rotina"
+    },
+    {
+      "id": "estudar",
+      "word": "Estudar",
+      "emoji": "📖",
+      "bgColor": "#DBEAFE",
+      "textColor": "#1D4ED8",
+      "borderColor": "#BFDBFE",
+      "subcategory": "rotina"
+    },
+    {
+      "id": "ler",
+      "word": "Ler",
+      "emoji": "📚",
+      "bgColor": "#FEF3C7",
+      "textColor": "#92400E",
+      "borderColor": "#FDE68A",
+      "subcategory": "atividades"
+    },
+    {
+      "id": "escrever",
+      "word": "Escrever",
+      "emoji": "✏️",
+      "bgColor": "#FCE7F3",
+      "textColor": "#9D174D",
+      "borderColor": "#FBCFE8",
+      "subcategory": "atividades"
+    },
+    {
+      "id": "lanche",
+      "word": "Lanche",
+      "emoji": "🥪",
+      "bgColor": "#FED7AA",
+      "textColor": "#7C2D12",
+      "borderColor": "#FDBA74",
+      "subcategory": "alimentacao"
+    },
+    {
+      "id": "entrar-escola",
+      "word": "Entrar",
+      "emoji": "🚪",
+      "bgColor": "#FEF9C3",
+      "textColor": "#854D0E",
+      "borderColor": "#FDE047",
+      "subcategory": "rotina"
+    },
+    {
+      "id": "sala-aula",
+      "word": "Sala de aula",
+      "emoji": "🏫",
+      "bgColor": "#FEF9C3",
+      "textColor": "#854D0E",
+      "borderColor": "#FDE047",
+      "subcategory": "lugares"
+    },
+    {
+      "id": "pintar",
+      "word": "Pintar",
+      "emoji": "🎨",
+      "bgColor": "#FEF9C3",
+      "textColor": "#854D0E",
+      "borderColor": "#FDE047",
+      "subcategory": "atividades"
+    },
+    {
+      "id": "desenhar",
+      "word": "Desenhar",
+      "emoji": "🖍️",
+      "bgColor": "#FEF9C3",
+      "textColor": "#854D0E",
+      "borderColor": "#FDE047",
+      "subcategory": "atividades"
+    },
+    {
+      "id": "fazer-atividade",
+      "word": "Fazer atividade",
+      "emoji": "📝",
+      "bgColor": "#FEF9C3",
+      "textColor": "#854D0E",
+      "borderColor": "#FDE047",
+      "subcategory": "atividades"
+    },
+    {
+      "id": "recreio",
+      "word": "Recreio",
+      "emoji": "🛝",
+      "bgColor": "#FEF9C3",
+      "textColor": "#854D0E",
+      "borderColor": "#FDE047",
+      "subcategory": "rotina"
+    },
+    {
+      "ref": "brincar",
+      "subcategory": "atividades"
+    },
+    {
+      "id": "guardar-material",
+      "word": "Guardar material",
+      "emoji": "🎒",
+      "bgColor": "#FEF9C3",
+      "textColor": "#854D0E",
+      "borderColor": "#FDE047",
+      "subcategory": "materiais"
+    },
+    {
+      "id": "ir-embora-escola",
+      "word": "Ir embora",
+      "emoji": "👋",
+      "bgColor": "#FEF9C3",
+      "textColor": "#854D0E",
+      "borderColor": "#FDE047",
+      "subcategory": "rotina"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "pessoas",
+  "name": "Pessoas",
+  "emoji": "👨‍👩‍👧",
+  "bgColor": "#DBEAFE",
+  "textColor": "#1D4ED8",
+  "borderColor": "#BFDBFE",
+  "subcategories": [
+    {
+      "id": "familia",
+      "name": "Família",
+      "emoji": "📁"
+    },
+    {
+      "id": "escola",
+      "name": "Escola",
+      "emoji": "📁"
+    },
+    {
+      "id": "terapia",
+      "name": "Terapia",
+      "emoji": "📁"
+    }
+  ],
+  "cards": [
+    {
+      "id": "mamãe",
+      "word": "Mamãe",
+      "emoji": "👩",
+      "bgColor": "#DBEAFE",
+      "textColor": "#1D4ED8",
+      "borderColor": "#BFDBFE",
+      "subcategory": "familia"
+    },
+    {
+      "id": "papai",
+      "word": "Papai",
+      "emoji": "👨",
+      "bgColor": "#E0F2FE",
+      "textColor": "#0F172A",
+      "borderColor": "#BAE6FD",
+      "subcategory": "familia"
+    },
+    {
+      "id": "irmao",
+      "word": "Irmão",
+      "emoji": "👦",
+      "bgColor": "#FEF9C3",
+      "textColor": "#854D0E",
+      "borderColor": "#FDE047",
+      "subcategory": "familia"
+    },
+    {
+      "id": "irma",
+      "word": "Irmã",
+      "emoji": "👧",
+      "bgColor": "#FCE7F3",
+      "textColor": "#9D174D",
+      "borderColor": "#FBCFE8",
+      "subcategory": "familia"
+    },
+    {
+      "id": "professora",
+      "word": "Professora",
+      "emoji": "👩‍🏫",
+      "bgColor": "#FEF9C3",
+      "textColor": "#854D0E",
+      "borderColor": "#FDE047",
+      "subcategory": "escola"
+    },
+    {
+      "id": "terapeuta",
+      "word": "Terapeuta",
+      "emoji": "🧑‍⚕️",
+      "bgColor": "#E0F2FE",
+      "textColor": "#0F172A",
+      "borderColor": "#BAE6FD",
+      "subcategory": "terapia"
+    }
+  ]
+}

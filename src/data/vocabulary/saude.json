@@ -1,0 +1,236 @@
+{
+  "id": "saude",
+  "name": "Dor / Saúde",
+  "emoji": "❤️‍🩹",
+  "bgColor": "#FEE2E2",
+  "textColor": "#991B1B",
+  "borderColor": "#FECACA",
+  "subcategories": [
+    {
+      "id": "cabeca",
+      "name": "Cabeça",
+      "emoji": "📁"
+    },
+    {
+      "id": "tronco",
+      "name": "Tronco",
+      "emoji": "📁"
+    },
+    {
+      "id": "sintomas",
+      "name": "Sintomas",
+      "emoji": "📁"
+    },
+    {
+      "id": "tratamento",
+      "name": "Tratamento",
+      "emoji": "📁"
+    },
+    {
+      "id": "bracos",
+      "name": "Braços",
+      "emoji": "📁"
+    },
+    {
+      "id": "pernas",
+      "name": "Pernas / pés",
+      "emoji": "📁"
+    },
+    {
+      "id": "partes-do-corpo",
+      "name": "Partes do corpo",
+      "emoji": "📁"
+    }
+  ],
+  "cards": [
+    {
+      "id": "dor-cabeca",
+      "word": "Dor na cabeça",
+      "emoji": "🤕",
+      "bgColor": "#FEE2E2",
+      "textColor": "#991B1B",
+      "borderColor": "#FECACA",
+      "subcategory": "cabeca"
+    },
+    {
+      "id": "dor-barriga",
+      "word": "Dor na barriga",
+      "emoji": "🤢",
+      "bgColor": "#FEF3C7",
+      "textColor": "#92400E",
+      "borderColor": "#FDE68A",
+      "subcategory": "tronco"
+    },
+    {
+      "id": "febre",
+      "word": "Febre",
+      "emoji": "🤒",
+      "bgColor": "#FED7AA",
+      "textColor": "#7C2D12",
+      "borderColor": "#FDBA74",
+      "subcategory": "sintomas"
+    },
+    {
+      "id": "tosse",
+      "word": "Tosse",
+      "emoji": "🤧",
+      "bgColor": "#CFFAFE",
+      "textColor": "#164E63",
+      "borderColor": "#A5F3FC",
+      "subcategory": "sintomas"
+    },
+    {
+      "id": "remedio",
+      "word": "Remédio",
+      "emoji": "💊",
+      "bgColor": "#DBEAFE",
+      "textColor": "#1D4ED8",
+      "borderColor": "#BFDBFE",
+      "subcategory": "tratamento"
+    },
+    {
+      "id": "dor-garganta",
+      "word": "Dor na garganta",
+      "emoji": "😷",
+      "bgColor": "#FEE2E2",
+      "textColor": "#991B1B",
+      "borderColor": "#FECACA",
+      "subcategory": "cabeca"
+    },
+    {
+      "id": "dor-braco",
+      "word": "Dor no braço",
+      "emoji": "💪",
+      "bgColor": "#FEE2E2",
+      "textColor": "#991B1B",
+      "borderColor": "#FECACA",
+      "subcategory": "bracos"
+    },
+    {
+      "id": "dor-mao",
+      "word": "Dor na mão",
+      "emoji": "✋",
+      "bgColor": "#FEE2E2",
+      "textColor": "#991B1B",
+      "borderColor": "#FECACA",
+      "subcategory": "bracos"
+    },
+    {
+      "id": "dor-perna",
+      "word": "Dor na perna",
+      "emoji": "🦵",
+      "bgColor": "#FEE2E2",
+      "textColor": "#991B1B",
+      "borderColor": "#FECACA",
+      "subcategory": "pernas"
+    },
+    {
+      "id": "dor-pe",
+      "word": "Dor no pé",
+      "emoji": "🦶",
+      "bgColor": "#FEE2E2",
+      "textColor": "#991B1B",
+      "borderColor": "#FECACA",
+      "subcategory": "pernas"
+    },
+    {
+      "id": "dor-peito",
+      "word": "Dor no peito",
+      "emoji": "🫁",
+      "bgColor": "#FEE2E2",
+      "textColor": "#991B1B",
+      "borderColor": "#FECACA",
+      "subcategory": "tronco"
+    },
+    {
+      "id": "dor-costas",
+      "word": "Dor nas costas",
+      "emoji": "🧍",
+      "bgColor": "#FEE2E2",
+      "textColor": "#991B1B",
+      "borderColor": "#FECACA",
+      "subcategory": "tronco"
+    },
+    {
+      "id": "enjoo",
+      "word": "Enjoo",
+      "emoji": "🤢",
+      "bgColor": "#FEE2E2",
+      "textColor": "#991B1B",
+      "borderColor": "#FECACA",
+      "subcategory": "sintomas"
+    },
+    {
+      "id": "cansaco",
+      "word": "Cansaço",
+      "emoji": "😮‍💨",
+      "bgColor": "#FEE2E2",
+      "textColor": "#991B1B",
+      "borderColor": "#FECACA",
+      "subcategory": "sintomas"
+    },
+    {
+      "id": "parte-cabeca",
+      "word": "Cabeça",
+      "emoji": "🧠",
+      "bgColor": "#FEE2E2",
+      "textColor": "#991B1B",
+      "borderColor": "#FECACA",
+      "subcategory": "partes-do-corpo"
+    },
+    {
+      "id": "parte-garganta",
+      "word": "Garganta",
+      "emoji": "🗣️",
+      "bgColor": "#FEE2E2",
+      "textColor": "#991B1B",
+      "borderColor": "#FECACA",
+      "subcategory": "partes-do-corpo"
+    },
+    {
+      "id": "parte-barriga",
+      "word": "Barriga",
+      "emoji": "🫄",
+      "bgColor": "#FEE2E2",
+      "textColor": "#991B1B",
+      "borderColor": "#FECACA",
+      "subcategory": "partes-do-corpo"
+    },
+    {
+      "id": "parte-braco",
+      "word": "Braço",
+      "emoji": "💪",
+      "bgColor": "#FEE2E2",
+      "textColor": "#991B1B",
+      "borderColor": "#FECACA",
+      "subcategory": "partes-do-corpo"
+    },
+    {
+      "id": "parte-mao",
+      "word": "Mão",
+      "emoji": "✋",
+      "bgColor": "#FEE2E2",
+      "textColor": "#991B1B",
+      "borderColor": "#FECACA",
+      "subcategory": "partes-do-corpo"
+    },
+    {
+      "id": "parte-perna",
+      "word": "Perna",
+      "emoji": "🦵",
+      "bgColor": "#FEE2E2",
+      "textColor": "#991B1B",
+      "borderColor": "#FECACA",
+      "subcategory": "partes-do-corpo"
+    },
+    {
+      "id": "parte-pe",
+      "word": "Pé",
+      "emoji": "🦶",
+      "bgColor": "#FEE2E2",
+      "textColor": "#991B1B",
+      "borderColor": "#FECACA",
+      "subcategory": "partes-do-corpo"
+    }
+  ]
+}

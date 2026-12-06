@@ -1,0 +1,124 @@
+{
+  "id": "terapia",
+  "name": "Terapia",
+  "emoji": "🧠",
+  "bgColor": "#E0F2FE",
+  "textColor": "#0F172A",
+  "borderColor": "#BAE6FD",
+  "subcategories": [
+    {
+      "id": "rotina",
+      "name": "Rotina",
+      "emoji": "📁"
+    },
+    {
+      "id": "atividades",
+      "name": "Atividades",
+      "emoji": "📁"
+    },
+    {
+      "id": "profissionais",
+      "name": "Profissionais",
+      "emoji": "📁"
+    }
+  ],
+  "cards": [
+    {
+      "id": "ir-terapia",
+      "word": "Ir para terapia",
+      "emoji": "🧠",
+      "bgColor": "#E0F2FE",
+      "textColor": "#0F172A",
+      "borderColor": "#BAE6FD",
+      "subcategory": "rotina"
+    },
+    {
+      "ref": "brincar",
+      "subcategory": "atividades"
+    },
+    {
+      "id": "exercicio",
+      "word": "Exercício",
+      "emoji": "🏃",
+      "bgColor": "#D1FAE5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "atividades"
+    },
+    {
+      "ref": "sentar",
+      "subcategory": "rotina"
+    },
+    {
+      "id": "fono",
+      "word": "Fono",
+      "emoji": "🗣️",
+      "bgColor": "#E0F2FE",
+      "textColor": "#0F172A",
+      "borderColor": "#BAE6FD",
+      "subcategory": "profissionais"
+    },
+    {
+      "id": "terapia-ocupacional",
+      "word": "Terapia ocupacional",
+      "emoji": "🧩",
+      "bgColor": "#E0F2FE",
+      "textColor": "#0F172A",
+      "borderColor": "#BAE6FD",
+      "subcategory": "profissionais"
+    },
+    {
+      "id": "fisioterapia",
+      "word": "Fisioterapia",
+      "emoji": "🏃",
+      "bgColor": "#E0F2FE",
+      "textColor": "#0F172A",
+      "borderColor": "#BAE6FD",
+      "subcategory": "profissionais"
+    },
+    {
+      "id": "psicologia",
+      "word": "Psicologia",
+      "emoji": "🧠",
+      "bgColor": "#E0F2FE",
+      "textColor": "#0F172A",
+      "borderColor": "#BAE6FD",
+      "subcategory": "profissionais"
+    },
+    {
+      "ref": "esperar",
+      "subcategory": "rotina"
+    },
+    {
+      "ref": "fazer-atividade",
+      "subcategory": "rotina"
+    },
+    {
+      "id": "pausa-terapia",
+      "word": "Pausa",
+      "emoji": "⏸️",
+      "bgColor": "#E0F2FE",
+      "textColor": "#0F172A",
+      "borderColor": "#BAE6FD",
+      "subcategory": "rotina"
+    },
+    {
+      "id": "guardar-terapia",
+      "word": "Guardar",
+      "emoji": "📦",
+      "bgColor": "#E0F2FE",
+      "textColor": "#0F172A",
+      "borderColor": "#BAE6FD",
+      "subcategory": "rotina"
+    },
+    {
+      "id": "acabou-terapia",
+      "word": "Acabou",
+      "emoji": "✅",
+      "bgColor": "#E0F2FE",
+      "textColor": "#0F172A",
+      "borderColor": "#BAE6FD",
+      "subcategory": "rotina"
+    }
+  ]
+}

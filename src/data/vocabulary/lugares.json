@@ -1,0 +1,118 @@
+{
+  "id": "lugares",
+  "name": "Lugares",
+  "emoji": "📍",
+  "bgColor": "#D1FAE5",
+  "textColor": "#065F46",
+  "borderColor": "#A7F3D0",
+  "subcategories": [
+    {
+      "id": "cotidiano",
+      "name": "Cotidiano",
+      "emoji": "📁"
+    },
+    {
+      "id": "educacao",
+      "name": "Educação",
+      "emoji": "📁"
+    },
+    {
+      "id": "saude",
+      "name": "Saúde",
+      "emoji": "📁"
+    },
+    {
+      "id": "lazer",
+      "name": "Lazer",
+      "emoji": "📁"
+    },
+    {
+      "id": "residencia",
+      "name": "Residência",
+      "emoji": "📁"
+    }
+  ],
+  "cards": [
+    {
+      "id": "casa",
+      "word": "Casa",
+      "emoji": "🏠",
+      "bgColor": "#D1FAE5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "cotidiano"
+    },
+    {
+      "id": "escola",
+      "word": "Escola",
+      "emoji": "🏫",
+      "bgColor": "#D1FAE5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "educacao"
+    },
+    {
+      "id": "clinica-lugar",
+      "word": "Clínica",
+      "emoji": "🏥",
+      "bgColor": "#D1FAE5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "saude"
+    },
+    {
+      "id": "medico-lugar",
+      "word": "Médico",
+      "emoji": "🩺",
+      "bgColor": "#D1FAE5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "saude"
+    },
+    {
+      "id": "parque-lugar",
+      "word": "Parque",
+      "emoji": "🌳",
+      "bgColor": "#D1FAE5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "lazer"
+    },
+    {
+      "id": "mercado-lugar",
+      "word": "Mercado",
+      "emoji": "🛒",
+      "bgColor": "#D1FAE5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "cotidiano"
+    },
+    {
+      "id": "banheiro-lugar",
+      "word": "Banheiro",
+      "emoji": "🚻",
+      "bgColor": "#D1FAE5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "cotidiano"
+    },
+    {
+      "id": "quarto-lugar",
+      "word": "Quarto",
+      "emoji": "🛏️",
+      "bgColor": "#D1FAE5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "residencia"
+    },
+    {
+      "id": "terapia-lugar",
+      "word": "Terapia",
+      "emoji": "🧠",
+      "bgColor": "#D1FAE5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "saude"
+    }
+  ]
+}

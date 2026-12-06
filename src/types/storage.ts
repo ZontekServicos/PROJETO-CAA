@@ -1,0 +1,60 @@
+import type { CAACard } from "./index"
+
+/**
+ * Entities persisted through the StorageRepository layer.
+ *
+ * Each entity has a validator in `repositories/schemas.ts`: anything read from
+ * storage is untrusted (old versions, manual edits, other tabs) and is checked
+ * before reaching the app.
+ */
+
+/** User/caregiver preferences. One document, id `default`. */
+export interface Preferences {
+  /** Speak the word out loud the moment a card is tapped. */
+  speakOnTap: boolean
+  /** Speech rate passed to the synthesizer (1 = normal speed). */
+  voiceRate: number
+  /** Speech pitch passed to the synthesizer (1 = natural pitch). */
+  voicePitch: number
+}
+
+/**
+ * "Visual memory" of the home grid. One document, id `home`.
+ *
+ * - `cardOrder`: card ids in the position the caregiver chose. Cards missing
+ *   from this list are shown after the ordered ones, in vocabulary order, so a
+ *   new card never shifts the cards the child already knows.
+ * - `favoriteCardIds`: visual anchors. Marking a card as favorite flags it but
+ *   never moves it.
+ */
+export interface HomeLayout {
+  cardOrder: string[]
+  favoriteCardIds: string[]
+}
+
+/** A card created by the user/caregiver, merged into the static vocabulary. */
+export interface CustomCard extends CAACard {
+  custom: true
+  category: string
+  categoryId: string
+  subcategory: string
+  subcategoryId: string
+  order: number
+  createdAt: string
+}
+
+/** What a caller provides to create a custom card. */
+export interface CustomCardInput {
+  word: string
+  emoji: string
+  categoryId: string
+  /** Existing subcategory of the category. Omitted = "Meus cartões". */
+  subcategoryId?: string
+  image?: string
+  isCore?: boolean
+}
+
+/** Fields of a custom card that can be edited after creation. */
+export type CustomCardPatch = Partial<
+  Pick<CustomCard, "word" | "emoji" | "image" | "isCore" | "order">
+>

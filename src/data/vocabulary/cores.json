@@ -1,0 +1,116 @@
+{
+  "id": "cores",
+  "name": "Cores",
+  "emoji": "🎨",
+  "bgColor": "#FCE7F3",
+  "textColor": "#831843",
+  "borderColor": "#FBCFE8",
+  "subcategories": [
+    {
+      "id": "cores-basicas",
+      "name": "Cores básicas",
+      "emoji": "📁"
+    }
+  ],
+  "cards": [
+    {
+      "id": "cor-vermelho",
+      "word": "Vermelho",
+      "emoji": "🔴",
+      "bgColor": "#F8FAFC",
+      "textColor": "#334155",
+      "borderColor": "#CBD5E1",
+      "subcategory": "cores-basicas"
+    },
+    {
+      "id": "cor-azul",
+      "word": "Azul",
+      "emoji": "🔵",
+      "bgColor": "#F8FAFC",
+      "textColor": "#334155",
+      "borderColor": "#CBD5E1",
+      "subcategory": "cores-basicas"
+    },
+    {
+      "id": "cor-amarelo",
+      "word": "Amarelo",
+      "emoji": "🟡",
+      "bgColor": "#F8FAFC",
+      "textColor": "#334155",
+      "borderColor": "#CBD5E1",
+      "subcategory": "cores-basicas"
+    },
+    {
+      "id": "cor-verde",
+      "word": "Verde",
+      "emoji": "🟢",
+      "bgColor": "#F8FAFC",
+      "textColor": "#334155",
+      "borderColor": "#CBD5E1",
+      "subcategory": "cores-basicas"
+    },
+    {
+      "id": "cor-laranja",
+      "word": "Laranja",
+      "emoji": "🟠",
+      "bgColor": "#F8FAFC",
+      "textColor": "#334155",
+      "borderColor": "#CBD5E1",
+      "subcategory": "cores-basicas"
+    },
+    {
+      "id": "cor-roxo",
+      "word": "Roxo",
+      "emoji": "🟣",
+      "bgColor": "#F8FAFC",
+      "textColor": "#334155",
+      "borderColor": "#CBD5E1",
+      "subcategory": "cores-basicas"
+    },
+    {
+      "id": "cor-preto",
+      "word": "Preto",
+      "emoji": "⚫",
+      "bgColor": "#F8FAFC",
+      "textColor": "#334155",
+      "borderColor": "#CBD5E1",
+      "subcategory": "cores-basicas"
+    },
+    {
+      "id": "cor-branco",
+      "word": "Branco",
+      "emoji": "⚪",
+      "bgColor": "#F8FAFC",
+      "textColor": "#334155",
+      "borderColor": "#CBD5E1",
+      "subcategory": "cores-basicas"
+    },
+    {
+      "id": "cor-rosa",
+      "word": "Rosa",
+      "emoji": "🩷",
+      "bgColor": "#F8FAFC",
+      "textColor": "#334155",
+      "borderColor": "#CBD5E1",
+      "subcategory": "cores-basicas"
+    },
+    {
+      "id": "cor-marrom",
+      "word": "Marrom",
+      "emoji": "🟤",
+      "bgColor": "#F8FAFC",
+      "textColor": "#334155",
+      "borderColor": "#CBD5E1",
+      "subcategory": "cores-basicas"
+    },
+    {
+      "id": "cor-cinza",
+      "word": "Cinza",
+      "emoji": "🩶",
+      "bgColor": "#F8FAFC",
+      "textColor": "#334155",
+      "borderColor": "#CBD5E1",
+      "subcategory": "cores-basicas"
+    }
+  ]
+}

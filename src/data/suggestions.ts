@@ -35,7 +35,7 @@ const AFTER_CARD: Record<string, string[]> = {
     "brinquedo",
     "mamãe",
     "banheiro",
-    "brincar-acao",
+    "brincar",
     "sair",
   ],
   "nao-quero": [
@@ -45,14 +45,14 @@ const AFTER_CARD: Record<string, string[]> = {
     "banheiro",
     "comer",
     "sair",
-    "brincar-acao",
+    "brincar",
   ],
 
   // Preference -> things you can like / dislike
   gosto: [
     "brinq-bola",
     "brinq-musica",
-    "brincar-acao",
+    "brincar",
     "agua",
     "comida",
     "mamãe",
@@ -68,14 +68,14 @@ const AFTER_CARD: Record<string, string[]> = {
 
   // Movement -> places
   ir: [
-    "casa-lugar",
-    "escola-lugar",
+    "casa",
+    "escola",
     "banheiro-lugar",
     "terapia-lugar",
     "parque-lugar",
     "quarto-lugar",
   ],
-  sair: ["casa-lugar", "parque-lugar", "escola-lugar", "quarto-lugar"],
+  sair: ["casa", "parque-lugar", "escola", "quarto-lugar"],
 
   // Eating / drinking -> food and drinks
   comer: ["arroz", "feijao", "frango", "fruta", "banana", "pao"],

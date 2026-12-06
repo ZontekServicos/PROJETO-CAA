@@ -1,0 +1,288 @@
+{
+  "id": "numeros",
+  "name": "Números",
+  "emoji": "🔢",
+  "bgColor": "#ECFDF5",
+  "textColor": "#065F46",
+  "borderColor": "#A7F3D0",
+  "subcategories": [
+    {
+      "id": "zero-a-dez",
+      "name": "0–10",
+      "emoji": "📁"
+    },
+    {
+      "id": "onze-a-vinte",
+      "name": "11–20",
+      "emoji": "📁"
+    },
+    {
+      "id": "dezenas",
+      "name": "Dezenas",
+      "emoji": "📁"
+    }
+  ],
+  "cards": [
+    {
+      "id": "numero-0",
+      "word": "0",
+      "emoji": "0",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "zero-a-dez"
+    },
+    {
+      "id": "numero-1",
+      "word": "1",
+      "emoji": "1",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "zero-a-dez"
+    },
+    {
+      "id": "numero-2",
+      "word": "2",
+      "emoji": "2",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "zero-a-dez"
+    },
+    {
+      "id": "numero-3",
+      "word": "3",
+      "emoji": "3",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "zero-a-dez"
+    },
+    {
+      "id": "numero-4",
+      "word": "4",
+      "emoji": "4",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "zero-a-dez"
+    },
+    {
+      "id": "numero-5",
+      "word": "5",
+      "emoji": "5",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "zero-a-dez"
+    },
+    {
+      "id": "numero-6",
+      "word": "6",
+      "emoji": "6",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "zero-a-dez"
+    },
+    {
+      "id": "numero-7",
+      "word": "7",
+      "emoji": "7",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "zero-a-dez"
+    },
+    {
+      "id": "numero-8",
+      "word": "8",
+      "emoji": "8",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "zero-a-dez"
+    },
+    {
+      "id": "numero-9",
+      "word": "9",
+      "emoji": "9",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "zero-a-dez"
+    },
+    {
+      "id": "numero-10",
+      "word": "10",
+      "emoji": "10",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "zero-a-dez"
+    },
+    {
+      "id": "numero-11",
+      "word": "11",
+      "emoji": "11",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "onze-a-vinte"
+    },
+    {
+      "id": "numero-12",
+      "word": "12",
+      "emoji": "12",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "onze-a-vinte"
+    },
+    {
+      "id": "numero-13",
+      "word": "13",
+      "emoji": "13",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "onze-a-vinte"
+    },
+    {
+      "id": "numero-14",
+      "word": "14",
+      "emoji": "14",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "onze-a-vinte"
+    },
+    {
+      "id": "numero-15",
+      "word": "15",
+      "emoji": "15",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "onze-a-vinte"
+    },
+    {
+      "id": "numero-16",
+      "word": "16",
+      "emoji": "16",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "onze-a-vinte"
+    },
+    {
+      "id": "numero-17",
+      "word": "17",
+      "emoji": "17",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "onze-a-vinte"
+    },
+    {
+      "id": "numero-18",
+      "word": "18",
+      "emoji": "18",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "onze-a-vinte"
+    },
+    {
+      "id": "numero-19",
+      "word": "19",
+      "emoji": "19",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "onze-a-vinte"
+    },
+    {
+      "id": "numero-20",
+      "word": "20",
+      "emoji": "20",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "onze-a-vinte"
+    },
+    {
+      "id": "numero-30",
+      "word": "30",
+      "emoji": "30",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "dezenas"
+    },
+    {
+      "id": "numero-40",
+      "word": "40",
+      "emoji": "40",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "dezenas"
+    },
+    {
+      "id": "numero-50",
+      "word": "50",
+      "emoji": "50",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "dezenas"
+    },
+    {
+      "id": "numero-60",
+      "word": "60",
+      "emoji": "60",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "dezenas"
+    },
+    {
+      "id": "numero-70",
+      "word": "70",
+      "emoji": "70",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "dezenas"
+    },
+    {
+      "id": "numero-80",
+      "word": "80",
+      "emoji": "80",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "dezenas"
+    },
+    {
+      "id": "numero-90",
+      "word": "90",
+      "emoji": "90",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "dezenas"
+    },
+    {
+      "id": "numero-100",
+      "word": "100",
+      "emoji": "100",
+      "bgColor": "#ECFDF5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "dezenas"
+    }
+  ]
+}

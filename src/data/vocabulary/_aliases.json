@@ -1,0 +1,14 @@
+{
+  "description": "IDs antigos unificados em um único conceito (dez/2026). Usado para migrar favoritos e ordem salvos e para impedir que um ID antigo volte a ser usado.",
+  "aliases": {
+    "brincar-acao": "brincar",
+    "brincar-escola": "brincar",
+    "brincar-terapia": "brincar",
+    "casa-lugar": "casa",
+    "escola-lugar": "escola",
+    "sentar-acao": "sentar",
+    "esperar-terapia": "esperar",
+    "fazer-atividade-escola": "fazer-atividade",
+    "fazer-atividade-terapia": "fazer-atividade"
+  }
+}

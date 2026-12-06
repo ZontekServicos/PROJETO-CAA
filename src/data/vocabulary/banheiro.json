@@ -1,0 +1,67 @@
+{
+  "id": "banheiro",
+  "name": "Banheiro",
+  "emoji": "🚽",
+  "bgColor": "#F3E8FF",
+  "textColor": "#6B21A8",
+  "borderColor": "#E9D5FF",
+  "subcategories": [
+    {
+      "id": "necessidades",
+      "name": "Necessidades",
+      "emoji": "🧼"
+    },
+    {
+      "id": "higiene",
+      "name": "Higiene",
+      "emoji": "🛁"
+    }
+  ],
+  "cards": [
+    {
+      "id": "fazer-xixi",
+      "word": "Fazer xixi",
+      "emoji": "🚻",
+      "bgColor": "#F3E8FF",
+      "textColor": "#6B21A8",
+      "borderColor": "#E9D5FF",
+      "subcategory": "necessidades"
+    },
+    {
+      "id": "fazer-coco",
+      "word": "Fazer cocô",
+      "emoji": "🚽",
+      "bgColor": "#F3E8FF",
+      "textColor": "#6B21A8",
+      "borderColor": "#E9D5FF",
+      "subcategory": "necessidades"
+    },
+    {
+      "id": "lavar-maos",
+      "word": "Lavar as mãos",
+      "emoji": "🧼",
+      "bgColor": "#D1FAE5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "subcategory": "higiene"
+    },
+    {
+      "id": "escovar-dentes",
+      "word": "Escovar os dentes",
+      "emoji": "🪥",
+      "bgColor": "#CFFAFE",
+      "textColor": "#164E63",
+      "borderColor": "#A5F3FC",
+      "subcategory": "higiene"
+    },
+    {
+      "id": "tomar-banho",
+      "word": "Tomar banho",
+      "emoji": "🛁",
+      "bgColor": "#E0F2FE",
+      "textColor": "#0F172A",
+      "borderColor": "#BAE6FD",
+      "subcategory": "higiene"
+    }
+  ]
+}

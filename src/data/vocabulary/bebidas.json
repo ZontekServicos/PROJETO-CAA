@@ -1,0 +1,53 @@
+{
+  "id": "bebidas",
+  "name": "Bebidas",
+  "emoji": "💧",
+  "bgColor": "#CFFAFE",
+  "textColor": "#164E63",
+  "borderColor": "#A5F3FC",
+  "subcategories": [
+    {
+      "id": "hidracao",
+      "name": "Hidratação",
+      "emoji": "📁"
+    }
+  ],
+  "cards": [
+    {
+      "id": "agua",
+      "word": "Água",
+      "emoji": "💧",
+      "bgColor": "#CFFAFE",
+      "textColor": "#164E63",
+      "borderColor": "#A5F3FC",
+      "subcategory": "hidracao"
+    },
+    {
+      "id": "suco",
+      "word": "Suco",
+      "emoji": "🥤",
+      "bgColor": "#FEF9C3",
+      "textColor": "#854D0E",
+      "borderColor": "#FDE047",
+      "subcategory": "hidracao"
+    },
+    {
+      "id": "cafe",
+      "word": "Café",
+      "emoji": "☕",
+      "bgColor": "#FED7AA",
+      "textColor": "#7C2D12",
+      "borderColor": "#FDBA74",
+      "subcategory": "hidracao"
+    },
+    {
+      "id": "leite",
+      "word": "Leite",
+      "emoji": "🥛",
+      "bgColor": "#F0FDF4",
+      "textColor": "#14532D",
+      "borderColor": "#BBF7D0",
+      "subcategory": "hidracao"
+    }
+  ]
+}

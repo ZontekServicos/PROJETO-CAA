@@ -1,0 +1,109 @@
+{
+  "id": "comida",
+  "name": "Comida",
+  "emoji": "🍽️",
+  "bgColor": "#FED7AA",
+  "textColor": "#7C2D12",
+  "borderColor": "#FDBA74",
+  "subcategories": [
+    {
+      "id": "frutas",
+      "name": "Frutas",
+      "emoji": "🍌"
+    },
+    {
+      "id": "cafe-da-manha",
+      "name": "Café da manhã",
+      "emoji": "🌅"
+    },
+    {
+      "id": "almoco",
+      "name": "Almoço",
+      "emoji": "🍽️"
+    },
+    {
+      "id": "lanche",
+      "name": "Lanche",
+      "emoji": "🥪"
+    },
+    {
+      "id": "jantar",
+      "name": "Jantar",
+      "emoji": "🌙"
+    }
+  ],
+  "cards": [
+    {
+      "id": "arroz",
+      "word": "Arroz",
+      "emoji": "🍚",
+      "bgColor": "#F0FDF4",
+      "textColor": "#14532D",
+      "borderColor": "#BBF7D0",
+      "subcategory": "almoco"
+    },
+    {
+      "id": "feijao",
+      "word": "Feijão",
+      "emoji": "🫘",
+      "bgColor": "#FED7AA",
+      "textColor": "#7C2D12",
+      "borderColor": "#FDBA74",
+      "subcategory": "almoco"
+    },
+    {
+      "id": "fruta",
+      "word": "Fruta",
+      "emoji": "🍎",
+      "bgColor": "#FEE2E2",
+      "textColor": "#991B1B",
+      "borderColor": "#FECACA",
+      "subcategory": "lanche"
+    },
+    {
+      "id": "banana",
+      "word": "Banana",
+      "emoji": "🍌",
+      "bgColor": "#FEF9C3",
+      "textColor": "#854D0E",
+      "borderColor": "#FDE047",
+      "subcategory": "frutas"
+    },
+    {
+      "id": "pao",
+      "word": "Pão",
+      "emoji": "🍞",
+      "bgColor": "#FEF9C3",
+      "textColor": "#854D0E",
+      "borderColor": "#FDE047",
+      "subcategory": "cafe-da-manha"
+    },
+    {
+      "id": "ovo",
+      "word": "Ovo",
+      "emoji": "🥚",
+      "bgColor": "#FEF3C7",
+      "textColor": "#92400E",
+      "borderColor": "#FDE68A",
+      "subcategory": "cafe-da-manha"
+    },
+    {
+      "id": "frango",
+      "word": "Frango",
+      "emoji": "🍗",
+      "bgColor": "#FEE2E2",
+      "textColor": "#991B1B",
+      "borderColor": "#FECACA",
+      "subcategory": "almoco"
+    },
+    {
+      "id": "sopa",
+      "word": "Sopa",
+      "emoji": "🍲",
+      "bgColor": "#FED7AA",
+      "textColor": "#7C2D12",
+      "borderColor": "#FDBA74",
+      "subcategory": "jantar"
+    }
+  ]
+}

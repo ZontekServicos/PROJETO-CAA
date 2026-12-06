@@ -1,0 +1,81 @@
+{
+  "id": "acoes",
+  "name": "Ações",
+  "emoji": "🙌",
+  "bgColor": "#FEF3C7",
+  "textColor": "#92400E",
+  "borderColor": "#FDE68A",
+  "subcategories": [
+    {
+      "id": "cotidiano",
+      "name": "Cotidiano",
+      "emoji": "📁"
+    },
+    {
+      "id": "lazer",
+      "name": "Lazer",
+      "emoji": "📁"
+    },
+    {
+      "id": "movimento",
+      "name": "Movimento",
+      "emoji": "📁"
+    }
+  ],
+  "cards": [
+    {
+      "id": "comer",
+      "word": "Comer",
+      "emoji": "🍽️",
+      "bgColor": "#FEF3C7",
+      "textColor": "#92400E",
+      "borderColor": "#FDE68A",
+      "subcategory": "cotidiano"
+    },
+    {
+      "id": "beber",
+      "word": "Beber",
+      "emoji": "🥤",
+      "bgColor": "#FEF3C7",
+      "textColor": "#92400E",
+      "borderColor": "#FDE68A",
+      "subcategory": "cotidiano"
+    },
+    {
+      "id": "dormir",
+      "word": "Dormir",
+      "emoji": "🛏️",
+      "bgColor": "#FEF3C7",
+      "textColor": "#92400E",
+      "borderColor": "#FDE68A",
+      "subcategory": "cotidiano"
+    },
+    {
+      "id": "brincar",
+      "word": "Brincar",
+      "emoji": "🧸",
+      "bgColor": "#FEF3C7",
+      "textColor": "#92400E",
+      "borderColor": "#FDE68A",
+      "subcategory": "lazer"
+    },
+    {
+      "id": "sentar",
+      "word": "Sentar",
+      "emoji": "🪑",
+      "bgColor": "#FEF3C7",
+      "textColor": "#92400E",
+      "borderColor": "#FDE68A",
+      "subcategory": "movimento"
+    },
+    {
+      "id": "esperar",
+      "word": "Esperar",
+      "emoji": "⏳",
+      "bgColor": "#FEF3C7",
+      "textColor": "#92400E",
+      "borderColor": "#FDE68A",
+      "subcategory": "cotidiano"
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "id": "emocoes",
+  "name": "Emoções",
+  "emoji": "❤️",
+  "bgColor": "#FCE7F3",
+  "textColor": "#9D174D",
+  "borderColor": "#FBCFE8",
+  "subcategories": [
+    {
+      "id": "estado",
+      "name": "Estado",
+      "emoji": "📁"
+    },
+    {
+      "id": "desconfortavel",
+      "name": "Estou desconfortável",
+      "emoji": "📁"
+    },
+    {
+      "id": "sensacoes",
+      "name": "Sensações",
+      "emoji": "📁"
+    }
+  ],
+  "cards": [
+    {
+      "id": "feliz",
+      "word": "Feliz",
+      "emoji": "😊",
+      "bgColor": "#FEF9C3",
+      "textColor": "#854D0E",
+      "borderColor": "#FDE047",
+      "subcategory": "estado"
+    },
+    {
+      "id": "triste",
+      "word": "Triste",
+      "emoji": "😢",
+      "bgColor": "#DBEAFE",
+      "textColor": "#1D4ED8",
+      "borderColor": "#BFDBFE",
+      "subcategory": "estado"
+    },
+    {
+      "id": "bravo",
+      "word": "Bravo",
+      "emoji": "😠",
+      "bgColor": "#FEE2E2",
+      "textColor": "#991B1B",
+      "borderColor": "#FECACA",
+      "subcategory": "estado"
+    },
+    {
+      "id": "ansioso",
+      "word": "Ansioso",
+      "emoji": "😰",
+      "bgColor": "#FEF3C7",
+      "textColor": "#92400E",
+      "borderColor": "#FDE68A",
+      "subcategory": "estado"
+    },
+    {
+      "id": "cansado",
+      "word": "Cansado",
+      "emoji": "😴",
+      "bgColor": "#F3E8FF",
+      "textColor": "#6B21A8",
+      "borderColor": "#E9D5FF",
+      "subcategory": "estado"
+    },
+    {
+      "id": "irritado",
+      "word": "Irritado",
+      "emoji": "😤",
+      "bgColor": "#FCE7F3",
+      "textColor": "#831843",
+      "borderColor": "#FBCFE8",
+      "subcategory": "desconfortavel"
+    },
+    {
+      "id": "entediado",
+      "word": "Entediado",
+      "emoji": "🥱",
+      "bgColor": "#FCE7F3",
+      "textColor": "#831843",
+      "borderColor": "#FBCFE8",
+      "subcategory": "estado"
+    },
+    {
+      "id": "chateado",
+      "word": "Chateado",
+      "emoji": "😞",
+      "bgColor": "#FCE7F3",
+      "textColor": "#831843",
+      "borderColor": "#FBCFE8",
+      "subcategory": "estado"
+    },
+    {
+      "id": "com-medo",
+      "word": "Com medo",
+      "emoji": "😨",
+      "bgColor": "#FCE7F3",
+      "textColor": "#831843",
+      "borderColor": "#FBCFE8",
+      "subcategory": "estado"
+    },
+    {
+      "id": "confuso",
+      "word": "Confuso",
+      "emoji": "😕",
+      "bgColor": "#FCE7F3",
+      "textColor": "#831843",
+      "borderColor": "#FBCFE8",
+      "subcategory": "estado"
+    },
+    {
+      "id": "calmo",
+      "word": "Calmo",
+      "emoji": "😌",
+      "bgColor": "#FCE7F3",
+      "textColor": "#831843",
+      "borderColor": "#FBCFE8",
+      "subcategory": "estado"
+    },
+    {
+      "id": "frustrado",
+      "word": "Frustrado",
+      "emoji": "😖",
+      "bgColor": "#FCE7F3",
+      "textColor": "#831843",
+      "borderColor": "#FBCFE8",
+      "subcategory": "estado"
+    },
+    {
+      "id": "animado",
+      "word": "Animado",
+      "emoji": "🤩",
+      "bgColor": "#FCE7F3",
+      "textColor": "#831843",
+      "borderColor": "#FBCFE8",
+      "subcategory": "estado"
+    },
+    {
+      "id": "com-sono",
+      "word": "Com sono",
+      "emoji": "🥱",
+      "bgColor": "#FCE7F3",
+      "textColor": "#831843",
+      "borderColor": "#FBCFE8",
+      "subcategory": "estado"
+    },
+    {
+      "id": "agitado",
+      "word": "Agitado",
+      "emoji": "🤯",
+      "bgColor": "#FCE7F3",
+      "textColor": "#831843",
+      "borderColor": "#FBCFE8",
+      "subcategory": "estado"
+    },
+    {
+      "id": "barulho",
+      "word": "Barulho",
+      "emoji": "🔊",
+      "bgColor": "#FCE7F3",
+      "textColor": "#831843",
+      "borderColor": "#FBCFE8",
+      "subcategory": "sensacoes"
+    },
+    {
+      "id": "silencio",
+      "word": "Silêncio",
+      "emoji": "🤫",
+      "bgColor": "#FCE7F3",
+      "textColor": "#831843",
+      "borderColor": "#FBCFE8",
+      "subcategory": "sensacoes"
+    }
+  ]
+}

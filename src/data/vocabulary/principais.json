@@ -1,0 +1,237 @@
+{
+  "id": "principais",
+  "name": "Principais",
+  "emoji": "🧩",
+  "bgColor": "#EEF2FF",
+  "textColor": "#312E81",
+  "borderColor": "#C7D2FE",
+  "description": "Frases rápidas e essenciais",
+  "subcategories": [
+    {
+      "id": "pessoa",
+      "name": "Pessoa",
+      "emoji": "📁"
+    },
+    {
+      "id": "desejos",
+      "name": "Desejos",
+      "emoji": "📁"
+    },
+    {
+      "id": "preferencias",
+      "name": "Preferências",
+      "emoji": "📁"
+    },
+    {
+      "id": "acoes",
+      "name": "Ações",
+      "emoji": "📁"
+    },
+    {
+      "id": "estados",
+      "name": "Estados",
+      "emoji": "📁"
+    },
+    {
+      "id": "respostas",
+      "name": "Respostas",
+      "emoji": "📁"
+    }
+  ],
+  "cards": [
+    {
+      "id": "eu",
+      "word": "Eu",
+      "emoji": "🧑",
+      "bgColor": "#DBEAFE",
+      "textColor": "#1D4ED8",
+      "borderColor": "#BFDBFE",
+      "isCore": true,
+      "subcategory": "pessoa"
+    },
+    {
+      "id": "quero",
+      "word": "Quero",
+      "emoji": "👍",
+      "bgColor": "#FEF3C7",
+      "textColor": "#92400E",
+      "borderColor": "#FDE68A",
+      "isCore": true,
+      "subcategory": "desejos"
+    },
+    {
+      "id": "nao-quero",
+      "word": "Não quero",
+      "emoji": "🚫",
+      "bgColor": "#FEE2E2",
+      "textColor": "#991B1B",
+      "borderColor": "#FECACA",
+      "isCore": true,
+      "subcategory": "desejos"
+    },
+    {
+      "id": "gosto",
+      "word": "Gosto",
+      "emoji": "❤️",
+      "bgColor": "#FCE7F3",
+      "textColor": "#9D174D",
+      "borderColor": "#FBCFE8",
+      "subcategory": "preferencias"
+    },
+    {
+      "id": "nao-gosto",
+      "word": "Não gosto",
+      "emoji": "💔",
+      "bgColor": "#FCE7F3",
+      "textColor": "#9D174D",
+      "borderColor": "#FBCFE8",
+      "subcategory": "preferencias"
+    },
+    {
+      "ref": "comer",
+      "subcategory": "acoes"
+    },
+    {
+      "ref": "beber",
+      "subcategory": "acoes"
+    },
+    {
+      "id": "ir",
+      "word": "Ir",
+      "emoji": "🚶",
+      "bgColor": "#D1FAE5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "isCore": true,
+      "subcategory": "acoes"
+    },
+    {
+      "id": "sair",
+      "word": "Sair",
+      "emoji": "🚪",
+      "bgColor": "#F3E8FF",
+      "textColor": "#6B21A8",
+      "borderColor": "#E9D5FF",
+      "isCore": true,
+      "subcategory": "acoes"
+    },
+    {
+      "ref": "brincar",
+      "subcategory": "acoes"
+    },
+    {
+      "ref": "dormir",
+      "subcategory": "acoes"
+    },
+    {
+      "ref": "sentar",
+      "subcategory": "acoes"
+    },
+    {
+      "ref": "esperar",
+      "subcategory": "acoes"
+    },
+    {
+      "id": "parar",
+      "word": "Parar",
+      "emoji": "🛑",
+      "bgColor": "#FEE2E2",
+      "textColor": "#991B1B",
+      "borderColor": "#FECACA",
+      "subcategory": "acoes"
+    },
+    {
+      "id": "mais",
+      "word": "Mais",
+      "emoji": "➕",
+      "bgColor": "#FEF3C7",
+      "textColor": "#92400E",
+      "borderColor": "#FDE68A",
+      "isCore": true,
+      "subcategory": "acoes"
+    },
+    {
+      "ref": "feliz",
+      "subcategory": "estados"
+    },
+    {
+      "ref": "triste",
+      "subcategory": "estados"
+    },
+    {
+      "ref": "irritado",
+      "subcategory": "estados"
+    },
+    {
+      "ref": "bravo",
+      "subcategory": "estados"
+    },
+    {
+      "ref": "cansado",
+      "subcategory": "estados"
+    },
+    {
+      "ref": "entediado",
+      "subcategory": "estados"
+    },
+    {
+      "ref": "com-medo",
+      "subcategory": "estados"
+    },
+    {
+      "ref": "calmo",
+      "subcategory": "estados"
+    },
+    {
+      "id": "dor",
+      "word": "Dor",
+      "emoji": "😣",
+      "bgColor": "#FEE2E2",
+      "textColor": "#991B1B",
+      "borderColor": "#FECACA",
+      "subcategory": "estados"
+    },
+    {
+      "id": "sim",
+      "word": "Sim",
+      "emoji": "✅",
+      "bgColor": "#D1FAE5",
+      "textColor": "#065F46",
+      "borderColor": "#A7F3D0",
+      "isCore": true,
+      "subcategory": "respostas"
+    },
+    {
+      "id": "nao",
+      "word": "Não",
+      "emoji": "✖️",
+      "bgColor": "#FEE2E2",
+      "textColor": "#991B1B",
+      "borderColor": "#FECACA",
+      "isCore": true,
+      "subcategory": "respostas"
+    },
+    {
+      "ref": "agua",
+      "subcategory": "respostas"
+    },
+    {
+      "id": "banheiro",
+      "word": "Banheiro",
+      "emoji": "🚽",
+      "bgColor": "#F3E8FF",
+      "textColor": "#6B21A8",
+      "borderColor": "#E9D5FF",
+      "subcategory": "respostas"
+    },
+    {
+      "id": "ajuda",
+      "word": "Ajuda",
+      "emoji": "🆘",
+      "bgColor": "#FFE4E6",
+      "textColor": "#9F1239",
+      "borderColor": "#FECDD3",
+      "subcategory": "respostas"
+    }
+  ]
+}

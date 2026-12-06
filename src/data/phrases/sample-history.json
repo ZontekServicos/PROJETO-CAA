@@ -1,0 +1,44 @@
+[
+  {
+    "id": "h1",
+    "phrase": "Eu quero água.",
+    "time": "09:32",
+    "date": "Hoje",
+    "isFavorited": true
+  },
+  {
+    "id": "h2",
+    "phrase": "Estou com fome.",
+    "time": "08:15",
+    "date": "Hoje",
+    "isFavorited": false
+  },
+  {
+    "id": "h3",
+    "phrase": "Quero ir ao banheiro.",
+    "time": "07:45",
+    "date": "Hoje",
+    "isFavorited": false
+  },
+  {
+    "id": "h4",
+    "phrase": "Eu estou bem.",
+    "time": "18:20",
+    "date": "Ontem",
+    "isFavorited": true
+  },
+  {
+    "id": "h5",
+    "phrase": "Quero dormir.",
+    "time": "16:10",
+    "date": "Ontem",
+    "isFavorited": false
+  },
+  {
+    "id": "h6",
+    "phrase": "Estou com dor na cabeça.",
+    "time": "14:00",
+    "date": "Ontem",
+    "isFavorited": false
+  }
+]

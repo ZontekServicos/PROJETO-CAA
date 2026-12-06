@@ -1,0 +1,80 @@
+{
+  "id": "brinquedos",
+  "name": "Brinquedos",
+  "emoji": "🧸",
+  "bgColor": "#EDE9FE",
+  "textColor": "#5B21B6",
+  "borderColor": "#DDD6FE",
+  "subcategories": [
+    {
+      "id": "brinquedos",
+      "name": "Brinquedos",
+      "emoji": "📁"
+    }
+  ],
+  "cards": [
+    {
+      "id": "brinquedo",
+      "word": "Brinquedo",
+      "emoji": "🧸",
+      "bgColor": "#EDE9FE",
+      "textColor": "#5B21B6",
+      "borderColor": "#DDD6FE",
+      "subcategory": "brinquedos"
+    },
+    {
+      "id": "brinq-bola",
+      "word": "Bola",
+      "emoji": "⚽",
+      "bgColor": "#EDE9FE",
+      "textColor": "#5B21B6",
+      "borderColor": "#DDD6FE",
+      "subcategory": "brinquedos"
+    },
+    {
+      "id": "brinq-boneca",
+      "word": "Boneca",
+      "emoji": "🪆",
+      "bgColor": "#EDE9FE",
+      "textColor": "#5B21B6",
+      "borderColor": "#DDD6FE",
+      "subcategory": "brinquedos"
+    },
+    {
+      "id": "brinq-carrinho",
+      "word": "Carrinho",
+      "emoji": "🚗",
+      "bgColor": "#EDE9FE",
+      "textColor": "#5B21B6",
+      "borderColor": "#DDD6FE",
+      "subcategory": "brinquedos"
+    },
+    {
+      "id": "brinq-blocos",
+      "word": "Blocos",
+      "emoji": "🧱",
+      "bgColor": "#EDE9FE",
+      "textColor": "#5B21B6",
+      "borderColor": "#DDD6FE",
+      "subcategory": "brinquedos"
+    },
+    {
+      "id": "brinq-massinha",
+      "word": "Massinha",
+      "emoji": "🎨",
+      "bgColor": "#EDE9FE",
+      "textColor": "#5B21B6",
+      "borderColor": "#DDD6FE",
+      "subcategory": "brinquedos"
+    },
+    {
+      "id": "brinq-musica",
+      "word": "Música",
+      "emoji": "🎵",
+      "bgColor": "#EDE9FE",
+      "textColor": "#5B21B6",
+      "borderColor": "#DDD6FE",
+      "subcategory": "brinquedos"
+    }
+  ]
+}

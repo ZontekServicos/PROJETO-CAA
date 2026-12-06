@@ -1,0 +1,251 @@
+{
+  "id": "alfabeto",
+  "name": "Alfabeto",
+  "emoji": "🔤",
+  "bgColor": "#EEF2FF",
+  "textColor": "#312E81",
+  "borderColor": "#C7D2FE",
+  "subcategories": [
+    {
+      "id": "letras",
+      "name": "Letras",
+      "emoji": "📁"
+    }
+  ],
+  "cards": [
+    {
+      "id": "a",
+      "word": "A",
+      "emoji": "A",
+      "bgColor": "#EEF2FF",
+      "textColor": "#312E81",
+      "borderColor": "#C7D2FE",
+      "subcategory": "letras"
+    },
+    {
+      "id": "b",
+      "word": "B",
+      "emoji": "B",
+      "bgColor": "#EEF2FF",
+      "textColor": "#312E81",
+      "borderColor": "#C7D2FE",
+      "subcategory": "letras"
+    },
+    {
+      "id": "c",
+      "word": "C",
+      "emoji": "C",
+      "bgColor": "#EEF2FF",
+      "textColor": "#312E81",
+      "borderColor": "#C7D2FE",
+      "subcategory": "letras"
+    },
+    {
+      "id": "d",
+      "word": "D",
+      "emoji": "D",
+      "bgColor": "#EEF2FF",
+      "textColor": "#312E81",
+      "borderColor": "#C7D2FE",
+      "subcategory": "letras"
+    },
+    {
+      "id": "e",
+      "word": "E",
+      "emoji": "E",
+      "bgColor": "#EEF2FF",
+      "textColor": "#312E81",
+      "borderColor": "#C7D2FE",
+      "subcategory": "letras"
+    },
+    {
+      "id": "f",
+      "word": "F",
+      "emoji": "F",
+      "bgColor": "#EEF2FF",
+      "textColor": "#312E81",
+      "borderColor": "#C7D2FE",
+      "subcategory": "letras"
+    },
+    {
+      "id": "g",
+      "word": "G",
+      "emoji": "G",
+      "bgColor": "#EEF2FF",
+      "textColor": "#312E81",
+      "borderColor": "#C7D2FE",
+      "subcategory": "letras"
+    },
+    {
+      "id": "h",
+      "word": "H",
+      "emoji": "H",
+      "bgColor": "#EEF2FF",
+      "textColor": "#312E81",
+      "borderColor": "#C7D2FE",
+      "subcategory": "letras"
+    },
+    {
+      "id": "i",
+      "word": "I",
+      "emoji": "I",
+      "bgColor": "#EEF2FF",
+      "textColor": "#312E81",
+      "borderColor": "#C7D2FE",
+      "subcategory": "letras"
+    },
+    {
+      "id": "j",
+      "word": "J",
+      "emoji": "J",
+      "bgColor": "#EEF2FF",
+      "textColor": "#312E81",
+      "borderColor": "#C7D2FE",
+      "subcategory": "letras"
+    },
+    {
+      "id": "k",
+      "word": "K",
+      "emoji": "K",
+      "bgColor": "#EEF2FF",
+      "textColor": "#312E81",
+      "borderColor": "#C7D2FE",
+      "subcategory": "letras"
+    },
+    {
+      "id": "l",
+      "word": "L",
+      "emoji": "L",
+      "bgColor": "#EEF2FF",
+      "textColor": "#312E81",
+      "borderColor": "#C7D2FE",
+      "subcategory": "letras"
+    },
+    {
+      "id": "m",
+      "word": "M",
+      "emoji": "M",
+      "bgColor": "#EEF2FF",
+      "textColor": "#312E81",
+      "borderColor": "#C7D2FE",
+      "subcategory": "letras"
+    },
+    {
+      "id": "n",
+      "word": "N",
+      "emoji": "N",
+      "bgColor": "#EEF2FF",
+      "textColor": "#312E81",
+      "borderColor": "#C7D2FE",
+      "subcategory": "letras"
+    },
+    {
+      "id": "o",
+      "word": "O",
+      "emoji": "O",
+      "bgColor": "#EEF2FF",
+      "textColor": "#312E81",
+      "borderColor": "#C7D2FE",
+      "subcategory": "letras"
+    },
+    {
+      "id": "p",
+      "word": "P",
+      "emoji": "P",
+      "bgColor": "#EEF2FF",
+      "textColor": "#312E81",
+      "borderColor": "#C7D2FE",
+      "subcategory": "letras"
+    },
+    {
+      "id": "q",
+      "word": "Q",
+      "emoji": "Q",
+      "bgColor": "#EEF2FF",
+      "textColor": "#312E81",
+      "borderColor": "#C7D2FE",
+      "subcategory": "letras"
+    },
+    {
+      "id": "r",
+      "word": "R",
+      "emoji": "R",
+      "bgColor": "#EEF2FF",
+      "textColor": "#312E81",
+      "borderColor": "#C7D2FE",
+      "subcategory": "letras"
+    },
+    {
+      "id": "s",
+      "word": "S",
+      "emoji": "S",
+      "bgColor": "#EEF2FF",
+      "textColor": "#312E81",
+      "borderColor": "#C7D2FE",
+      "subcategory": "letras"
+    },
+    {
+      "id": "t",
+      "word": "T",
+      "emoji": "T",
+      "bgColor": "#EEF2FF",
+      "textColor": "#312E81",
+      "borderColor": "#C7D2FE",
+      "subcategory": "letras"
+    },
+    {
+      "id": "u",
+      "word": "U",
+      "emoji": "U",
+      "bgColor": "#EEF2FF",
+      "textColor": "#312E81",
+      "borderColor": "#C7D2FE",
+      "subcategory": "letras"
+    },
+    {
+      "id": "v",
+      "word": "V",
+      "emoji": "V",
+      "bgColor": "#EEF2FF",
+      "textColor": "#312E81",
+      "borderColor": "#C7D2FE",
+      "subcategory": "letras"
+    },
+    {
+      "id": "w",
+      "word": "W",
+      "emoji": "W",
+      "bgColor": "#EEF2FF",
+      "textColor": "#312E81",
+      "borderColor": "#C7D2FE",
+      "subcategory": "letras"
+    },
+    {
+      "id": "x",
+      "word": "X",
+      "emoji": "X",
+      "bgColor": "#EEF2FF",
+      "textColor": "#312E81",
+      "borderColor": "#C7D2FE",
+      "subcategory": "letras"
+    },
+    {
+      "id": "y",
+      "word": "Y",
+      "emoji": "Y",
+      "bgColor": "#EEF2FF",
+      "textColor": "#312E81",
+      "borderColor": "#C7D2FE",
+      "subcategory": "letras"
+    },
+    {
+      "id": "z",
+      "word": "Z",
+      "emoji": "Z",
+      "bgColor": "#EEF2FF",
+      "textColor": "#312E81",
+      "borderColor": "#C7D2FE",
+      "subcategory": "letras"
+    }
+  ]
+}

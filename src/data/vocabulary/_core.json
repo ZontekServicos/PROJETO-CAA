@@ -1,0 +1,94 @@
+{
+  "description": "Vocabulário núcleo, na ordem de exibição. {\"ref\": id} aponta para o cartão definido na categoria dele; definições aqui são cartões que só existem no núcleo.",
+  "cards": [
+    {
+      "ref": "eu"
+    },
+    {
+      "ref": "quero"
+    },
+    {
+      "ref": "nao-quero"
+    },
+    {
+      "ref": "ir"
+    },
+    {
+      "ref": "sair"
+    },
+    {
+      "ref": "sim"
+    },
+    {
+      "ref": "nao"
+    },
+    {
+      "ref": "mais"
+    },
+    {
+      "ref": "parar"
+    },
+    {
+      "ref": "ajuda"
+    },
+    {
+      "ref": "agua"
+    },
+    {
+      "id": "comida",
+      "word": "Comida",
+      "emoji": "🍽️",
+      "bgColor": "#FED7AA",
+      "textColor": "#7C2D12",
+      "borderColor": "#FDBA74",
+      "category": "comida",
+      "subcategory": "refeicoes"
+    },
+    {
+      "ref": "banheiro"
+    },
+    {
+      "ref": "dor"
+    },
+    {
+      "ref": "brincar"
+    },
+    {
+      "id": "fome",
+      "word": "Fome",
+      "emoji": "🍴",
+      "bgColor": "#FED7AA",
+      "textColor": "#7C2D12",
+      "borderColor": "#FDBA74",
+      "category": "comida",
+      "subcategory": "refeicoes"
+    },
+    {
+      "ref": "casa"
+    },
+    {
+      "ref": "escola"
+    },
+    {
+      "ref": "feliz"
+    },
+    {
+      "ref": "triste"
+    },
+    {
+      "ref": "cansado"
+    },
+    {
+      "ref": "mamãe"
+    },
+    {
+      "ref": "papai"
+    },
+    {
+      "ref": "professora"
+    },
+    {
+      "ref": "terapeuta"
+    }
+  ]
+}
