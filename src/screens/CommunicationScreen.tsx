@@ -1,28 +1,16 @@
 import { useState, useCallback, useEffect, useMemo } from "react";
 import type { CAACard } from "../types";
-import {
-  basicCards,
-  categories,
-  categoryCards,
-  quickAnswers,
-} from "../data/cards";
+import { quickAnswers } from "../data/phrases";
 import { getSuggestedIds } from "../data/suggestions";
 import CommunicationCard from "../components/CommunicationCard";
 import PhraseBar from "../components/PhraseBar";
 import { speak, speakPhrase, stop } from "../services/speechService";
 import { getPreferences } from "../services/preferences";
+import { filterCards } from "../services/vocabularyManager";
+import { HOME_CATEGORY_ID } from "../services/layoutService";
+import { useCategoryCards, useFavoriteCards, useVocabulary } from "../hooks/useVocabulary";
+import { flyToPhraseBar } from "../ui/flyToPhraseBar";
 import { Icon, categoryIcon } from "../ui/icons";
-
-const communicationCards = Array.from(
-  new Map(
-    [...basicCards, ...Object.values(categoryCards).flat()].map((card) => [
-      card.id,
-      card,
-    ]),
-  ).values(),
-);
-
-const cardsById = new Map(communicationCards.map((card) => [card.id, card]));
 
 const categoryFilters = [
   { id: "principais", label: "Principais" },
@@ -56,8 +44,15 @@ export default function CommunicationScreen() {
 
   useEffect(() => stop, []);
 
+  const vocabulary = useVocabulary();
+  // Home ("principais") comes in the caregiver's saved order.
+  const visibleCards = useCategoryCards(activeCategory);
+  // Visual anchors: pinned by the caregiver, always at the top of the home.
+  const anchorCards = useFavoriteCards();
+  const showAnchors = activeCategory === HOME_CATEGORY_ID && !search && anchorCards.length > 0;
+
   const categoryData =
-    categories.find((category) => category.id === activeCategory) ?? null;
+    vocabulary.categories.find((category) => category.id === activeCategory) ?? null;
 
   const subcategories = categoryData?.subcategories?.length
     ? [
@@ -69,26 +64,19 @@ export default function CommunicationScreen() {
       ]
     : [];
 
-  const visibleCards =
-    categoryData?.subcategories?.flatMap((subcategory) => subcategory.items) ??
-    communicationCards.filter((card) => card.category === activeCategory);
-
-  const filtered = visibleCards.filter((card) => {
-    const matchesSearch =
-      !search || card.word.toLowerCase().includes(search.toLowerCase());
-    const matchesSubcategory =
-      activeSubcategory === "todos" || card.subcategory === activeSubcategory;
-    return matchesSearch && matchesSubcategory;
-  });
+  const filtered = useMemo(
+    () => filterCards(visibleCards, { search, subcategoryId: activeSubcategory }),
+    [visibleCards, search, activeSubcategory],
+  );
 
   // Deterministic "next concept" hints. They only highlight — every category
   // stays reachable regardless of what is suggested.
   const suggestedCards = useMemo(() => {
     return getSuggestedIds(selectedCards)
-      .map((id) => cardsById.get(id))
+      .map((id) => vocabulary.byId.get(id))
       .filter((card): card is CAACard => Boolean(card))
       .slice(0, 8);
-  }, [selectedCards]);
+  }, [selectedCards, vocabulary]);
 
   const suggestedIds = useMemo(
     () => new Set(suggestedCards.map((card) => card.id)),
@@ -101,7 +89,9 @@ export default function CommunicationScreen() {
     setSearch("");
   };
 
-  const handleCardSelect = useCallback((card: CAACard) => {
+  const handleCardSelect = useCallback((card: CAACard, element?: HTMLElement) => {
+    // Cause → effect: the pictogram flies into the phrase bar.
+    flyToPhraseBar(element, card);
     // Any new tap interrupts whatever is playing (no overlapping audio).
     stop();
     setIsSpeaking(false);
@@ -274,7 +264,7 @@ export default function CommunicationScreen() {
               <button
                 key={`suggestion-${card.id}`}
                 type="button"
-                onClick={() => handleCardSelect(card)}
+                onClick={(event) => handleCardSelect(card, event.currentTarget)}
                 className="press flex-shrink-0 flex items-center gap-1.5 rounded-xl px-2.5"
                 style={{
                   background: "var(--surface)",
@@ -286,7 +276,7 @@ export default function CommunicationScreen() {
                 }}
                 aria-label={`Sugestão: ${card.word}`}
               >
-                <span style={{ fontSize: 16 }}>{card.emoji}</span>
+                <span data-card-pictogram style={{ fontSize: 16 }}>{card.emoji}</span>
                 <span>{card.word}</span>
               </button>
             ))}
@@ -390,6 +380,27 @@ export default function CommunicationScreen() {
       )}
 
       <div className="flex-1 overflow-y-auto p-3">
+        {showAnchors && (
+          <section className="anchor-zone p-2.5 mb-3" aria-label="Âncoras">
+            <div className="flex items-center gap-1.5 px-1 pb-2" style={{ color: "#8A5A00" }}>
+              <Icon.favorite size={15} strokeWidth={2.4} fill="#F5C451" aria-hidden="true" />
+              <span style={{ fontSize: 13, fontWeight: 800 }}>Âncoras</span>
+            </div>
+            <div className="grid gap-2" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
+              {anchorCards.map((card) => (
+                <CommunicationCard
+                  key={`anchor-${card.id}`}
+                  card={card}
+                  onSelect={handleCardSelect}
+                  isAnchor
+                  isSelected={selectedCards.some((selected) => selected.id === card.id)}
+                  isSpeaking={speakingCardId === card.id}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+
         {filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 gap-3" style={{ color: "var(--ink-faint)" }}>
             <Icon.search size={40} strokeWidth={1.6} aria-hidden="true" />

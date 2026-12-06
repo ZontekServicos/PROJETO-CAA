@@ -1,37 +1,46 @@
+import { memo, useState } from 'react';
 import type { CAACard } from '../types';
 import { Icon } from '../ui/icons';
 
 interface CommunicationCardProps {
   card: CAACard;
-  onSelect: (card: CAACard) => void;
+  /** `element` is the tapped card, used for the fly-to-phrase animation. */
+  onSelect: (card: CAACard, element: HTMLElement) => void;
   isSelected?: boolean;
   /** The word on this card is being spoken right now. */
   isSpeaking?: boolean;
   /** This card is a suggested next concept (hint only, never a requirement). */
   isSuggested?: boolean;
+  /** Rendered inside the anchors zone: strong, stable highlight. */
+  isAnchor?: boolean;
   size?: 'normal' | 'small';
 }
 
 /**
- * A single CAA card: concept pictogram + written word, always together.
+ * A single CAA card: concept pictogram (emoji or photo) + written word.
  *
- * Visual states are deliberately quiet and clearly distinct:
- *   normal    → clean white surface, hairline border
- *   pressed   → small scale-down (.press)
+ * Visual states:
+ *   pressed   → scale 0.95 (.press)
+ *   chosen    → one-shot glow + bounce (.select-glow), cause → effect
  *   selected  → soft color tint + accent ring + check badge
+ *   anchor    → golden border with a raised edge + star badge
+ *   favorite  → small star in the grid (the card never moves)
  *   suggested → tiny dot hint, nothing more
  *   speaking  → gentle ring pulse + small audio badge
  */
-export default function CommunicationCard({
+function CommunicationCard({
   card,
   onSelect,
   isSelected,
   isSpeaking,
   isSuggested,
+  isAnchor,
   size = 'normal',
 }: CommunicationCardProps) {
+  const [glowKey, setGlowKey] = useState(0);
   const isSmall = size === 'small';
   const showSuggestedHint = Boolean(isSuggested) && !isSelected && !isSpeaking;
+  const showStar = (isAnchor || card.favorite) && !isSelected && !isSpeaking;
 
   const discSize = isSmall ? 40 : 52;
   const emojiSize = isSmall ? 24 : 30;
@@ -39,16 +48,32 @@ export default function CommunicationCard({
   const borderColor = isSelected || isSpeaking ? card.textColor : 'var(--hairline)';
   const borderWidth = isSelected || isSpeaking ? 2 : 1;
 
+  const classes = [
+    'press relative flex flex-col items-center justify-center overflow-hidden',
+    isSpeaking && 'speaking-glow',
+    showSuggestedHint && 'suggested-hint',
+    isAnchor && 'anchor-card',
+    glowKey > 0 && 'select-glow',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
     <button
-      onClick={() => onSelect(card)}
+      // The glow class is removed when its animation ends, so the next tap replays it.
+      onClick={(event) => {
+        setGlowKey((key) => key + 1);
+        onSelect(card, event.currentTarget);
+      }}
+      onAnimationEnd={(event) => {
+        if (event.animationName === 'selectGlow') setGlowKey(0);
+      }}
       type="button"
       aria-pressed={Boolean(isSelected)}
-      aria-label={`${card.word}${isSpeaking ? ', falando' : ''}`}
-      className={`press relative flex flex-col items-center justify-center overflow-hidden${
-        isSpeaking ? ' speaking-glow' : ''
-      }${showSuggestedHint ? ' suggested-hint' : ''}`}
+      aria-label={`${card.word}${isAnchor || card.favorite ? ', âncora' : ''}${isSpeaking ? ', falando' : ''}`}
+      className={classes}
       style={{
+        ['--glow' as string]: card.textColor,
         background: isSelected ? card.bgColor : 'var(--surface)',
         border: `${borderWidth}px solid ${borderColor}`,
         borderRadius: 'var(--r-lg)',
@@ -75,16 +100,30 @@ export default function CommunicationCard({
           <Icon.speak size={14} strokeWidth={2.4} />
         </span>
       )}
+      {showStar && (
+        <span
+          className="absolute flex items-center justify-center"
+          style={{ top: 6, right: 6, color: '#E9A800' }}
+          aria-hidden="true"
+        >
+          <Icon.favorite size={isAnchor ? 16 : 13} strokeWidth={2.4} fill="#F5C451" />
+        </span>
+      )}
 
       <span
-        className="flex items-center justify-center rounded-full flex-shrink-0"
+        data-card-pictogram
+        className="flex items-center justify-center rounded-full flex-shrink-0 overflow-hidden"
         style={{
           width: discSize,
           height: discSize,
           background: isSelected ? 'rgba(255,255,255,0.6)' : card.bgColor,
         }}
       >
-        <span style={{ fontSize: emojiSize, lineHeight: 1 }}>{card.emoji}</span>
+        {card.image ? (
+          <img src={card.image} alt="" className="w-full h-full object-cover" draggable={false} />
+        ) : (
+          <span style={{ fontSize: emojiSize, lineHeight: 1 }}>{card.emoji}</span>
+        )}
       </span>
 
       <span
@@ -102,3 +141,11 @@ export default function CommunicationCard({
     </button>
   );
 }
+
+/**
+ * Memoized: a card re-renders only when its own props change. The screens pass
+ * stable `onSelect` callbacks and LayoutService returns the same card object
+ * while nothing about that card changed, so favoriting or reordering touches
+ * only the cards involved — not the whole grid.
+ */
+export default memo(CommunicationCard);

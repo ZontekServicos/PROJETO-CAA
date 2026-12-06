@@ -25,11 +25,15 @@ export default function PhraseBar({
 
   return (
     <div
-      className="flex flex-col gap-2 px-3 pt-2.5 pb-2.5 bg-white"
+      className={`flex flex-col gap-2 px-3 pt-2.5 pb-2.5 bg-white transition-colors${
+        isSpeaking ? ' phrase-active' : ''
+      }`}
       style={{ borderBottom: '1px solid var(--hairline)' }}
     >
-      {/* Chips row — the communication being built is the visual priority */}
+      {/* Chips row — the communication being built is the visual priority.
+          `data-phrase-target` is where tapped cards fly to (flyToPhraseBar). */}
       <div
+        data-phrase-target
         className="flex items-center gap-2 overflow-x-auto no-scrollbar"
         style={{ minHeight: 46 }}
       >
@@ -37,17 +41,23 @@ export default function PhraseBar({
           selectedCards.map((card, idx) => (
             <button
               key={`${card.id}-${idx}`}
+              data-phrase-chip
               type="button"
               onClick={() => onRemove(idx)}
-              className="chip-pop press flex-shrink-0 flex items-center gap-1.5 rounded-xl pl-2 pr-1.5 py-1.5"
+              className="chip-land press flex-shrink-0 flex items-center gap-1.5 rounded-xl pl-2 pr-1.5 py-1.5"
               style={{
                 background: card.bgColor,
                 border: `1px solid ${card.borderColor}`,
                 minHeight: 44,
+                animationDelay: isSpeaking ? `${idx * 120}ms` : undefined,
               }}
               aria-label={`Remover ${card.word}`}
             >
-              <span style={{ fontSize: 18 }}>{card.emoji}</span>
+              {card.image ? (
+                <img src={card.image} alt="" className="rounded-md object-cover" style={{ width: 22, height: 22 }} />
+              ) : (
+                <span style={{ fontSize: 18 }}>{card.emoji}</span>
+              )}
               <span className="text-sm" style={{ color: 'var(--ink)', fontWeight: 700 }}>
                 {card.word}
               </span>

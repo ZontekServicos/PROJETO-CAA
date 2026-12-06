@@ -8,6 +8,11 @@
  */
 import {
   Accessibility,
+  ArrowDown,
+  ArrowUp,
+  GripVertical,
+  ImagePlus,
+  ShieldCheck,
   ArrowLeft,
   Bath,
   Blocks,
@@ -84,6 +89,11 @@ export const Icon = {
   favoriteOff: StarOff,
   used: TrendingUp,
   mail: Mail,
+  moveUp: ArrowUp,
+  moveDown: ArrowDown,
+  drag: GripVertical,
+  image: ImagePlus,
+  caregiver: ShieldCheck,
 } as const;
 
 const CATEGORY_ICONS: Record<string, LucideIcon> = {

@@ -1,20 +1,19 @@
 import { useState } from 'react';
 import { usePreferences } from '../hooks/usePreferences';
 import { setPreference } from '../services/preferences';
+import { setVoicePitch, setVoiceRate, voiceLimits } from '../services/speechConfigurationService';
 import { Icon, type LucideIcon } from '../ui/icons';
-import {
-  BarChart3,
-  Cake,
-  FolderTree,
-  KeyRound,
-  MessageSquarePlus,
-} from 'lucide-react';
+import { Cake } from 'lucide-react';
+import HoldToUnlock from '../components/HoldToUnlock';
+import CaregiverScreen from './CaregiverScreen';
 
 interface SettingsItem {
   id: string;
   label: string;
   type: 'toggle' | 'select' | 'slider';
   options?: string[];
+  /** Slider range; defaults to 0–100 step 1. */
+  range?: { min: number; max: number; step: number };
 }
 
 const settingsGroups: { title: string; icon: LucideIcon; items: SettingsItem[] }[] = [
@@ -35,7 +34,8 @@ const settingsGroups: { title: string; icon: LucideIcon; items: SettingsItem[] }
     items: [
       { id: 'speak-on-tap', label: 'Falar ao tocar', type: 'toggle' },
       { id: 'auto-read', label: 'Leitura automática', type: 'toggle' },
-      { id: 'voice-speed', label: 'Velocidade da voz', type: 'slider' },
+      { id: 'voice-speed', label: 'Velocidade da voz', type: 'slider', range: voiceLimits.rate },
+      { id: 'voice-pitch', label: 'Tom da voz', type: 'slider', range: voiceLimits.pitch },
       { id: 'volume', label: 'Volume', type: 'slider' },
     ],
   },
@@ -50,12 +50,10 @@ const settingsGroups: { title: string; icon: LucideIcon; items: SettingsItem[] }
   },
 ];
 
-const caregiverActions: { icon: LucideIcon; label: string; tint: string; ink: string }[] = [
-  { icon: Icon.add, label: 'Adicionar cartões', tint: '#DEF7EC', ink: '#065F46' },
-  { icon: FolderTree, label: 'Reorganizar categorias', tint: '#DBEAFE', ink: '#1D4ED8' },
-  { icon: MessageSquarePlus, label: 'Criar frases', tint: '#F3E8FF', ink: '#6B21A8' },
-  { icon: BarChart3, label: 'Ver estatísticas de uso', tint: '#FEF3C7', ink: '#92400E' },
-  { icon: Icon.settings, label: 'Configurar preferências', tint: '#EEF1FE', ink: '#4F6EF7' },
+const caregiverFeatures: { icon: LucideIcon; label: string; detail: string }[] = [
+  { icon: Icon.drag, label: 'Organizar a tela inicial', detail: 'Defina onde cada cartão fica' },
+  { icon: Icon.favorite, label: 'Âncoras visuais', detail: 'Fixe os cartões mais importantes no topo' },
+  { icon: Icon.add, label: 'Criar cartões', detail: 'Com emoji ou foto, em qualquer categoria' },
 ];
 
 interface ToggleState { [key: string]: boolean; }
@@ -71,11 +69,11 @@ export default function ProfileScreen() {
   });
 
   const [sliders, setSliders] = useState<SliderState>({
-    'voice-speed': 70,
     volume: 80,
   });
 
   const [activeSection, setActiveSection] = useState<'profile' | 'settings' | 'caregiver'>('profile');
+  const [caregiverOpen, setCaregiverOpen] = useState(false);
 
   const prefs = usePreferences();
 
@@ -90,6 +88,25 @@ export default function ProfileScreen() {
       return;
     }
     setToggles((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  // Voice rate/pitch are persisted and applied by speechConfigurationService;
+  // volume is still a local placeholder.
+  const sliderValue = (id: string) => {
+    if (id === 'voice-speed') return prefs.voiceRate;
+    if (id === 'voice-pitch') return prefs.voicePitch;
+    return sliders[id] ?? 0;
+  };
+
+  const sliderLabel = (id: string) =>
+    id === 'voice-speed' || id === 'voice-pitch'
+      ? `${Math.round(sliderValue(id) * 100)}%`
+      : `${sliderValue(id)}%`;
+
+  const handleSlider = (id: string, value: number) => {
+    if (id === 'voice-speed') return setVoiceRate(value);
+    if (id === 'voice-pitch') return setVoicePitch(value);
+    setSliders((prev) => ({ ...prev, [id]: value }));
   };
 
   return (
@@ -240,16 +257,18 @@ export default function ProfileScreen() {
                           <div className="flex items-center gap-2" style={{ width: 120 }}>
                             <input
                               type="range"
-                              min={0}
-                              max={100}
-                              value={sliders[item.id] ?? 70}
-                              onChange={(e) => setSliders((prev) => ({ ...prev, [item.id]: Number(e.target.value) }))}
+                              min={item.range?.min ?? 0}
+                              max={item.range?.max ?? 100}
+                              step={item.range?.step ?? 1}
+                              value={sliderValue(item.id)}
+                              onChange={(e) => handleSlider(item.id, Number(e.target.value))}
                               className="flex-1"
                               style={{ accentColor: 'var(--color-primary)' }}
                               aria-label={item.label}
+                              aria-valuetext={sliderLabel(item.id)}
                             />
-                            <span className="text-xs font-700" style={{ color: 'var(--ink-faint)', minWidth: 28 }}>
-                              {sliders[item.id] ?? 70}%
+                            <span className="text-xs font-700" style={{ color: 'var(--ink-faint)', minWidth: 34 }}>
+                              {sliderLabel(item.id)}
                             </span>
                           </div>
                         )}
@@ -268,40 +287,43 @@ export default function ProfileScreen() {
               className="flex items-center gap-3 rounded-2xl px-4 py-3.5"
               style={{ background: '#FFF8EC', border: '1px solid #FCE4B6' }}
             >
-              <KeyRound size={22} strokeWidth={2.2} style={{ color: '#B45309' }} aria-hidden="true" />
+              <Icon.caregiver size={22} strokeWidth={2.2} style={{ color: '#B45309' }} aria-hidden="true" />
               <div className="flex-1">
                 <p className="font-700 text-sm" style={{ color: '#92400E' }}>Área protegida</p>
                 <p className="text-xs font-500 mt-0.5" style={{ color: '#B45309' }}>
-                  Requer PIN do cuidador para acessar
+                  Segure o botão por 2 segundos. Um toque rápido não abre, evitando mudanças acidentais.
                 </p>
               </div>
             </div>
 
-            {caregiverActions.map((item) => {
+            {caregiverFeatures.map((item) => {
               const RowIcon = item.icon;
               return (
-                <button
+                <div
                   key={item.label}
-                  type="button"
-                  disabled
-                  aria-label={`${item.label} (indisponível nesta versão)`}
-                  className="flex items-center gap-3 bg-white rounded-2xl px-4 py-3.5 text-left"
+                  className="flex items-center gap-3 bg-white rounded-2xl px-4 py-3"
                   style={{ border: '1px solid var(--hairline)' }}
                 >
                   <div
                     className="flex items-center justify-center rounded-xl flex-shrink-0"
-                    style={{ width: 42, height: 42, background: item.tint, color: item.ink }}
+                    style={{ width: 40, height: 40, background: '#EEF1FE', color: 'var(--color-primary)' }}
                   >
-                    <RowIcon size={19} strokeWidth={2.2} aria-hidden="true" />
+                    <RowIcon size={18} strokeWidth={2.2} aria-hidden="true" />
                   </div>
-                  <span className="flex-1 font-700 text-sm" style={{ color: 'var(--ink)' }}>{item.label}</span>
-                  <Icon.next size={18} strokeWidth={2} style={{ color: '#CBD3E0' }} aria-hidden="true" />
-                </button>
+                  <div className="flex-1">
+                    <p className="font-700 text-sm" style={{ color: 'var(--ink)' }}>{item.label}</p>
+                    <p className="text-xs font-500" style={{ color: 'var(--ink-faint)' }}>{item.detail}</p>
+                  </div>
+                </div>
               );
             })}
+
+            <HoldToUnlock label="Entrar na área do cuidador" holdMs={2000} onUnlock={() => setCaregiverOpen(true)} />
           </div>
         )}
       </div>
+
+      {caregiverOpen && <CaregiverScreen onClose={() => setCaregiverOpen(false)} />}
     </div>
   );
 }

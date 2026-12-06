@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { sampleFavorites, basicCards } from '../data/cards';
+import { sampleFavorites } from '../data/phrases';
 import { speak } from '../services/speechService';
+import { vocabularyManager } from '../services/vocabularyManager';
 import { Icon } from '../ui/icons';
 
-const mostUsed = basicCards.slice(0, 6);
+// No usage statistics yet: show the first core cards.
+const mostUsed = vocabularyManager.getCoreCards().slice(0, 6);
 
 export default function FavoritesScreen() {
   const [favorites, setFavorites] = useState(sampleFavorites);

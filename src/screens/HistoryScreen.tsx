@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { sampleHistory } from '../data/cards';
+import { sampleHistory } from '../data/phrases';
 import type { HistoryEntry } from '../types';
 import { speak } from '../services/speechService';
 import { Icon } from '../ui/icons';

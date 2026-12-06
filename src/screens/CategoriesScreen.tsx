@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { CAACard } from "../types";
-import { categories, categoryCards, basicCards } from "../data/cards";
 import CommunicationCard from "../components/CommunicationCard";
 import PhraseBar from "../components/PhraseBar";
 import { speak, speakPhrase, stop } from "../services/speechService";
 import { getPreferences } from "../services/preferences";
+import { filterCards } from "../services/vocabularyManager";
+import { useCategoryCards, useVocabulary } from "../hooks/useVocabulary";
+import { flyToPhraseBar } from "../ui/flyToPhraseBar";
 import { Icon, categoryIcon } from "../ui/icons";
 
 export default function CategoriesScreen() {
@@ -18,19 +20,12 @@ export default function CategoriesScreen() {
 
   useEffect(() => stop, []);
 
+  const { categories } = useVocabulary();
+  const currentCards = useCategoryCards(activeCategory);
+
   const currentCat = categories.find(
     (category) => category.id === activeCategory,
   );
-
-  const currentCards = useMemo(() => {
-    if (!activeCategory) return [];
-    const cards =
-      currentCat?.subcategories?.flatMap((subcategory) => subcategory.items) ??
-      categoryCards[activeCategory] ??
-      basicCards.filter((card) => card.category === activeCategory);
-
-    return cards;
-  }, [activeCategory, currentCat]);
 
   const subcategories = useMemo(() => {
     if (!currentCat?.subcategories || currentCat.subcategories.length === 0) {
@@ -47,15 +42,7 @@ export default function CategoriesScreen() {
   }, [currentCat]);
 
   const filteredCards = useMemo(
-    () =>
-      currentCards.filter((card) => {
-        const matchesSearch =
-          !search || card.word.toLowerCase().includes(search.toLowerCase());
-        const matchesSubcategory =
-          activeSubcategory === "todos" ||
-          card.subcategory === activeSubcategory;
-        return matchesSearch && matchesSubcategory;
-      }),
+    () => filterCards(currentCards, { search, subcategoryId: activeSubcategory }),
     [activeSubcategory, currentCards, search],
   );
 
@@ -65,7 +52,9 @@ export default function CategoriesScreen() {
     setSearch("");
   };
 
-  const handleCardSelect = (card: CAACard) => {
+  // Stable identity: memoized cards don't re-render when this screen does.
+  const handleCardSelect = useCallback((card: CAACard, element?: HTMLElement) => {
+    flyToPhraseBar(element, card);
     stop();
     setIsSpeaking(false);
     setSpeakError(false);
@@ -78,7 +67,7 @@ export default function CategoriesScreen() {
     } else {
       setSpeakingCardId(null);
     }
-  };
+  }, []);
 
   const handleRemove = (index: number) => {
     stop();
