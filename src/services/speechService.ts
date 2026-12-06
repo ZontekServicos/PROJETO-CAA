@@ -22,7 +22,9 @@ export interface SpeakCallbacks {
 
 type SpeakArg = SpeakCallbacks | (() => void)
 
+// Defaults only; the persisted values are applied by speechConfigurationService.
 let rate = 0.9
+let pitch = 1
 let selectedVoice: SpeechSynthesisVoice | null = null
 let activeUtterance: SpeechSynthesisUtterance | null = null
 let speaking = false
@@ -57,6 +59,11 @@ export function setRate(nextRate: number): void {
   rate = Math.min(2, Math.max(0.1, nextRate))
 }
 
+export function setPitch(nextPitch: number): void {
+  if (!Number.isFinite(nextPitch)) return
+  pitch = Math.min(2, Math.max(0, nextPitch))
+}
+
 export function setVoice(voice: SpeechSynthesisVoice | null): void {
   selectedVoice = voice
 }
@@ -79,7 +86,7 @@ export function speak(text: string, arg?: SpeakArg): boolean {
   const utterance = new SpeechSynthesisUtterance(normalizedText)
   utterance.lang = "pt-BR"
   utterance.rate = rate
-  utterance.pitch = 1
+  utterance.pitch = pitch
   if (selectedVoice) utterance.voice = selectedVoice
 
   utterance.onstart = () => {

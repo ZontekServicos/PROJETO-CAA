@@ -1,57 +1,49 @@
+import type { Preferences } from "../types/storage"
+import { preferencesRepository } from "../repositories"
+import { DEFAULT_PREFERENCES } from "../repositories/schemas"
+
 /**
- * Lightweight, persisted user/caregiver preferences.
+ * Persisted user/caregiver preferences (single document `default`).
  *
- * Kept intentionally small and framework-free so the caregiver/settings area can
- * grow on top of it. Read with `getPreferences()`, change with `setPreference()`,
- * and observe with `subscribePreferences()` (used by the `usePreferences` hook).
+ * Read with `getPreferences()`, change with `setPreference()` /
+ * `updatePreferences()`, observe with `subscribePreferences()` (used by the
+ * `usePreferences` hook and by the speech configuration).
  */
+export type { Preferences }
 
-export interface Preferences {
-  /** Speak the word out loud the moment a card is tapped. Default: on. */
-  speakOnTap: boolean
+const DOC_ID = "default"
+
+function read(): Preferences {
+  return preferencesRepository.get(DOC_ID) ?? { ...DEFAULT_PREFERENCES }
 }
 
-const STORAGE_KEY = "caa.preferences.v1"
-
-const DEFAULTS: Preferences = {
-  speakOnTap: true,
-}
-
+let current: Preferences = read()
 const listeners = new Set<() => void>()
 
-function load(): Preferences {
-  if (typeof window === "undefined") return { ...DEFAULTS }
+preferencesRepository.subscribe(() => {
+  current = read()
+  listeners.forEach((listener) => listener())
+})
 
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY)
-    if (!raw) return { ...DEFAULTS }
-    const parsed = JSON.parse(raw) as Partial<Preferences>
-    return { ...DEFAULTS, ...parsed }
-  } catch {
-    return { ...DEFAULTS }
-  }
-}
-
-let current: Preferences = load()
-
+/** Stable snapshot: the same object until something changes. */
 export function getPreferences(): Preferences {
   return current
+}
+
+export function updatePreferences(patch: Partial<Preferences>): void {
+  const changed = (Object.keys(patch) as Array<keyof Preferences>).some(
+    (key) => !Object.is(current[key], patch[key]),
+  )
+  if (!changed) return
+  // The repository validates (and clamps) before writing, then notifies.
+  preferencesRepository.set(DOC_ID, { ...current, ...patch })
 }
 
 export function setPreference<K extends keyof Preferences>(
   key: K,
   value: Preferences[K],
 ): void {
-  if (current[key] === value) return
-  current = { ...current, [key]: value }
-
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(current))
-  } catch {
-    // Ignore persistence failures (private mode, storage disabled, ...).
-  }
-
-  listeners.forEach((listener) => listener())
+  updatePreferences({ [key]: value } as Partial<Preferences>)
 }
 
 export function subscribePreferences(listener: () => void): () => void {
