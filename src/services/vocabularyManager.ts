@@ -2,6 +2,7 @@ import { allCards, categories as seedCategories, coreCards, ID_ALIASES } from ".
 import type { CAACard, Category, Subcategory } from "../types"
 import type { CustomCard, CustomCardInput, CustomCardPatch } from "../types/storage"
 import { customCardRepository, type StorageRepository } from "../repositories"
+import { CUSTOM_ID_PREFIX, isCustomCardId } from "../repositories/schemas"
 
 /**
  * Vocabulary provider: the static JSON vocabulary (`data/vocabulary/`) merged
@@ -53,7 +54,7 @@ function createId(): string {
     typeof crypto !== "undefined" && "randomUUID" in crypto
       ? crypto.randomUUID().slice(0, 8)
       : Math.random().toString(36).slice(2, 10)
-  return `custom-${Date.now().toString(36)}-${random}`
+  return `${CUSTOM_ID_PREFIX}${Date.now().toString(36)}-${random}`
 }
 
 export class VocabularyManager {
@@ -72,10 +73,18 @@ export class VocabularyManager {
   ) {
     this.seedCards = uniqueById(seedCardList)
     this.seedIds = new Set(this.seedCards.map((card) => card.id))
-    repository.subscribe(() => {
+    this.unsubscribeRepository = repository.subscribe(() => {
       this.snapshot = null
       this.listeners.forEach((listener) => listener())
     })
+  }
+
+  private readonly unsubscribeRepository: () => void
+
+  /** Releases subscriptions (dev hot reload). */
+  dispose(): void {
+    this.unsubscribeRepository()
+    this.listeners.clear()
   }
 
   // ---- Reading ------------------------------------------------------------
@@ -97,8 +106,11 @@ export class VocabularyManager {
     return this.getSnapshot().cards
   }
 
-  /** Current id of a card; old ids of unified concepts map to the new one. */
-  resolveId = (id: string): string => this.aliases[id] ?? id
+  /**
+   * Current id of a card; old ids of unified concepts map to the new one.
+   * Custom ids (`custom-…`) are never aliased.
+   */
+  resolveId = (id: string): string => (isCustomCardId(id) ? id : (this.aliases[id] ?? id))
 
   /** Accepts old (unified) ids too. */
   getCard(id: string): CAACard | undefined {
@@ -186,9 +198,12 @@ export class VocabularyManager {
   // ---- Merge ---------------------------------------------------------------
 
   private sortedCustomCards(): CustomCard[] {
+    // Only well-formed custom ids stored under their own key: a corrupted or
+    // hand-edited entry can never shadow or impersonate a built-in card.
     return this.repository
-      .list()
-      .filter((card) => !this.seedIds.has(card.id))
+      .entries()
+      .filter(([key, card]) => key === card.id && isCustomCardId(card.id) && !this.seedIds.has(card.id))
+      .map(([, card]) => card)
       .sort((a, b) => a.order - b.order || a.createdAt.localeCompare(b.createdAt))
   }
 
@@ -234,3 +249,7 @@ export const vocabularyManager = new VocabularyManager(
   customCardRepository,
   ID_ALIASES,
 )
+
+if (import.meta.hot) {
+  import.meta.hot.dispose(() => vocabularyManager.dispose())
+}

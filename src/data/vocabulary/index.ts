@@ -18,6 +18,7 @@
  * To add a category: create `<id>.json` following VocabularyCategoryFile and
  * add it to CATEGORY_FILES. `validateVocabulary()` reports mistakes at startup.
  */
+import { CUSTOM_ID_PREFIX } from "../../repositories/schemas"
 import type { CAACard, Category } from "../../types"
 import type {
   CardEntity,
@@ -74,7 +75,8 @@ export const ID_ALIASES: Readonly<Record<string, string>> =
   (aliasesFile satisfies { aliases: Record<string, string> }).aliases
 
 /** Current id for any id, old or new. */
-export const resolveCardId = (id: string): string => ID_ALIASES[id] ?? id
+export const resolveCardId = (id: string): string =>
+  id.startsWith(CUSTOM_ID_PREFIX) ? id : (ID_ALIASES[id] ?? id)
 
 const isReference = (entry: object): entry is { ref: string } => "ref" in entry
 
@@ -161,6 +163,16 @@ export function validateVocabulary(
       problems.push(`_core.json cards[${index}]: referência a id inexistente "${entry.ref}"`)
     }
   })
+
+  // Custom-card namespace is reserved: no static id or alias may use it.
+  for (const [id, where] of definedIn) {
+    if (id.startsWith(CUSTOM_ID_PREFIX)) problems.push(`${where}: id "${id}" usa o prefixo reservado "${CUSTOM_ID_PREFIX}"`)
+  }
+  for (const [oldId, currentId] of Object.entries(aliases)) {
+    if (oldId.startsWith(CUSTOM_ID_PREFIX) || currentId.startsWith(CUSTOM_ID_PREFIX)) {
+      problems.push(`_aliases.json: "${oldId}" → "${currentId}" usa o prefixo reservado "${CUSTOM_ID_PREFIX}"`)
+    }
+  }
 
   // Unified ids: an old id must never be defined or referenced again.
   for (const [oldId, currentId] of Object.entries(aliases)) {

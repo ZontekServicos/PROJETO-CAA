@@ -6,6 +6,7 @@ import { layoutService } from '../../services/layoutService';
 import { prepareCardImage } from '../../services/imageService';
 import { speak } from '../../services/speechService';
 import { useVocabulary } from '../../hooks/useVocabulary';
+import { getStorageStatus } from '../../repositories';
 import { Icon } from '../../ui/icons';
 
 const EMOJI_PICKS = ['⭐', '🍪', '🧃', '🎈', '🐶', '🐱', '🚗', '🏠', '🎵', '⚽', '📺', '🛝', '🧸', '👵', '👴', '🏊'];
@@ -81,7 +82,11 @@ export default function CardCreatorPanel() {
         subcategoryId: subcategoryId === CUSTOM_SUBCATEGORY.id ? undefined : subcategoryId,
       });
       if (pinAsAnchor) layoutService.toggleFavorite(card.id);
-      setCreated(`"${card.word}" criado em ${category?.name ?? categoryId}.`);
+      if (getStorageStatus().mode === 'persistent') {
+        setCreated(`"${card.word}" criado em ${category?.name ?? categoryId}.`);
+      } else {
+        setError(`"${card.word}" foi criado, mas NÃO foi salvo: ele some ao fechar o app.`);
+      }
       setWord('');
       setImage(undefined);
       setPinAsAnchor(false);

@@ -1,5 +1,15 @@
 import type { CustomCard, HomeLayout, Preferences } from "../types/storage"
 
+/**
+ * Mandatory prefix of every custom card id. Static vocabulary ids may never
+ * start with it (checked by the vocabulary validator), so a custom card can
+ * never collide with, or be redirected by an alias to, a built-in card.
+ */
+export const CUSTOM_ID_PREFIX = "custom-"
+
+export const isCustomCardId = (id: string): boolean =>
+  id.startsWith(CUSTOM_ID_PREFIX) && id.length > CUSTOM_ID_PREFIX.length
+
 /** Allowed range of the voice controls (also used by the Profile sliders). */
 export const VOICE_LIMITS = {
   rate: { min: 0.5, max: 1.5, step: 0.05 },
@@ -70,6 +80,7 @@ export function validateCustomCard(value: unknown): CustomCard | null {
   const { id, word, emoji, categoryId, subcategoryId } = value
   if (
     !isNonEmptyString(id) ||
+    !isCustomCardId(id) ||
     !isNonEmptyString(word) ||
     !isNonEmptyString(emoji) ||
     !isNonEmptyString(categoryId) ||

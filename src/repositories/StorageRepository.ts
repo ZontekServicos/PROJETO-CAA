@@ -27,6 +27,8 @@ export class StorageRepository<T> {
   private readonly validate: Validator<T>
   private readonly driver: KeyValueDriver
   private readonly listeners = new Set<() => void>()
+  /** Removes the cross-tab listener; set while the repository is live. */
+  private stopListeningToOtherTabs: (() => void) | null = null
 
   constructor({ namespace, validate, driver = browserStorageDriver }: StorageRepositoryOptions<T>) {
     if (!namespace || namespace.includes(":")) {
@@ -102,6 +104,17 @@ export class StorageRepository<T> {
     }
   }
 
+  /**
+   * Releases everything this repository registered (its window listener and
+   * subscribers). Called on dev hot reload, when the module is re-created,
+   * so old instances do not pile up listening to `storage` events.
+   */
+  dispose(): void {
+    this.stopListeningToOtherTabs?.()
+    this.stopListeningToOtherTabs = null
+    this.listeners.clear()
+  }
+
   private keyFor(id: string): string {
     if (!id) throw new Error(`StorageRepository: id vazio em "${this.namespace}"`)
     return this.prefix + id
@@ -113,8 +126,10 @@ export class StorageRepository<T> {
 
   private listenToOtherTabs(): void {
     if (typeof window === "undefined") return
-    window.addEventListener("storage", (event) => {
+    const onStorage = (event: StorageEvent) => {
       if (event.key === null || event.key.startsWith(this.prefix)) this.emit()
-    })
+    }
+    window.addEventListener("storage", onStorage)
+    this.stopListeningToOtherTabs = () => window.removeEventListener("storage", onStorage)
   }
 }

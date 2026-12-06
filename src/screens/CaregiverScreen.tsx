@@ -2,6 +2,8 @@ import { useState } from 'react';
 import ReorderPanel from './caregiver/ReorderPanel';
 import AnchorsPanel from './caregiver/AnchorsPanel';
 import CardCreatorPanel from './caregiver/CardCreatorPanel';
+import StorageWarning from '../components/StorageWarning';
+import { useStorageStatus } from '../hooks/useStorageStatus';
 import { Icon, type LucideIcon } from '../ui/icons';
 
 type Section = 'order' | 'anchors' | 'create';
@@ -23,6 +25,7 @@ interface CaregiverScreenProps {
  */
 export default function CaregiverScreen({ onClose }: CaregiverScreenProps) {
   const [section, setSection] = useState<Section>('order');
+  const saved = useStorageStatus().mode === 'persistent';
 
   return (
     <div
@@ -32,6 +35,7 @@ export default function CaregiverScreen({ onClose }: CaregiverScreenProps) {
       aria-modal="true"
       aria-label="Área do cuidador"
     >
+      <StorageWarning />
       <div className="bg-white" style={{ borderBottom: '1px solid var(--hairline)' }}>
         <div className="flex items-center gap-3 px-3 pt-4 pb-3">
           <button
@@ -45,8 +49,8 @@ export default function CaregiverScreen({ onClose }: CaregiverScreenProps) {
           </button>
           <div className="flex-1">
             <h2 className="font-800" style={{ color: 'var(--ink)', fontSize: 19 }}>Área do Cuidador</h2>
-            <p className="text-xs font-600" style={{ color: 'var(--ink-faint)' }}>
-              Mudanças salvas automaticamente
+            <p className="text-xs font-700" style={{ color: saved ? 'var(--ink-faint)' : '#B91C1C' }}>
+              {saved ? 'Mudanças salvas automaticamente' : 'Mudanças NÃO estão sendo salvas'}
             </p>
           </div>
           <span

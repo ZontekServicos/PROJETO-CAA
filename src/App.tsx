@@ -9,6 +9,7 @@ import FavoritesScreen from './screens/FavoritesScreen';
 import HistoryScreen from './screens/HistoryScreen';
 import ProfileScreen from './screens/ProfileScreen';
 import BottomNav from './components/BottomNav';
+import StorageWarning from './components/StorageWarning';
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>('splash');
@@ -57,6 +58,7 @@ export default function App() {
 
         {screen === 'app' && (
           <div className="flex flex-col h-full">
+            <StorageWarning compact />
             <div className="flex-1 overflow-hidden">
               {renderTab()}
             </div>

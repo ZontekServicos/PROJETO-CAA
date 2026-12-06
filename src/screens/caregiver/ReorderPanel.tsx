@@ -16,11 +16,10 @@ interface RowProps {
   index: number;
   isLast: boolean;
   isDragging: boolean;
-  isDropTarget: boolean;
   isMoved: boolean;
   onMove: (card: CAACard, toIndex: number) => void;
   onDragStart: (cardId: string) => void;
-  onDragOverIndex: (index: number) => void;
+  onDragOverRow: (row: HTMLElement, cardId: string) => void;
   onDropAt: (index: number, draggedId: string) => void;
   onDragEnd: () => void;
   onGlowEnd: (cardId: string) => void;
@@ -43,11 +42,10 @@ const ReorderRow = memo(function ReorderRow({
   index,
   isLast,
   isDragging,
-  isDropTarget,
   isMoved,
   onMove,
   onDragStart,
-  onDragOverIndex,
+  onDragOverRow,
   onDropAt,
   onDragEnd,
   onGlowEnd,
@@ -65,7 +63,7 @@ const ReorderRow = memo(function ReorderRow({
       }}
       onDragOver={(event: DragEvent) => {
         event.preventDefault();
-        onDragOverIndex(index);
+        onDragOverRow(event.currentTarget as HTMLElement, card.id);
       }}
       onDrop={(event: DragEvent) => {
         event.preventDefault();
@@ -73,13 +71,13 @@ const ReorderRow = memo(function ReorderRow({
       }}
       onDragEnd={onDragEnd}
       onAnimationEnd={() => onGlowEnd(card.id)}
-      className={`flex items-center gap-2.5 bg-white rounded-2xl pl-2 pr-2 py-2 transition-opacity${isMoved ? ' select-glow' : ''}`}
+      className={`reorder-row relative flex items-center gap-2.5 bg-white rounded-2xl pl-2 pr-2 py-2 transition-opacity${isMoved ? ' select-glow' : ''}`}
       style={{
         ['--glow' as string]: 'var(--color-primary)',
         border: '1px solid var(--hairline)',
         marginTop: col === 1 && !isFirst ? 8 : 0,
         opacity: isDragging ? 0.4 : 1,
-        boxShadow: isDropTarget ? 'inset 0 3px 0 var(--color-primary)' : 'var(--shadow-soft)',
+        boxShadow: 'var(--shadow-soft)',
       }}
     >
       <span className="hidden sm:flex cursor-grab" style={{ color: '#A3ACBC' }} aria-hidden="true">
@@ -156,11 +154,13 @@ const ReorderRow = memo(function ReorderRow({
 export default function ReorderPanel() {
   const cards = useHomeLayout();
   const [draggingId, setDraggingId] = useState<string | null>(null);
-  const [overIndex, setOverIndex] = useState<number | null>(null);
   const [movedId, setMovedId] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState('');
   // Read inside stable callbacks without making them change identity.
   const draggingRef = useRef<string | null>(null);
+  // The drop indicator is a DOM attribute, not React state: hovering over
+  // rows while dragging re-renders nothing.
+  const dropTargetRef = useRef<HTMLElement | null>(null);
   const cardsRef = useRef(cards);
   cardsRef.current = cards;
 
@@ -176,14 +176,22 @@ export default function ReorderPanel() {
     setDraggingId(cardId);
   }, []);
 
-  const onDragOverIndex = useCallback((index: number) => {
-    if (draggingRef.current) setOverIndex((current) => (current === index ? current : index));
+  const setDropTarget = (row: HTMLElement | null) => {
+    if (dropTargetRef.current === row) return;
+    dropTargetRef.current?.removeAttribute('data-drop-target');
+    row?.setAttribute('data-drop-target', '');
+    dropTargetRef.current = row;
+  };
+
+  const onDragOverRow = useCallback((row: HTMLElement, cardId: string) => {
+    if (!draggingRef.current) return;
+    setDropTarget(cardId === draggingRef.current ? null : row);
   }, []);
 
   const onDragEnd = useCallback(() => {
     draggingRef.current = null;
+    setDropTarget(null);
     setDraggingId(null);
-    setOverIndex(null);
   }, []);
 
   const onDropAt = useCallback(
@@ -225,11 +233,10 @@ export default function ReorderPanel() {
             index={index}
             isLast={index === cards.length - 1}
             isDragging={draggingId === card.id}
-            isDropTarget={overIndex === index && draggingId !== null && draggingId !== card.id}
             isMoved={movedId === card.id}
             onMove={onMove}
             onDragStart={onDragStart}
-            onDragOverIndex={onDragOverIndex}
+            onDragOverRow={onDragOverRow}
             onDropAt={onDropAt}
             onDragEnd={onDragEnd}
             onGlowEnd={onGlowEnd}

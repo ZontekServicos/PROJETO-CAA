@@ -20,10 +20,17 @@ function read(): Preferences {
 let current: Preferences = read()
 const listeners = new Set<() => void>()
 
-preferencesRepository.subscribe(() => {
+const unsubscribeRepository = preferencesRepository.subscribe(() => {
   current = read()
   listeners.forEach((listener) => listener())
 })
+
+if (import.meta.hot) {
+  import.meta.hot.dispose(() => {
+    unsubscribeRepository()
+    listeners.clear()
+  })
+}
 
 /** Stable snapshot: the same object until something changes. */
 export function getPreferences(): Preferences {

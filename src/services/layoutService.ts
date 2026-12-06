@@ -63,9 +63,16 @@ export class LayoutService {
       this.fresh.clear()
       this.listeners.forEach((listener) => listener())
     }
-    repository.subscribe(invalidate)
-    vocabulary.subscribe(invalidate)
+    this.unsubscribers = [repository.subscribe(invalidate), vocabulary.subscribe(invalidate)]
     this.migrateCardIds()
+  }
+
+  private readonly unsubscribers: ReadonlyArray<() => void>
+
+  /** Releases subscriptions (dev hot reload). */
+  dispose(): void {
+    this.unsubscribers.forEach((unsubscribe) => unsubscribe())
+    this.listeners.clear()
   }
 
   subscribe = (listener: () => void): (() => void) => {
@@ -230,3 +237,7 @@ export class LayoutService {
 }
 
 export const layoutService = new LayoutService(layoutRepository, vocabularyManager)
+
+if (import.meta.hot) {
+  import.meta.hot.dispose(() => layoutService.dispose())
+}
