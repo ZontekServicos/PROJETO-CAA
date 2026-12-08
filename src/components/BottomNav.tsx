@@ -6,12 +6,11 @@ interface BottomNavProps {
   onTabChange: (tab: Tab) => void;
 }
 
-const tabs: { id: Tab; label: string; icon: typeof Icon.communication }[] = [
-  { id: 'communication', label: 'Comunicar', icon: Icon.communication },
-  { id: 'categories', label: 'Categorias', icon: Icon.categories },
+const tabs: { id: Tab; label: string; icon: typeof Icon.home }[] = [
+  { id: 'home', label: 'Início', icon: Icon.home },
   { id: 'favorites', label: 'Favoritos', icon: Icon.favorites },
   { id: 'history', label: 'Histórico', icon: Icon.history },
-  { id: 'profile', label: 'Perfil', icon: Icon.profile },
+  { id: 'settings', label: 'Ajustes', icon: Icon.settings },
 ];
 
 export default function BottomNav({ activeTab, onTabChange }: BottomNavProps) {

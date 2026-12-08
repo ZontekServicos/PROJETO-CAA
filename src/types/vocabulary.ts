@@ -1,5 +1,3 @@
-import type { FavoritePhrase, HistoryEntry } from "./index"
-
 /**
  * Shape of the static vocabulary files in `src/data/vocabulary/*.json`.
  *
@@ -68,14 +66,3 @@ export interface CoreVocabularyFile {
   description?: string
   cards: Array<CoreCardDefinition | { ref: string }>
 }
-
-export interface QuickAnswer {
-  id: string
-  text: string
-  emoji: string
-  color: string
-  bg: string
-}
-
-export type SampleHistoryEntry = HistoryEntry
-export type SampleFavoritePhrase = FavoritePhrase

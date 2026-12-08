@@ -1,4 +1,4 @@
-import type { CustomCard, HomeLayout, Preferences } from "../types/storage"
+import type { CustomCard, FavoritePhrases, HomeLayout, PhraseHistory, Preferences, SpokenPhrase } from "../types/storage"
 
 /**
  * Mandatory prefix of every custom card id. Static vocabulary ids may never
@@ -107,4 +107,36 @@ export function validateCustomCard(value: unknown): CustomCard | null {
     order: finiteOr(value.order, 0),
     createdAt: optionalString(value.createdAt) ?? new Date(0).toISOString(),
   }
+}
+
+/** Newest phrases kept in the history (older ones are dropped). */
+export const HISTORY_LIMIT = 100
+
+function validateSpokenPhrase(value: unknown): SpokenPhrase | null {
+  if (!isRecord(value)) return null
+  const { id, text, spokenAt } = value
+  if (!isNonEmptyString(id) || !isNonEmptyString(text) || !isNonEmptyString(spokenAt)) return null
+  if (Number.isNaN(Date.parse(spokenAt))) return null
+  return {
+    id,
+    text: text.trim(),
+    cardIds: Array.isArray(value.cardIds) ? value.cardIds.filter(isNonEmptyString) : [],
+    emoji: optionalString(value.emoji) ?? "💬",
+    spokenAt,
+  }
+}
+
+const validPhrases = (value: unknown): SpokenPhrase[] =>
+  Array.isArray(value)
+    ? value.map(validateSpokenPhrase).filter((phrase): phrase is SpokenPhrase => phrase !== null)
+    : []
+
+export function validatePhraseHistory(value: unknown): PhraseHistory | null {
+  if (!isRecord(value)) return null
+  return { entries: validPhrases(value.entries).slice(0, HISTORY_LIMIT) }
+}
+
+export function validateFavoritePhrases(value: unknown): FavoritePhrases | null {
+  if (!isRecord(value)) return null
+  return { items: validPhrases(value.items) }
 }

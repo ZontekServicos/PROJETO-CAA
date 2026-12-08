@@ -3,7 +3,6 @@ import { usePreferences } from '../hooks/usePreferences';
 import { setPreference } from '../services/preferences';
 import { setVoicePitch, setVoiceRate, voiceLimits } from '../services/speechConfigurationService';
 import { Icon, type LucideIcon } from '../ui/icons';
-import { Cake } from 'lucide-react';
 import HoldToUnlock from '../components/HoldToUnlock';
 import CaregiverScreen from './CaregiverScreen';
 
@@ -51,15 +50,16 @@ const settingsGroups: { title: string; icon: LucideIcon; items: SettingsItem[] }
 ];
 
 const caregiverFeatures: { icon: LucideIcon; label: string; detail: string }[] = [
-  { icon: Icon.drag, label: 'Organizar a tela inicial', detail: 'Defina onde cada cartão fica' },
-  { icon: Icon.favorite, label: 'Âncoras visuais', detail: 'Fixe os cartões mais importantes no topo' },
+  { icon: Icon.favorite, label: 'Acesso rápido', detail: 'Escolha de 6 a 12 cartões urgentes do início' },
+  { icon: Icon.drag, label: 'Organizar Principais', detail: 'Defina onde cada cartão fica' },
   { icon: Icon.add, label: 'Criar cartões', detail: 'Com emoji ou foto, em qualquer categoria' },
 ];
 
 interface ToggleState { [key: string]: boolean; }
 interface SliderState { [key: string]: number; }
 
-export default function ProfileScreen() {
+/** Device settings (accessibility, voice) and the caregiver area entry. */
+export default function SettingsScreen() {
   const [toggles, setToggles] = useState<ToggleState>({
     'auto-read': false,
     'dark-mode': false,
@@ -72,7 +72,7 @@ export default function ProfileScreen() {
     volume: 80,
   });
 
-  const [activeSection, setActiveSection] = useState<'profile' | 'settings' | 'caregiver'>('profile');
+  const [activeSection, setActiveSection] = useState<'settings' | 'caregiver'>('settings');
   const [caregiverOpen, setCaregiverOpen] = useState(false);
 
   const prefs = usePreferences();
@@ -112,33 +112,15 @@ export default function ProfileScreen() {
   return (
     <div className="flex flex-col h-full" style={{ background: 'var(--surface-sunken)' }}>
       <div className="bg-white" style={{ borderBottom: '1px solid var(--hairline)' }}>
-        <div
-          className="flex flex-col items-center py-7 px-6"
-          style={{ background: 'linear-gradient(145deg, #4F6EF7 0%, #7C3AED 100%)' }}
-        >
-          <div
-            className="flex items-center justify-center rounded-full border-4 border-white mb-3"
-            style={{ width: 76, height: 76, background: '#EEF1FE', boxShadow: 'var(--shadow-raised)' }}
-          >
-            <span style={{ fontSize: 40 }}>🧑</span>
-          </div>
-          <h2 className="font-800 text-white text-xl">João Silva</h2>
-          <p className="text-white text-sm font-500 mt-0.5" style={{ opacity: 0.85 }}>Usuário principal</p>
-          <button
-            type="button"
-            disabled
-            aria-label="Editar perfil (indisponível nesta versão)"
-            className="mt-3 flex items-center gap-1.5 px-4 py-1.5 rounded-xl font-700 text-sm"
-            style={{ background: 'rgba(255,255,255,0.18)', color: 'white', border: '1px solid rgba(255,255,255,0.3)' }}
-          >
-            <Icon.edit size={14} strokeWidth={2.2} aria-hidden="true" />
-            Editar perfil
-          </button>
+        <div className="px-4 pt-5 pb-3">
+          <h2 className="font-800" style={{ color: 'var(--ink)', fontSize: 20 }}>Ajustes</h2>
+          <p className="text-sm mt-0.5" style={{ color: 'var(--ink-faint)', fontWeight: 500 }}>
+            Tudo fica salvo só neste aparelho
+          </p>
         </div>
 
         <div className="flex" style={{ borderBottom: '1px solid var(--hairline)' }}>
           {([
-            { id: 'profile', label: 'Perfil' },
             { id: 'settings', label: 'Acessibilidade' },
             { id: 'caregiver', label: 'Cuidador' },
           ] as const).map((tab) => (
@@ -151,6 +133,7 @@ export default function ProfileScreen() {
                 borderBottom: `2px solid ${activeSection === tab.id ? 'var(--color-primary)' : 'transparent'}`,
                 color: activeSection === tab.id ? 'var(--color-primary)' : 'var(--ink-faint)',
               }}
+              aria-pressed={activeSection === tab.id}
             >
               {tab.label}
             </button>
@@ -159,46 +142,6 @@ export default function ProfileScreen() {
       </div>
 
       <div className="flex-1 overflow-y-auto px-3 py-3">
-        {activeSection === 'profile' && (
-          <div className="flex flex-col gap-2.5">
-            {[
-              { icon: Icon.mail, label: 'E-mail', value: 'joao@email.com' },
-              { icon: Cake, label: 'Idade', value: '12 anos' },
-              { icon: Icon.profile, label: 'Responsável', value: 'Maria Silva' },
-            ].map((item) => {
-              const RowIcon = item.icon;
-              return (
-                <div
-                  key={item.label}
-                  className="flex items-center gap-3 bg-white rounded-2xl px-4 py-3.5"
-                  style={{ border: '1px solid var(--hairline)' }}
-                >
-                  <div
-                    className="flex items-center justify-center rounded-xl flex-shrink-0"
-                    style={{ width: 42, height: 42, background: '#EEF1FE', color: 'var(--color-primary)' }}
-                  >
-                    <RowIcon size={19} strokeWidth={2.2} aria-hidden="true" />
-                  </div>
-                  <div className="flex-1">
-                    <p className="text-xs font-600" style={{ color: 'var(--ink-faint)' }}>{item.label}</p>
-                    <p className="font-700 text-sm mt-0.5" style={{ color: 'var(--ink)' }}>{item.value}</p>
-                  </div>
-                  <Icon.next size={18} strokeWidth={2} style={{ color: '#CBD3E0' }} aria-hidden="true" />
-                </div>
-              );
-            })}
-
-            <button
-              type="button"
-              className="w-full flex items-center justify-center gap-2 rounded-2xl py-3.5 font-700 text-sm mt-1"
-              style={{ background: '#FDECEC', color: '#B42318' }}
-            >
-              <Icon.logout size={17} strokeWidth={2.2} aria-hidden="true" />
-              Sair da conta
-            </button>
-          </div>
-        )}
-
         {activeSection === 'settings' && (
           <div className="flex flex-col gap-3.5">
             {settingsGroups.map((group) => {

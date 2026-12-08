@@ -115,7 +115,7 @@ const ReorderRow = memo(function ReorderRow({
             fill="#F5C451"
             className="inline ml-1.5 -mt-0.5"
             style={{ color: '#E9A800' }}
-            aria-label="âncora"
+            aria-label="no acesso rápido"
           />
         )}
       </span>
@@ -217,7 +217,7 @@ export default function ReorderPanel() {
   return (
     <div className="flex flex-col gap-3">
       <div className="rounded-2xl px-4 py-3" style={{ background: '#EEF1FE', color: '#2B3A8C' }}>
-        <p className="text-sm font-800">Organize a tela inicial</p>
+        <p className="text-sm font-800">Organize a categoria Principais</p>
         <p className="text-xs font-600 mt-0.5" style={{ opacity: 0.85 }}>
           A ordem abaixo é a ordem da grade ({COLUMNS} por linha). Mude pouco e com calma: a criança memoriza a posição dos cartões.
         </p>
@@ -225,7 +225,7 @@ export default function ReorderPanel() {
 
       <p className="sr-only" aria-live="polite">{announcement}</p>
 
-      <ol className="flex flex-col gap-1.5" aria-label="Ordem dos cartões da tela inicial">
+      <ol className="flex flex-col gap-1.5" aria-label="Ordem dos cartões de Principais">
         {cards.map((card, index) => (
           <ReorderRow
             key={card.id}

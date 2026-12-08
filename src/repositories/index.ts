@@ -1,8 +1,10 @@
-import type { CustomCard, HomeLayout, Preferences } from "../types/storage"
+import type { CustomCard, FavoritePhrases, HomeLayout, PhraseHistory, Preferences } from "../types/storage"
 import { StorageRepository } from "./StorageRepository"
 import {
   validateCustomCard,
+  validateFavoritePhrases,
   validateHomeLayout,
+  validatePhraseHistory,
   validatePreferences,
 } from "./schemas"
 import { browserStorageDriver, type PersistenceStatus } from "./storageDriver"
@@ -31,6 +33,18 @@ export const layoutRepository = new StorageRepository<HomeLayout>({
 export const customCardRepository = new StorageRepository<CustomCard>({
   namespace: "caa.cards.custom",
   validate: validateCustomCard,
+})
+
+/** `caa.phrases.history:recent` */
+export const phraseHistoryRepository = new StorageRepository<PhraseHistory>({
+  namespace: "caa.phrases.history",
+  validate: validatePhraseHistory,
+})
+
+/** `caa.phrases.favorite:default` */
+export const favoritePhrasesRepository = new StorageRepository<FavoritePhrases>({
+  namespace: "caa.phrases.favorite",
+  validate: validateFavoritePhrases,
 })
 
 /**
@@ -62,5 +76,7 @@ if (import.meta.hot) {
     preferencesRepository.dispose()
     layoutRepository.dispose()
     customCardRepository.dispose()
+    phraseHistoryRepository.dispose()
+    favoritePhrasesRepository.dispose()
   })
 }

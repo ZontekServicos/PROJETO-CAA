@@ -74,6 +74,12 @@ export const CORE_FILE = core satisfies CoreVocabularyFile as CoreVocabularyFile
 export const ID_ALIASES: Readonly<Record<string, string>> =
   (aliasesFile satisfies { aliases: Record<string, string> }).aliases
 
+/**
+ * Home "Acesso rápido" on a fresh device: the most urgent needs, reachable in
+ * one tap. The caregiver changes it in Área do Cuidador → Acesso rápido.
+ */
+export const DEFAULT_QUICK_ACCESS_IDS: readonly string[] = ["agua", "banheiro", "dor", "fome", "sim", "nao"]
+
 /** Current id for any id, old or new. */
 export const resolveCardId = (id: string): string =>
   id.startsWith(CUSTOM_ID_PREFIX) ? id : (ID_ALIASES[id] ?? id)
@@ -103,6 +109,7 @@ export function validateVocabulary(
   files: readonly VocabularyCategoryFile[] = CATEGORY_FILES,
   coreFile: CoreVocabularyFile = CORE_FILE,
   aliases: Readonly<Record<string, string>> = ID_ALIASES,
+  quickAccessIds: readonly string[] = DEFAULT_QUICK_ACCESS_IDS,
 ): string[] {
   const problems: string[] = []
   const definedIn = new Map<string, string>()
@@ -172,6 +179,10 @@ export function validateVocabulary(
     if (oldId.startsWith(CUSTOM_ID_PREFIX) || currentId.startsWith(CUSTOM_ID_PREFIX)) {
       problems.push(`_aliases.json: "${oldId}" → "${currentId}" usa o prefixo reservado "${CUSTOM_ID_PREFIX}"`)
     }
+  }
+
+  for (const id of quickAccessIds) {
+    if (!definedIn.has(id)) problems.push(`DEFAULT_QUICK_ACCESS_IDS: id inexistente "${id}"`)
   }
 
   // Unified ids: an old id must never be defined or referenced again.

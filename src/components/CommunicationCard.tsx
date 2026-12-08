@@ -70,7 +70,7 @@ function CommunicationCard({
       }}
       type="button"
       aria-pressed={Boolean(isSelected)}
-      aria-label={`${card.word}${isAnchor || card.favorite ? ', âncora' : ''}${isSpeaking ? ', falando' : ''}`}
+      aria-label={`${card.word}${isAnchor || card.favorite ? ', acesso rápido' : ''}${isSpeaking ? ', falando' : ''}`}
       className={classes}
       style={{
         ['--glow' as string]: card.textColor,

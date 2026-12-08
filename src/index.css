@@ -139,15 +139,6 @@ body {
   animation: slideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
-/* Splash logo */
-@keyframes logoBounce {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.06); }
-}
-.logo-bounce {
-  animation: logoBounce 2s ease-in-out infinite;
-}
-
 /* Selected card chip */
 @keyframes chipPop {
   0% { transform: scale(0.7); opacity: 0; }

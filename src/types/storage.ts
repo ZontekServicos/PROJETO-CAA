@@ -58,3 +58,29 @@ export interface CustomCardInput {
 export type CustomCardPatch = Partial<
   Pick<CustomCard, "word" | "emoji" | "image" | "isCore" | "order">
 >
+
+/**
+ * A phrase spoken with FALAR. Kept only on this device (no account):
+ * changing phone or browser starts from zero.
+ */
+export interface SpokenPhrase {
+  id: string
+  /** Exactly what was spoken. */
+  text: string
+  /** Cards that formed it, in order (feeds "Mais usados"). */
+  cardIds: string[]
+  /** Pictogram shown next to the phrase (first card's emoji). */
+  emoji: string
+  /** ISO date-time. */
+  spokenAt: string
+}
+
+/** Recent phrases, newest first. One document, id `recent`. */
+export interface PhraseHistory {
+  entries: SpokenPhrase[]
+}
+
+/** Phrases saved as favorite. One document, id `default`. */
+export interface FavoritePhrases {
+  items: SpokenPhrase[]
+}

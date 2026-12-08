@@ -50,6 +50,7 @@ import {
   Utensils,
   Volume2,
   History as HistoryIcon,
+  House,
   CupSoda,
   X,
   type LucideIcon,
@@ -59,6 +60,7 @@ export type { LucideIcon };
 
 export const Icon = {
   // Bottom navigation
+  home: House,
   communication: MessageCircle,
   categories: LayoutGrid,
   favorites: Star,

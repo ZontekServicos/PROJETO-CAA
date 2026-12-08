@@ -1,23 +1,37 @@
 import { memo, useMemo, useState } from 'react';
 import type { CAACard } from '../../types';
-import { layoutService } from '../../services/layoutService';
+import { layoutService, MAX_QUICK_ACCESS } from '../../services/layoutService';
 import { filterCards } from '../../services/vocabularyManager';
 import { useFavoriteCards, useVocabulary } from '../../hooks/useVocabulary';
 import { Icon } from '../../ui/icons';
 
-/** Above this, the anchors zone pushes the main grid too far down. */
-const RECOMMENDED_MAX = 6;
+/** Below this, the urgent needs are probably not all there. */
+const RECOMMENDED_MIN = 6;
 
 /** One tile of the picker. Memoized: toggling a star re-renders only that tile. */
-const AnchorTile = memo(function AnchorTile({ card, isAnchor }: { card: CAACard; isAnchor: boolean }) {
+const AnchorTile = memo(function AnchorTile({
+  card,
+  isAnchor,
+  disabled,
+}: {
+  card: CAACard;
+  isAnchor: boolean;
+  /** Acesso rápido is full: only removing is allowed. */
+  disabled: boolean;
+}) {
   return (
     <button
       type="button"
       onClick={() => layoutService.toggleFavorite(card.id)}
+      disabled={disabled}
       aria-pressed={isAnchor}
-      aria-label={`${card.word}: ${isAnchor ? 'remover âncora' : 'marcar como âncora'}`}
+      aria-label={`${card.word}: ${isAnchor ? 'tirar do acesso rápido' : 'colocar no acesso rápido'}`}
       className={`press relative flex flex-col items-center gap-1.5 rounded-2xl py-3 px-1.5${isAnchor ? ' anchor-card' : ''}`}
-      style={{ background: isAnchor ? '#FFFBF0' : 'var(--surface)', border: '1px solid var(--hairline)' }}
+      style={{
+        background: isAnchor ? '#FFFBF0' : 'var(--surface)',
+        border: '1px solid var(--hairline)',
+        opacity: disabled ? 0.45 : 1,
+      }}
     >
       <span className="absolute" style={{ top: 6, right: 6, color: isAnchor ? '#E9A800' : '#C3CAD6' }} aria-hidden="true">
         <Icon.favorite size={16} strokeWidth={2.4} fill={isAnchor ? '#F5C451' : 'none'} />
@@ -39,7 +53,7 @@ const AnchorTile = memo(function AnchorTile({ card, isAnchor }: { card: CAACard;
   );
 });
 
-/** Marks/unmarks "visual anchors" (layoutService.toggleFavorite). */
+/** Chooses the home "Acesso rápido" cards (layoutService.toggleFavorite). */
 export default function AnchorsPanel() {
   const vocabulary = useVocabulary();
   const anchors = useFavoriteCards();
@@ -47,6 +61,7 @@ export default function AnchorsPanel() {
   const [search, setSearch] = useState('');
 
   const anchorIds = useMemo(() => new Set(anchors.map((card) => card.id)), [anchors]);
+  const full = anchors.length >= MAX_QUICK_ACCESS;
 
   const cards = useMemo(() => {
     const source = search
@@ -57,20 +72,20 @@ export default function AnchorsPanel() {
 
   return (
     <div className="flex flex-col gap-3">
-      <section className="anchor-zone px-3 py-3" aria-label="Âncoras atuais">
+      <section className="anchor-zone px-3 py-3" aria-label="Acesso rápido atual">
         <div className="flex items-center justify-between gap-2 px-0.5">
           <p className="text-sm font-800" style={{ color: '#8A5A00' }}>
-            Âncoras na tela inicial ({anchors.length})
+            ⚡ Acesso rápido ({anchors.length}/{MAX_QUICK_ACCESS})
           </p>
-          {anchors.length > RECOMMENDED_MAX && (
-            <span className="text-xs font-700" style={{ color: '#B45309' }}>
-              Recomendado: até {RECOMMENDED_MAX}
-            </span>
-          )}
+          {full ? (
+            <span className="text-xs font-700" style={{ color: '#B45309' }}>Cheio: remova um para trocar</span>
+          ) : anchors.length < RECOMMENDED_MIN ? (
+            <span className="text-xs font-700" style={{ color: '#B45309' }}>Recomendado: de {RECOMMENDED_MIN} a {MAX_QUICK_ACCESS}</span>
+          ) : null}
         </div>
         {anchors.length === 0 ? (
           <p className="text-xs font-600 mt-1.5 px-0.5" style={{ color: '#8A5A00' }}>
-            Nenhuma âncora ainda. Toque na estrela de um cartão abaixo: ele aparece no topo da tela inicial, sempre no mesmo lugar.
+            Vazio. Toque na estrela de um cartão abaixo: ele aparece no topo do início, sempre no mesmo lugar. Comece pelas necessidades urgentes (água, banheiro, dor...).
           </p>
         ) : (
           <div className="flex flex-wrap gap-1.5 mt-2">
@@ -81,7 +96,7 @@ export default function AnchorsPanel() {
                 onClick={() => layoutService.toggleFavorite(card.id)}
                 className="press chip-pop flex items-center gap-1.5 rounded-xl pl-2 pr-1.5 bg-white"
                 style={{ minHeight: 40, border: '1.5px solid #F5C451' }}
-                aria-label={`Remover âncora ${card.word}`}
+                aria-label={`Tirar do acesso rápido: ${card.word}`}
               >
                 <span style={{ fontSize: 17 }}>{card.image ? '🖼️' : card.emoji}</span>
                 <span className="text-sm font-700" style={{ color: 'var(--ink)' }}>{card.word}</span>
@@ -135,7 +150,12 @@ export default function AnchorsPanel() {
 
       <div className="grid gap-2" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
         {cards.map((card) => (
-          <AnchorTile key={card.id} card={card} isAnchor={anchorIds.has(card.id)} />
+          <AnchorTile
+            key={card.id}
+            card={card}
+            isAnchor={anchorIds.has(card.id)}
+            disabled={full && !anchorIds.has(card.id)}
+          />
         ))}
       </div>
       {cards.length === 0 && (

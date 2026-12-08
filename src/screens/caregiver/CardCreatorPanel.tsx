@@ -2,10 +2,10 @@ import { useMemo, useRef, useState, type FormEvent } from 'react';
 import type { CAACard } from '../../types';
 import CommunicationCard from '../../components/CommunicationCard';
 import { CUSTOM_SUBCATEGORY, vocabularyManager } from '../../services/vocabularyManager';
-import { layoutService } from '../../services/layoutService';
+import { layoutService, MAX_QUICK_ACCESS } from '../../services/layoutService';
 import { prepareCardImage } from '../../services/imageService';
 import { speak } from '../../services/speechService';
-import { useVocabulary } from '../../hooks/useVocabulary';
+import { useFavoriteCards, useVocabulary } from '../../hooks/useVocabulary';
 import { getStorageStatus } from '../../repositories';
 import { Icon } from '../../ui/icons';
 
@@ -20,6 +20,7 @@ const fieldStyle = {
 /** Form for vocabularyManager.addCustomCard + list of the cards created. */
 export default function CardCreatorPanel() {
   const vocabulary = useVocabulary();
+  const quickAccessFull = useFavoriteCards().length >= MAX_QUICK_ACCESS;
   const fileInput = useRef<HTMLInputElement>(null);
 
   const [word, setWord] = useState('');
@@ -81,7 +82,7 @@ export default function CardCreatorPanel() {
         categoryId,
         subcategoryId: subcategoryId === CUSTOM_SUBCATEGORY.id ? undefined : subcategoryId,
       });
-      if (pinAsAnchor) layoutService.toggleFavorite(card.id);
+      if (pinAsAnchor && !quickAccessFull) layoutService.toggleFavorite(card.id);
       if (getStorageStatus().mode === 'persistent') {
         setCreated(`"${card.word}" criado em ${category?.name ?? categoryId}.`);
       } else {
@@ -236,15 +237,21 @@ export default function CardCreatorPanel() {
           </label>
         </div>
 
-        <label className="flex items-center gap-2.5 text-sm font-700" style={{ color: 'var(--ink-soft)' }}>
+        <label
+          className="flex items-center gap-2.5 text-sm font-700"
+          style={{ color: 'var(--ink-soft)', opacity: quickAccessFull ? 0.55 : 1 }}
+        >
           <input
             type="checkbox"
-            checked={pinAsAnchor}
+            checked={pinAsAnchor && !quickAccessFull}
+            disabled={quickAccessFull}
             onChange={(event) => setPinAsAnchor(event.target.checked)}
             className="w-5 h-5"
             style={{ accentColor: '#E9A800' }}
           />
-          Fixar como âncora na tela inicial
+          {quickAccessFull
+            ? `Acesso rápido cheio (${MAX_QUICK_ACCESS} cartões)`
+            : 'Colocar no Acesso rápido do início'}
         </label>
 
         {error && (

@@ -1,6 +1,7 @@
 import type { CAACard } from "../types"
 import type { HomeLayout } from "../types/storage"
 import { layoutRepository, type StorageRepository } from "../repositories"
+import { DEFAULT_QUICK_ACCESS_IDS } from "../data/vocabulary"
 import { EMPTY_HOME_LAYOUT } from "../repositories/schemas"
 import { vocabularyManager, type VocabularyManager } from "./vocabularyManager"
 
@@ -21,6 +22,9 @@ import { vocabularyManager, type VocabularyManager } from "./vocabularyManager"
  * memoized cards) skips everything that did not actually change.
  */
 export const HOME_CATEGORY_ID = "principais"
+
+/** "Acesso rápido" holds 6 to 12 cards: more would push the categories away. */
+export const MAX_QUICK_ACCESS = 12
 
 const LAYOUT_ID = "home"
 /** Cache slot for the favorites list (category ids never start with "__"). */
@@ -84,9 +88,12 @@ export class LayoutService {
 
   getLayout(): HomeLayout {
     if (!this.layout) {
+      // Fresh device (nothing saved yet): start with the urgent needs in
+      // "Acesso rápido". Once the caregiver changes anything, the saved
+      // layout wins, even if they remove every card.
       this.layout = this.repository.get(LAYOUT_ID) ?? {
         cardOrder: [...EMPTY_HOME_LAYOUT.cardOrder],
-        favoriteCardIds: [...EMPTY_HOME_LAYOUT.favoriteCardIds],
+        favoriteCardIds: [...DEFAULT_QUICK_ACCESS_IDS],
       }
     }
     return this.layout

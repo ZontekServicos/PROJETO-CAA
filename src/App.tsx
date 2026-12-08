@@ -1,36 +1,21 @@
-import { useState, useEffect } from 'react';
-import type { Screen, Tab } from './types';
-import SplashScreen from './screens/SplashScreen';
-import OnboardingScreen from './screens/OnboardingScreen';
-import LoginScreen from './screens/LoginScreen';
-import CommunicationScreen from './screens/CommunicationScreen';
-import CategoriesScreen from './screens/CategoriesScreen';
+import { useState } from 'react';
+import type { Tab } from './types';
+import HomeScreen from './screens/HomeScreen';
 import FavoritesScreen from './screens/FavoritesScreen';
 import HistoryScreen from './screens/HistoryScreen';
-import ProfileScreen from './screens/ProfileScreen';
+import SettingsScreen from './screens/SettingsScreen';
 import BottomNav from './components/BottomNav';
 import StorageWarning from './components/StorageWarning';
 
+/**
+ * Opens straight on the communication home: no splash, onboarding, login or
+ * account. Everything is saved on this device only.
+ *
+ * The home stays mounted while another tab is open, so the phrase being built
+ * (the child's voice) is never lost by switching tabs.
+ */
 export default function App() {
-  const [screen, setScreen] = useState<Screen>('splash');
-  const [activeTab, setActiveTab] = useState<Tab>('communication');
-
-  useEffect(() => {
-    if (screen === 'splash') {
-      const timer = setTimeout(() => setScreen('onboarding'), 2800);
-      return () => clearTimeout(timer);
-    }
-  }, [screen]);
-
-  const renderTab = () => {
-    switch (activeTab) {
-      case 'communication': return <CommunicationScreen />;
-      case 'categories': return <CategoriesScreen />;
-      case 'favorites': return <FavoritesScreen />;
-      case 'history': return <HistoryScreen />;
-      case 'profile': return <ProfileScreen />;
-    }
-  };
+  const [activeTab, setActiveTab] = useState<Tab>('home');
 
   return (
     <div className="flex items-start justify-center min-h-screen" style={{ background: '#1E1E2E' }}>
@@ -44,27 +29,16 @@ export default function App() {
           boxShadow: '0 0 60px rgba(0,0,0,0.5)',
         }}
       >
-        {screen === 'splash' && (
-          <SplashScreen onDone={() => setScreen('onboarding')} />
-        )}
-
-        {screen === 'onboarding' && (
-          <OnboardingScreen onDone={() => setScreen('login')} />
-        )}
-
-        {screen === 'login' && (
-          <LoginScreen onLogin={() => setScreen('app')} />
-        )}
-
-        {screen === 'app' && (
-          <div className="flex flex-col h-full">
-            <StorageWarning compact />
-            <div className="flex-1 overflow-hidden">
-              {renderTab()}
-            </div>
-            <BottomNav activeTab={activeTab} onTabChange={setActiveTab} />
+        <StorageWarning compact />
+        <main className="flex-1 min-h-0 overflow-hidden">
+          <div className="h-full" style={{ display: activeTab === 'home' ? 'block' : 'none' }}>
+            <HomeScreen />
           </div>
-        )}
+          {activeTab === 'favorites' && <FavoritesScreen />}
+          {activeTab === 'history' && <HistoryScreen />}
+          {activeTab === 'settings' && <SettingsScreen />}
+        </main>
+        <BottomNav activeTab={activeTab} onTabChange={setActiveTab} />
       </div>
     </div>
   );

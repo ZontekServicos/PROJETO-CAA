@@ -1,10 +1,4 @@
-export type Screen = "splash" | "onboarding" | "login" | "app";
-export type Tab =
-  | "communication"
-  | "categories"
-  | "favorites"
-  | "history"
-  | "profile";
+export type Tab = "home" | "favorites" | "history" | "settings";
 
 export interface CAACard {
   id: string;
@@ -44,16 +38,4 @@ export interface Category {
   subcategories?: Subcategory[];
 }
 
-export interface HistoryEntry {
-  id: string;
-  phrase: string;
-  time: string;
-  date: string;
-  isFavorited: boolean;
-}
 
-export interface FavoritePhrase {
-  id: string;
-  phrase: string;
-  emoji: string;
-}

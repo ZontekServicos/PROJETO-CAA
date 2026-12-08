@@ -9,8 +9,8 @@ import { Icon, type LucideIcon } from '../ui/icons';
 type Section = 'order' | 'anchors' | 'create';
 
 const SECTIONS: { id: Section; label: string; icon: LucideIcon }[] = [
+  { id: 'anchors', label: 'Acesso rápido', icon: Icon.favorite },
   { id: 'order', label: 'Organizar', icon: Icon.drag },
-  { id: 'anchors', label: 'Âncoras', icon: Icon.favorite },
   { id: 'create', label: 'Criar', icon: Icon.add },
 ];
 
@@ -24,7 +24,7 @@ interface CaregiverScreenProps {
  * hold-to-unlock gate in Profile → Cuidador.
  */
 export default function CaregiverScreen({ onClose }: CaregiverScreenProps) {
-  const [section, setSection] = useState<Section>('order');
+  const [section, setSection] = useState<Section>('anchors');
   const saved = useStorageStatus().mode === 'persistent';
 
   return (
