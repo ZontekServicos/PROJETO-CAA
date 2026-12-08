@@ -28,7 +28,7 @@ interface RowProps {
 const arrowStyle = (disabled: boolean): CSSProperties => ({
   width: 40,
   height: 40,
-  background: '#EEF1FE',
+  background: 'var(--color-primary-light)',
   color: 'var(--color-primary)',
   opacity: disabled ? 0.35 : 1,
 });
@@ -71,7 +71,7 @@ const ReorderRow = memo(function ReorderRow({
       }}
       onDragEnd={onDragEnd}
       onAnimationEnd={() => onGlowEnd(card.id)}
-      className={`reorder-row relative flex items-center gap-2.5 bg-white rounded-2xl pl-2 pr-2 py-2 transition-opacity${isMoved ? ' select-glow' : ''}`}
+      className={`reorder-row relative flex items-center gap-2.5 bg-surface rounded-2xl pl-2 pr-2 py-2 transition-opacity${isMoved ? ' select-glow' : ''}`}
       style={{
         ['--glow' as string]: 'var(--color-primary)',
         border: '1px solid var(--hairline)',
@@ -86,7 +86,7 @@ const ReorderRow = memo(function ReorderRow({
 
       <span
         className="flex flex-col items-center justify-center rounded-lg flex-shrink-0 text-center"
-        style={{ width: 40, background: '#F1F3F8', color: 'var(--ink-soft)', padding: '3px 0' }}
+        style={{ width: 40, background: 'var(--neutral-soft)', color: 'var(--ink-soft)', padding: '3px 0' }}
         aria-label={`Linha ${row}, coluna ${col}`}
       >
         <span style={{ fontSize: 15, fontWeight: 900, lineHeight: 1.1 }}>{index + 1}</span>
@@ -216,7 +216,7 @@ export default function ReorderPanel() {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="rounded-2xl px-4 py-3" style={{ background: '#EEF1FE', color: '#2B3A8C' }}>
+      <div className="rounded-2xl px-4 py-3" style={{ background: 'var(--color-primary-light)', color: 'var(--primary-ink)' }}>
         <p className="text-sm font-800">Organize a categoria Principais</p>
         <p className="text-xs font-600 mt-0.5" style={{ opacity: 0.85 }}>
           A ordem abaixo é a ordem da grade ({COLUMNS} por linha). Mude pouco e com calma: a criança memoriza a posição dos cartões.
@@ -248,7 +248,7 @@ export default function ReorderPanel() {
         type="button"
         onClick={reset}
         className="press flex items-center justify-center gap-2 rounded-2xl py-3 font-700 text-sm"
-        style={{ background: '#F1F3F8', color: 'var(--ink-soft)' }}
+        style={{ background: 'var(--neutral-soft)', color: 'var(--ink-soft)' }}
       >
         <Icon.reuse size={16} strokeWidth={2.2} aria-hidden="true" />
         Restaurar ordem original

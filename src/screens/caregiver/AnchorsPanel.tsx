@@ -28,7 +28,7 @@ const AnchorTile = memo(function AnchorTile({
       aria-label={`${card.word}: ${isAnchor ? 'tirar do acesso rápido' : 'colocar no acesso rápido'}`}
       className={`press relative flex flex-col items-center gap-1.5 rounded-2xl py-3 px-1.5${isAnchor ? ' anchor-card' : ''}`}
       style={{
-        background: isAnchor ? '#FFFBF0' : 'var(--surface)',
+        background: isAnchor ? 'var(--anchor-bg)' : 'var(--surface)',
         border: '1px solid var(--hairline)',
         opacity: disabled ? 0.45 : 1,
       }}
@@ -74,17 +74,17 @@ export default function AnchorsPanel() {
     <div className="flex flex-col gap-3">
       <section className="anchor-zone px-3 py-3" aria-label="Acesso rápido atual">
         <div className="flex items-center justify-between gap-2 px-0.5">
-          <p className="text-sm font-800" style={{ color: '#8A5A00' }}>
+          <p className="text-sm font-800" style={{ color: 'var(--amber-ink)' }}>
             ⚡ Acesso rápido ({anchors.length}/{MAX_QUICK_ACCESS})
           </p>
           {full ? (
-            <span className="text-xs font-700" style={{ color: '#B45309' }}>Cheio: remova um para trocar</span>
+            <span className="text-xs font-700" style={{ color: 'var(--warn-ink)' }}>Cheio: remova um para trocar</span>
           ) : anchors.length < RECOMMENDED_MIN ? (
-            <span className="text-xs font-700" style={{ color: '#B45309' }}>Recomendado: de {RECOMMENDED_MIN} a {MAX_QUICK_ACCESS}</span>
+            <span className="text-xs font-700" style={{ color: 'var(--warn-ink)' }}>Recomendado: de {RECOMMENDED_MIN} a {MAX_QUICK_ACCESS}</span>
           ) : null}
         </div>
         {anchors.length === 0 ? (
-          <p className="text-xs font-600 mt-1.5 px-0.5" style={{ color: '#8A5A00' }}>
+          <p className="text-xs font-600 mt-1.5 px-0.5" style={{ color: 'var(--amber-ink)' }}>
             Vazio. Toque na estrela de um cartão abaixo: ele aparece no topo do início, sempre no mesmo lugar. Comece pelas necessidades urgentes (água, banheiro, dor...).
           </p>
         ) : (
@@ -94,13 +94,13 @@ export default function AnchorsPanel() {
                 key={card.id}
                 type="button"
                 onClick={() => layoutService.toggleFavorite(card.id)}
-                className="press chip-pop flex items-center gap-1.5 rounded-xl pl-2 pr-1.5 bg-white"
+                className="press chip-pop flex items-center gap-1.5 rounded-xl pl-2 pr-1.5 bg-surface"
                 style={{ minHeight: 40, border: '1.5px solid #F5C451' }}
                 aria-label={`Tirar do acesso rápido: ${card.word}`}
               >
                 <span style={{ fontSize: 17 }}>{card.image ? '🖼️' : card.emoji}</span>
                 <span className="text-sm font-700" style={{ color: 'var(--ink)' }}>{card.word}</span>
-                <Icon.close size={14} strokeWidth={2.6} style={{ color: '#B45309' }} aria-hidden="true" />
+                <Icon.close size={14} strokeWidth={2.6} style={{ color: 'var(--warn-ink)' }} aria-hidden="true" />
               </button>
             ))}
           </div>
@@ -108,7 +108,7 @@ export default function AnchorsPanel() {
       </section>
 
       <div
-        className="flex items-center gap-2 rounded-xl px-3 bg-white"
+        className="flex items-center gap-2 rounded-xl px-3 bg-surface"
         style={{ border: '1px solid var(--hairline)', height: 44 }}
       >
         <Icon.search size={16} strokeWidth={2} style={{ color: 'var(--ink-faint)' }} aria-hidden="true" />

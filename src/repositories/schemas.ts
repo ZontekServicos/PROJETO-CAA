@@ -1,4 +1,4 @@
-import type { CustomCard, FavoritePhrases, HomeLayout, PhraseHistory, Preferences, SpokenPhrase } from "../types/storage"
+import type { CardSize, CustomCard, FavoritePhrases, HomeLayout, PhraseHistory, Preferences, SpokenPhrase } from "../types/storage"
 
 /**
  * Mandatory prefix of every custom card id. Static vocabulary ids may never
@@ -14,12 +14,19 @@ export const isCustomCardId = (id: string): boolean =>
 export const VOICE_LIMITS = {
   rate: { min: 0.5, max: 1.5, step: 0.05 },
   pitch: { min: 0.5, max: 1.5, step: 0.05 },
+  volume: { min: 0, max: 1, step: 0.05 },
 } as const
+
+export const CARD_SIZES: readonly CardSize[] = ["small", "medium", "large"]
 
 export const DEFAULT_PREFERENCES: Readonly<Preferences> = {
   speakOnTap: true,
   voiceRate: 0.9,
   voicePitch: 1,
+  voiceVolume: 1,
+  cardSize: "medium",
+  darkMode: false,
+  highContrast: false,
 }
 
 export const EMPTY_HOME_LAYOUT: Readonly<HomeLayout> = {
@@ -64,6 +71,16 @@ export function validatePreferences(value: unknown): Preferences | null {
       finiteOr(value.voicePitch, DEFAULT_PREFERENCES.voicePitch),
       VOICE_LIMITS.pitch,
     ),
+    voiceVolume: clamp(
+      finiteOr(value.voiceVolume, DEFAULT_PREFERENCES.voiceVolume),
+      VOICE_LIMITS.volume,
+    ),
+    cardSize: CARD_SIZES.includes(value.cardSize as CardSize)
+      ? (value.cardSize as CardSize)
+      : DEFAULT_PREFERENCES.cardSize,
+    darkMode: typeof value.darkMode === "boolean" ? value.darkMode : DEFAULT_PREFERENCES.darkMode,
+    highContrast:
+      typeof value.highContrast === "boolean" ? value.highContrast : DEFAULT_PREFERENCES.highContrast,
   }
 }
 

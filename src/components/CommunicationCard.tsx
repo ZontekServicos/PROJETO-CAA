@@ -42,8 +42,10 @@ function CommunicationCard({
   const showSuggestedHint = Boolean(isSuggested) && !isSelected && !isSpeaking;
   const showStar = (isAnchor || card.favorite) && !isSelected && !isSpeaking;
 
-  const discSize = isSmall ? 40 : 52;
-  const emojiSize = isSmall ? 24 : 30;
+  // "normal" follows Ajustes → Tamanho dos cartões through CSS variables, so a
+  // size change restyles the grid without re-rendering any card.
+  const discSize = isSmall ? 40 : 'var(--card-disc)';
+  const emojiSize = isSmall ? 24 : 'var(--card-emoji)';
 
   const borderColor = isSelected || isSpeaking ? card.textColor : 'var(--hairline)';
   const borderWidth = isSelected || isSpeaking ? 2 : 1;
@@ -78,7 +80,7 @@ function CommunicationCard({
         border: `${borderWidth}px solid ${borderColor}`,
         borderRadius: 'var(--r-lg)',
         boxShadow: isSelected ? 'none' : 'var(--shadow-soft)',
-        minHeight: isSmall ? 88 : 108,
+        minHeight: isSmall ? 88 : 'var(--card-min-h)',
         gap: isSmall ? 6 : 8,
         padding: isSmall ? '10px 6px' : '12px 8px',
       }}
@@ -129,8 +131,9 @@ function CommunicationCard({
       <span
         className="text-center leading-tight"
         style={{
-          color: 'var(--ink)',
-          fontSize: isSmall ? 12 : 13.5,
+          // Selected = pastel background: keep the word dark in every theme.
+          color: isSelected ? 'var(--on-pastel)' : 'var(--ink)',
+          fontSize: isSmall ? 12 : 'var(--card-font)',
           fontWeight: 700,
           maxWidth: '100%',
           wordBreak: 'break-word',

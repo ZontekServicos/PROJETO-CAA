@@ -25,6 +25,7 @@ type SpeakArg = SpeakCallbacks | (() => void)
 // Defaults only; the persisted values are applied by speechConfigurationService.
 let rate = 0.9
 let pitch = 1
+let volume = 1
 let selectedVoice: SpeechSynthesisVoice | null = null
 let activeUtterance: SpeechSynthesisUtterance | null = null
 let speaking = false
@@ -64,6 +65,12 @@ export function setPitch(nextPitch: number): void {
   pitch = Math.min(2, Math.max(0, nextPitch))
 }
 
+/** 0 (mute) to 1 (full); applied to every new utterance. */
+export function setVolume(nextVolume: number): void {
+  if (!Number.isFinite(nextVolume)) return
+  volume = Math.min(1, Math.max(0, nextVolume))
+}
+
 export function setVoice(voice: SpeechSynthesisVoice | null): void {
   selectedVoice = voice
 }
@@ -87,6 +94,7 @@ export function speak(text: string, arg?: SpeakArg): boolean {
   utterance.lang = "pt-BR"
   utterance.rate = rate
   utterance.pitch = pitch
+  utterance.volume = volume
   if (selectedVoice) utterance.voice = selectedVoice
 
   utterance.onstart = () => {

@@ -36,13 +36,13 @@ export default function CaregiverScreen({ onClose }: CaregiverScreenProps) {
       aria-label="Área do cuidador"
     >
       <StorageWarning />
-      <div className="bg-white" style={{ borderBottom: '1px solid var(--hairline)' }}>
+      <div className="bg-surface" style={{ borderBottom: '1px solid var(--hairline)' }}>
         <div className="flex items-center gap-3 px-3 pt-4 pb-3">
           <button
             type="button"
             onClick={onClose}
             className="press flex items-center justify-center rounded-xl flex-shrink-0"
-            style={{ width: 42, height: 42, background: '#F1F3F8', color: 'var(--ink-soft)' }}
+            style={{ width: 42, height: 42, background: 'var(--neutral-soft)', color: 'var(--ink-soft)' }}
             aria-label="Fechar área do cuidador"
           >
             <Icon.back size={20} strokeWidth={2.2} aria-hidden="true" />
@@ -55,14 +55,14 @@ export default function CaregiverScreen({ onClose }: CaregiverScreenProps) {
           </div>
           <span
             className="flex items-center justify-center rounded-xl"
-            style={{ width: 42, height: 42, background: '#FFF1D6', color: '#B45309' }}
+            style={{ width: 42, height: 42, background: '#FFF1D6', color: 'var(--warn-ink)' }}
             aria-hidden="true"
           >
             <Icon.caregiver size={21} strokeWidth={2.2} />
           </span>
         </div>
 
-        <div className="flex mx-3 mb-3 rounded-xl p-1" style={{ background: '#EEF1F6' }} role="tablist">
+        <div className="flex mx-3 mb-3 rounded-xl p-1" style={{ background: 'var(--neutral-track)' }} role="tablist">
           {SECTIONS.map((item) => {
             const active = item.id === section;
             const SectionIcon = item.icon;

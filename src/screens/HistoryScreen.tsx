@@ -31,7 +31,7 @@ export default function HistoryScreen() {
   return (
     <div className="flex flex-col h-full" style={{ background: 'var(--surface-sunken)' }}>
       <div
-        className="flex items-center justify-between px-4 pt-5 pb-3 bg-white"
+        className="flex items-center justify-between px-4 pt-5 pb-3 bg-surface"
         style={{ borderBottom: '1px solid var(--hairline)' }}
       >
         <div>
@@ -45,7 +45,7 @@ export default function HistoryScreen() {
             type="button"
             onClick={clearAll}
             className="press flex items-center gap-1.5 text-xs font-700 px-3 rounded-xl"
-            style={{ height: 40, background: '#F1F3F8', color: 'var(--ink-soft)' }}
+            style={{ height: 40, background: 'var(--neutral-soft)', color: 'var(--ink-soft)' }}
           >
             <Icon.clear size={15} strokeWidth={2.2} aria-hidden="true" />
             Limpar
@@ -75,7 +75,7 @@ export default function HistoryScreen() {
                     return (
                       <div
                         key={entry.id}
-                        className="bg-white rounded-2xl overflow-hidden"
+                        className="bg-surface rounded-2xl overflow-hidden"
                         style={{ border: '1px solid var(--hairline)', boxShadow: 'var(--shadow-soft)' }}
                       >
                         <div className="flex items-center gap-3 px-3.5 pt-3 pb-2.5">

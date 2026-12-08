@@ -1,9 +1,9 @@
 import { VOICE_LIMITS } from "../repositories/schemas"
 import { getPreferences, setPreference, subscribePreferences } from "./preferences"
-import { setPitch, setRate } from "./speechService"
+import { setPitch, setRate, setVolume } from "./speechService"
 
 /**
- * Binds the persisted voice preferences (rate/pitch) to the speech engine.
+ * Binds the persisted voice preferences (rate/pitch/volume) to the speech engine.
  *
  * Flow: Profile slider -> setVoiceRate() -> preferences (validated, persisted)
  * -> change notification -> speechService.setRate(). The notification is
@@ -14,9 +14,10 @@ export const voiceLimits = VOICE_LIMITS
 let unsubscribe: (() => void) | null = null
 
 function applyToSpeechEngine(): void {
-  const { voiceRate, voicePitch } = getPreferences()
+  const { voiceRate, voicePitch, voiceVolume } = getPreferences()
   setRate(voiceRate)
   setPitch(voicePitch)
+  setVolume(voiceVolume)
 }
 
 /** Idempotent. Call once at startup (see main.tsx). */
@@ -39,6 +40,11 @@ export function getVoiceSettings(): { rate: number; pitch: number } {
 /** Persists and applies the speech rate (clamped to `voiceLimits.rate`). */
 export function setVoiceRate(rate: number): void {
   if (Number.isFinite(rate)) setPreference("voiceRate", rate)
+}
+
+/** Persists and applies the speech volume, 0–1 (clamped to `voiceLimits.volume`). */
+export function setVoiceVolume(volume: number): void {
+  if (Number.isFinite(volume)) setPreference("voiceVolume", volume)
 }
 
 /** Persists and applies the speech pitch (clamped to `voiceLimits.pitch`). */

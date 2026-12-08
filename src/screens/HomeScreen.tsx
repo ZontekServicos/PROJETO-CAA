@@ -24,7 +24,9 @@ import { Icon } from '../ui/icons';
  * stays mounted underneath, so going back keeps its scroll position.
  */
 
-const GRID_3 = { gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' } as const;
+/** Columns follow Ajustes → Tamanho dos cartões (CSS variables, no re-render). */
+const CARD_GRID = { gridTemplateColumns: 'repeat(var(--card-cols), minmax(0, 1fr))' } as const;
+const TILE_GRID = { gridTemplateColumns: 'repeat(var(--tile-cols), minmax(0, 1fr))' } as const;
 
 /** Lets the phone's back button close the open category instead of the app. */
 const HISTORY_KEY = 'caaCategory';
@@ -42,7 +44,8 @@ const CategoryTile = memo(function CategoryTile({
     <button
       type="button"
       onClick={() => onOpen(category.id)}
-      className="press flex flex-col items-center justify-center gap-2 rounded-3xl px-1.5 py-3.5"
+      data-category-tile
+      className="press flex flex-col items-center justify-center gap-2 rounded-3xl px-1.5 py-3.5 dark:brightness-90"
       style={{
         background: category.bgColor,
         border: `2px solid ${category.borderColor}`,
@@ -59,6 +62,7 @@ const CategoryTile = memo(function CategoryTile({
         <span style={{ fontSize: 34, lineHeight: 1 }}>{category.emoji}</span>
       </span>
       <span
+        data-tile-label
         className="text-center leading-tight"
         style={{ color: category.textColor, fontSize: 14.5, fontWeight: 800, wordBreak: 'break-word' }}
       >
@@ -114,7 +118,7 @@ function CategoryView({ category, selectedIds, speakingCardId, suggestedIds, onS
 
       {subcategories.length > 1 && (
         <div
-          className="flex gap-1.5 px-3 py-2 overflow-x-auto no-scrollbar bg-white"
+          className="flex gap-1.5 px-3 py-2 overflow-x-auto no-scrollbar bg-surface"
           style={{ borderBottom: '1px solid var(--hairline)' }}
         >
           {[{ id: 'todos', name: 'Todos', emoji: '' }, ...subcategories].map((subcategory) => {
@@ -143,7 +147,7 @@ function CategoryView({ category, selectedIds, speakingCardId, suggestedIds, onS
       )}
 
       <div className="flex-1 overflow-y-auto p-3">
-        <div className="grid gap-2" style={GRID_3}>
+        <div className="grid gap-2" style={CARD_GRID}>
           {visible.map((card) => (
             <CommunicationCard
               key={card.id}
@@ -290,7 +294,7 @@ export default function HomeScreen() {
 
       {suggestedCards.length > 0 && (
         <div
-          className="flex gap-2 overflow-x-auto no-scrollbar bg-white px-3 py-2"
+          className="flex gap-2 overflow-x-auto no-scrollbar bg-surface px-3 py-2"
           style={{ borderBottom: '1px solid var(--hairline)' }}
           aria-label="Sugestões"
         >
@@ -303,7 +307,7 @@ export default function HomeScreen() {
               style={{
                 background: card.bgColor,
                 border: `1.5px solid ${card.borderColor}`,
-                color: 'var(--ink)',
+                color: 'var(--on-pastel)',
                 fontSize: 13.5,
                 fontWeight: 800,
                 minHeight: 42,
@@ -325,12 +329,12 @@ export default function HomeScreen() {
               <h2
                 id="quick-access-title"
                 className="flex items-center gap-1.5 px-1 pb-2"
-                style={{ color: '#8A5A00', fontSize: 15, fontWeight: 900 }}
+                style={{ color: 'var(--amber-ink)', fontSize: 15, fontWeight: 900 }}
               >
                 <span aria-hidden="true">⚡</span> Acesso rápido
               </h2>
               {quickCards.length > 0 ? (
-                <div className="grid gap-2" style={GRID_3}>
+                <div className="grid gap-2" style={CARD_GRID}>
                   {quickCards.map((card) => (
                     <CommunicationCard
                       key={`quick-${card.id}`}
@@ -343,7 +347,7 @@ export default function HomeScreen() {
                   ))}
                 </div>
               ) : (
-                <p className="px-1 pb-1 text-sm font-700" style={{ color: '#8A5A00' }}>
+                <p className="px-1 pb-1 text-sm font-700" style={{ color: 'var(--amber-ink)' }}>
                   Um adulto pode escolher os cartões daqui em Ajustes → Cuidador.
                 </p>
               )}
@@ -384,7 +388,7 @@ export default function HomeScreen() {
                 autoFocus
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Digite uma palavra"
-                className="w-full rounded-2xl px-4 mb-3 bg-white outline-none text-base"
+                className="w-full rounded-2xl px-4 mb-3 bg-surface outline-none text-base"
                 style={{ height: 50, border: '1.5px solid var(--hairline)', color: 'var(--ink)', fontWeight: 600 }}
                 aria-label="Buscar cartões"
               />
@@ -393,7 +397,7 @@ export default function HomeScreen() {
                   Nenhum cartão encontrado
                 </p>
               )}
-              <div className="grid gap-2" style={GRID_3}>
+              <div className="grid gap-2" style={CARD_GRID}>
                 {searchResults.map((card) => (
                   <CommunicationCard
                     key={`search-${card.id}`}
@@ -406,7 +410,7 @@ export default function HomeScreen() {
               </div>
             </>
           ) : (
-            <div className="grid gap-2.5" style={GRID_3}>
+            <div className="grid gap-2.5" style={TILE_GRID}>
               {vocabulary.categories.map((category) => (
                 <CategoryTile key={category.id} category={category} onOpen={openCategoryLayer} />
               ))}

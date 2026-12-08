@@ -16,7 +16,16 @@ export interface Preferences {
   voiceRate: number
   /** Speech pitch passed to the synthesizer (1 = natural pitch). */
   voicePitch: number
+  /** Speech volume, 0 (mute) to 1 (full). */
+  voiceVolume: number
+  /** Card size: also sets how many cards fit per row. */
+  cardSize: CardSize
+  darkMode: boolean
+  /** Solid black borders, no shadows/gradients, vivid colors (low vision). */
+  highContrast: boolean
 }
+
+export type CardSize = "small" | "medium" | "large"
 
 /**
  * "Visual memory" of the home grid. One document, id `home`.

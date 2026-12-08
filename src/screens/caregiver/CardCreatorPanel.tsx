@@ -42,7 +42,7 @@ export default function CardCreatorPanel() {
     word: word.trim() || 'Palavra',
     emoji: emoji || '🖼️',
     image,
-    bgColor: category?.bgColor ?? '#EEF1FE',
+    bgColor: category?.bgColor ?? 'var(--color-primary-light)',
     textColor: category?.textColor ?? '#1F2A44',
     borderColor: category?.borderColor ?? '#C7D2FE',
     category: categoryId,
@@ -104,7 +104,7 @@ export default function CardCreatorPanel() {
 
   return (
     <div className="flex flex-col gap-4">
-      <form onSubmit={handleSubmit} className="flex flex-col gap-3 bg-white rounded-2xl p-4" style={{ border: '1px solid var(--hairline)' }}>
+      <form onSubmit={handleSubmit} className="flex flex-col gap-3 bg-surface rounded-2xl p-4" style={{ border: '1px solid var(--hairline)' }}>
         <div className="flex gap-3 items-start">
           <div style={{ width: 112 }} className="flex-shrink-0">
             <CommunicationCard card={preview} onSelect={() => speak(preview.word)} />
@@ -122,7 +122,7 @@ export default function CardCreatorPanel() {
                 onChange={(event) => setWord(event.target.value)}
                 maxLength={40}
                 placeholder="Ex.: Vovó, Parquinho"
-                className="rounded-xl px-3 text-sm font-600 outline-none bg-white"
+                className="rounded-xl px-3 text-sm font-600 outline-none bg-surface"
                 style={fieldStyle}
               />
             </label>
@@ -135,7 +135,7 @@ export default function CardCreatorPanel() {
                   value={emoji}
                   onChange={(event) => setEmoji(event.target.value)}
                   maxLength={8}
-                  className="rounded-xl text-center outline-none bg-white"
+                  className="rounded-xl text-center outline-none bg-surface"
                   style={{ ...fieldStyle, fontSize: 22 }}
                   aria-label="Emoji do cartão"
                 />
@@ -158,7 +158,7 @@ export default function CardCreatorPanel() {
                     onClick={() => fileInput.current?.click()}
                     disabled={busy}
                     className="press flex items-center justify-center gap-1.5 rounded-xl text-xs font-700"
-                    style={{ ...fieldStyle, background: '#EEF1FE', color: 'var(--color-primary)', border: 'none' }}
+                    style={{ ...fieldStyle, background: 'var(--color-primary-light)', color: 'var(--color-primary)', border: 'none' }}
                   >
                     <Icon.image size={16} strokeWidth={2.2} aria-hidden="true" />
                     {busy ? 'Preparando…' : 'Enviar foto'}
@@ -187,7 +187,7 @@ export default function CardCreatorPanel() {
                 width: 40,
                 height: 40,
                 fontSize: 20,
-                background: emoji === pick ? '#EEF1FE' : '#F7F8FB',
+                background: emoji === pick ? 'var(--color-primary-light)' : 'var(--surface-sunken)',
                 border: emoji === pick ? '2px solid var(--color-primary)' : '1px solid var(--hairline)',
               }}
               aria-label={`Usar ${pick}`}
@@ -207,7 +207,7 @@ export default function CardCreatorPanel() {
                 setCategoryId(event.target.value);
                 setSubcategoryId(CUSTOM_SUBCATEGORY.id);
               }}
-              className="rounded-xl px-2 text-sm font-600 bg-white outline-none"
+              className="rounded-xl px-2 text-sm font-600 bg-surface outline-none"
               style={fieldStyle}
             >
               {vocabulary.categories.map((item) => (
@@ -222,7 +222,7 @@ export default function CardCreatorPanel() {
             <select
               value={subcategoryId}
               onChange={(event) => setSubcategoryId(event.target.value)}
-              className="rounded-xl px-2 text-sm font-600 bg-white outline-none"
+              className="rounded-xl px-2 text-sm font-600 bg-surface outline-none"
               style={fieldStyle}
             >
               <option value={CUSTOM_SUBCATEGORY.id}>
@@ -284,7 +284,7 @@ export default function CardCreatorPanel() {
           customCards.map((card) => (
             <div
               key={card.id}
-              className="flex items-center gap-3 bg-white rounded-2xl px-3 py-2.5"
+              className="flex items-center gap-3 bg-surface rounded-2xl px-3 py-2.5"
               style={{ border: '1px solid var(--hairline)' }}
             >
               <span

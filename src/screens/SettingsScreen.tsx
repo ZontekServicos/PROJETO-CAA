@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { usePreferences } from '../hooks/usePreferences';
 import { setPreference } from '../services/preferences';
-import { setVoicePitch, setVoiceRate, voiceLimits } from '../services/speechConfigurationService';
+import { setVoicePitch, setVoiceRate, setVoiceVolume, voiceLimits } from '../services/speechConfigurationService';
+import { setCardSize, setDarkMode, setHighContrast } from '../services/appearanceService';
+import type { CardSize } from '../types/storage';
 import { Icon, type LucideIcon } from '../ui/icons';
 import HoldToUnlock from '../components/HoldToUnlock';
 import CaregiverScreen from './CaregiverScreen';
@@ -9,7 +11,7 @@ import CaregiverScreen from './CaregiverScreen';
 interface SettingsItem {
   id: string;
   label: string;
-  type: 'toggle' | 'select' | 'slider';
+  type: 'toggle' | 'select' | 'slider' | 'card-size';
   options?: string[];
   /** Slider range; defaults to 0–100 step 1. */
   range?: { min: number; max: number; step: number };
@@ -20,9 +22,8 @@ const settingsGroups: { title: string; icon: LucideIcon; items: SettingsItem[] }
     title: 'Interface',
     icon: Icon.settings,
     items: [
-      { id: 'card-size', label: 'Tamanho dos cartões', type: 'select', options: ['Pequeno', 'Normal', 'Grande'] },
+      { id: 'card-size', label: 'Tamanho dos cartões', type: 'card-size' },
       { id: 'text-size', label: 'Tamanho do texto', type: 'select', options: ['Pequeno', 'Normal', 'Grande', 'Muito grande'] },
-      { id: 'cols', label: 'Cartões por linha', type: 'select', options: ['2', '3', '4'] },
       { id: 'dark-mode', label: 'Modo escuro', type: 'toggle' },
       { id: 'high-contrast', label: 'Alto contraste', type: 'toggle' },
     ],
@@ -35,7 +36,7 @@ const settingsGroups: { title: string; icon: LucideIcon; items: SettingsItem[] }
       { id: 'auto-read', label: 'Leitura automática', type: 'toggle' },
       { id: 'voice-speed', label: 'Velocidade da voz', type: 'slider', range: voiceLimits.rate },
       { id: 'voice-pitch', label: 'Tom da voz', type: 'slider', range: voiceLimits.pitch },
-      { id: 'volume', label: 'Volume', type: 'slider' },
+      { id: 'volume', label: 'Volume', type: 'slider', range: voiceLimits.volume },
     ],
   },
   {
@@ -49,6 +50,13 @@ const settingsGroups: { title: string; icon: LucideIcon; items: SettingsItem[] }
   },
 ];
 
+/** Each size also sets the cards per row (see index.css). */
+const CARD_SIZE_OPTIONS: { value: CardSize; label: string; detail: string }[] = [
+  { value: 'small', label: 'Pequeno', detail: '4 por linha' },
+  { value: 'medium', label: 'Médio', detail: '3 por linha' },
+  { value: 'large', label: 'Grande', detail: '2 por linha' },
+];
+
 const caregiverFeatures: { icon: LucideIcon; label: string; detail: string }[] = [
   { icon: Icon.favorite, label: 'Acesso rápido', detail: 'Escolha de 6 a 12 cartões urgentes do início' },
   { icon: Icon.drag, label: 'Organizar Principais', detail: 'Defina onde cada cartão fica' },
@@ -56,20 +64,13 @@ const caregiverFeatures: { icon: LucideIcon; label: string; detail: string }[] =
 ];
 
 interface ToggleState { [key: string]: boolean; }
-interface SliderState { [key: string]: number; }
 
 /** Device settings (accessibility, voice) and the caregiver area entry. */
 export default function SettingsScreen() {
   const [toggles, setToggles] = useState<ToggleState>({
     'auto-read': false,
-    'dark-mode': false,
-    'high-contrast': false,
     'confirm-select': false,
     animations: false,
-  });
-
-  const [sliders, setSliders] = useState<SliderState>({
-    volume: 80,
   });
 
   const [activeSection, setActiveSection] = useState<'settings' | 'caregiver'>('settings');
@@ -77,41 +78,39 @@ export default function SettingsScreen() {
 
   const prefs = usePreferences();
 
-  // Real, persisted preferences are read/written here; the remaining rows are
-  // still local placeholders for the caregiver area to build on.
-  const isToggleOn = (id: string) =>
-    id === 'speak-on-tap' ? prefs.speakOnTap : Boolean(toggles[id]);
+  // Persisted preferences (applied by appearanceService / speechConfigurationService
+  // the moment they change). Rows not listed here are still local placeholders.
+  const isToggleOn = (id: string) => {
+    if (id === 'speak-on-tap') return prefs.speakOnTap;
+    if (id === 'dark-mode') return prefs.darkMode;
+    if (id === 'high-contrast') return prefs.highContrast;
+    return Boolean(toggles[id]);
+  };
 
   const handleToggle = (id: string) => {
-    if (id === 'speak-on-tap') {
-      setPreference('speakOnTap', !prefs.speakOnTap);
-      return;
-    }
+    if (id === 'speak-on-tap') return setPreference('speakOnTap', !prefs.speakOnTap);
+    if (id === 'dark-mode') return setDarkMode(!prefs.darkMode);
+    if (id === 'high-contrast') return setHighContrast(!prefs.highContrast);
     setToggles((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  // Voice rate/pitch are persisted and applied by speechConfigurationService;
-  // volume is still a local placeholder.
   const sliderValue = (id: string) => {
     if (id === 'voice-speed') return prefs.voiceRate;
     if (id === 'voice-pitch') return prefs.voicePitch;
-    return sliders[id] ?? 0;
+    return prefs.voiceVolume;
   };
 
-  const sliderLabel = (id: string) =>
-    id === 'voice-speed' || id === 'voice-pitch'
-      ? `${Math.round(sliderValue(id) * 100)}%`
-      : `${sliderValue(id)}%`;
+  const sliderLabel = (id: string) => `${Math.round(sliderValue(id) * 100)}%`;
 
   const handleSlider = (id: string, value: number) => {
     if (id === 'voice-speed') return setVoiceRate(value);
     if (id === 'voice-pitch') return setVoicePitch(value);
-    setSliders((prev) => ({ ...prev, [id]: value }));
+    return setVoiceVolume(value);
   };
 
   return (
     <div className="flex flex-col h-full" style={{ background: 'var(--surface-sunken)' }}>
-      <div className="bg-white" style={{ borderBottom: '1px solid var(--hairline)' }}>
+      <div className="bg-surface" style={{ borderBottom: '1px solid var(--hairline)' }}>
         <div className="px-4 pt-5 pb-3">
           <h2 className="font-800" style={{ color: 'var(--ink)', fontSize: 20 }}>Ajustes</h2>
           <p className="text-sm mt-0.5" style={{ color: 'var(--ink-faint)', fontWeight: 500 }}>
@@ -149,7 +148,7 @@ export default function SettingsScreen() {
               return (
                 <div
                   key={group.title}
-                  className="bg-white rounded-2xl overflow-hidden"
+                  className="bg-surface rounded-2xl overflow-hidden"
                   style={{ border: '1px solid var(--hairline)' }}
                 >
                   <div className="flex items-center gap-2 px-4 py-3" style={{ borderBottom: '1px solid var(--hairline)' }}>
@@ -160,10 +159,10 @@ export default function SettingsScreen() {
                     {group.items.map((item, index) => (
                       <div
                         key={item.id}
-                        className="flex items-center gap-3 px-4 py-3.5"
+                        className="flex flex-wrap items-center gap-3 px-4 py-3.5"
                         style={{ borderTop: index === 0 ? 'none' : '1px solid var(--hairline)' }}
                       >
-                        <span className="flex-1 font-600 text-sm" style={{ color: '#374151' }}>{item.label}</span>
+                        <span className="flex-1 font-600 text-sm" style={{ color: 'var(--ink-soft)' }}>{item.label}</span>
                         {item.type === 'toggle' && (
                           <button
                             type="button"
@@ -172,7 +171,7 @@ export default function SettingsScreen() {
                             style={{
                               width: 46,
                               height: 27,
-                              background: isToggleOn(item.id) ? 'var(--color-primary)' : '#D5DAE3',
+                              background: isToggleOn(item.id) ? 'var(--color-primary)' : 'var(--switch-off)',
                             }}
                             aria-checked={isToggleOn(item.id)}
                             role="switch"
@@ -189,6 +188,31 @@ export default function SettingsScreen() {
                               }}
                             />
                           </button>
+                        )}
+                        {item.type === 'card-size' && (
+                          <div className="basis-full grid grid-cols-3 gap-1.5" role="radiogroup" aria-label={item.label}>
+                            {CARD_SIZE_OPTIONS.map((option) => {
+                              const active = prefs.cardSize === option.value;
+                              return (
+                                <button
+                                  key={option.value}
+                                  type="button"
+                                  role="radio"
+                                  aria-checked={active}
+                                  onClick={() => setCardSize(option.value)}
+                                  className="press flex flex-col items-center justify-center rounded-xl py-2"
+                                  style={{
+                                    minHeight: 52,
+                                    background: active ? 'var(--color-primary)' : 'var(--neutral-soft)',
+                                    color: active ? '#fff' : 'var(--ink-soft)',
+                                  }}
+                                >
+                                  <span className="text-sm font-800">{option.label}</span>
+                                  <span className="text-xs font-600" style={{ opacity: 0.85 }}>{option.detail}</span>
+                                </button>
+                              );
+                            })}
+                          </div>
                         )}
                         {item.type === 'select' && (
                           <span className="flex items-center gap-0.5 font-700 text-sm" style={{ color: 'var(--color-primary)' }}>
@@ -230,10 +254,10 @@ export default function SettingsScreen() {
               className="flex items-center gap-3 rounded-2xl px-4 py-3.5"
               style={{ background: '#FFF8EC', border: '1px solid #FCE4B6' }}
             >
-              <Icon.caregiver size={22} strokeWidth={2.2} style={{ color: '#B45309' }} aria-hidden="true" />
+              <Icon.caregiver size={22} strokeWidth={2.2} style={{ color: 'var(--warn-ink)' }} aria-hidden="true" />
               <div className="flex-1">
                 <p className="font-700 text-sm" style={{ color: '#92400E' }}>Área protegida</p>
-                <p className="text-xs font-500 mt-0.5" style={{ color: '#B45309' }}>
+                <p className="text-xs font-500 mt-0.5" style={{ color: 'var(--warn-ink)' }}>
                   Segure o botão por 2 segundos. Um toque rápido não abre, evitando mudanças acidentais.
                 </p>
               </div>
@@ -244,12 +268,12 @@ export default function SettingsScreen() {
               return (
                 <div
                   key={item.label}
-                  className="flex items-center gap-3 bg-white rounded-2xl px-4 py-3"
+                  className="flex items-center gap-3 bg-surface rounded-2xl px-4 py-3"
                   style={{ border: '1px solid var(--hairline)' }}
                 >
                   <div
                     className="flex items-center justify-center rounded-xl flex-shrink-0"
-                    style={{ width: 40, height: 40, background: '#EEF1FE', color: 'var(--color-primary)' }}
+                    style={{ width: 40, height: 40, background: 'var(--color-primary-light)', color: 'var(--color-primary)' }}
                   >
                     <RowIcon size={18} strokeWidth={2.2} aria-hidden="true" />
                   </div>

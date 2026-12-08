@@ -1,6 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
 @import 'tailwindcss';
 
+/* `dark:` utilities follow the app setting (class on <html>), not the OS. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: 'Nunito', sans-serif;
   --color-primary: #465FD8;
@@ -45,6 +48,142 @@
   --ease: cubic-bezier(0.2, 0, 0, 1);
 
   --tap: 44px;
+
+  /* Neutral fills and small inks that change with the theme */
+  --app-bg: #E8ECF8;
+  --neutral-soft: #F1F3F8;
+  --neutral-track: #EEF1F6;
+  --switch-off: #D5DAE3;
+  --primary-ink: #2B3A8C;
+  --amber-ink: #8A5A00;
+  --warn-ink: #B45309;
+  --anchor-bg: #FFFBF0;
+  /* Text placed on the pastel card colors: always dark, in every theme */
+  --on-pastel: #1E1E2E;
+
+  /* Card size (Ajustes → Tamanho dos cartões); medium = default */
+  --card-cols: 3;
+  --tile-cols: 3;
+  --card-min-h: 108px;
+  --card-disc: 52px;
+  --card-emoji: 30px;
+  --card-font: 13.5px;
+}
+
+:root[data-card-size="small"] {
+  --card-cols: 4;
+  --card-min-h: 90px;
+  --card-disc: 42px;
+  --card-emoji: 24px;
+  --card-font: 12px;
+}
+:root[data-card-size="large"] {
+  --card-cols: 2;
+  --tile-cols: 2;
+  --card-min-h: 150px;
+  --card-disc: 78px;
+  --card-emoji: 46px;
+  --card-font: 17px;
+}
+
+/* ============================================================
+   Dark mode: a comfortable dark blue-gray, light text.
+   ============================================================ */
+:root.dark {
+  --color-surface: #1B2030;
+  --color-background: #11141D;
+  --color-primary: #6A7FF0;
+  --color-primary-dark: #8494F5;
+  --color-primary-light: #262E52;
+  --surface: #1B2030;
+  --surface-sunken: #11141D;
+  --hairline: #2E3548;
+  --ink: #EEF1F7;
+  --ink-soft: #C5CBD8;
+  --ink-faint: #9AA3B6;
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 16px rgba(0, 0, 0, 0.35);
+  --shadow-raised: 0 2px 6px rgba(0, 0, 0, 0.45), 0 12px 28px rgba(0, 0, 0, 0.4);
+  --app-bg: #0B0D13;
+  --neutral-soft: #2A3142;
+  --neutral-track: #232A3A;
+  --switch-off: #475066;
+  --primary-ink: #C7D0FF;
+  --amber-ink: #F5C451;
+  --warn-ink: #FBBF24;
+  --anchor-bg: #2A2414;
+}
+
+/* ============================================================
+   High contrast (low vision): solid black frames, no shadows or
+   gradients, vivid primaries. Combines with dark mode (white frames).
+   ============================================================ */
+:root.hc {
+  --hairline: #000000;
+  --ink: #000000;
+  --ink-soft: #000000;
+  --ink-faint: #1A1A1A;
+  --shadow-soft: none;
+  --shadow-raised: none;
+  --color-primary: #0038E0;
+  --color-primary-dark: #002AB0;
+  --color-primary-light: #FFFFFF;
+  --color-speak: #007A33;
+  --color-speak-dark: #005C26;
+  --neutral-soft: #FFFFFF;
+  --neutral-track: #FFFFFF;
+  --switch-off: #6B6B6B;
+  --primary-ink: #000000;
+  --amber-ink: #000000;
+  --warn-ink: #000000;
+  --anchor-bg: #FFFFFF;
+  --hc-line: #000000;
+}
+:root.dark.hc {
+  --color-surface: #000000;
+  --color-background: #000000;
+  --color-primary: #4D7CFF;
+  --color-primary-light: #000000;
+  --surface: #000000;
+  --surface-sunken: #000000;
+  --hairline: #FFFFFF;
+  --ink: #FFFFFF;
+  --ink-soft: #FFFFFF;
+  --ink-faint: #E6E6E6;
+  --app-bg: #000000;
+  --neutral-soft: #000000;
+  --neutral-track: #000000;
+  --primary-ink: #FFFFFF;
+  --amber-ink: #FFD400;
+  --warn-ink: #FFD400;
+  --anchor-bg: #000000;
+  --hc-line: #FFFFFF;
+}
+/* Every control gets a solid frame; nothing else casts a shadow. */
+.hc *:not(button):not([data-drop-target]) {
+  box-shadow: none !important;
+}
+.hc * {
+  background-image: none !important;
+  text-shadow: none !important;
+}
+.hc button:not(:disabled) {
+  box-shadow: inset 0 0 0 2px var(--hc-line) !important;
+}
+/* :root raises specificity above `.dark .anchor-zone` (dark + contrast). */
+:root.hc .anchor-zone {
+  background: var(--surface);
+  border: 3px solid var(--hc-line);
+}
+.hc .anchor-card,
+.hc [data-category-tile] {
+  border: 3px solid var(--hc-line) !important;
+}
+.hc [data-category-tile] [data-tile-label] {
+  color: #000000 !important;
+}
+.hc .phrase-active::before {
+  background: #FFE600;
+  animation: none;
 }
 
 * {
@@ -83,7 +222,7 @@ html, body, #root {
 
 body {
   font-family: 'Nunito', sans-serif;
-  background: #E8ECF8;
+  background: var(--app-bg);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -294,6 +433,10 @@ body {
   background: linear-gradient(180deg, #FFF7E0 0%, #FFFBF0 100%);
   border: 2px solid #F5C451;
   border-radius: 22px;
+}
+.dark .anchor-zone {
+  background: linear-gradient(180deg, #2E2612 0%, #221D10 100%);
+  border-color: #8A6A1C;
 }
 .anchor-card {
   border: 2.5px solid #E9A800 !important;

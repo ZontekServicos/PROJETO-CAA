@@ -25,7 +25,7 @@ export default function PhraseBar({
 
   return (
     <div
-      className={`flex flex-col gap-2 px-3 pt-2.5 pb-2.5 bg-white transition-colors${
+      className={`flex flex-col gap-2 px-3 pt-2.5 pb-2.5 bg-surface transition-colors${
         isSpeaking ? ' phrase-active' : ''
       }`}
       style={{ borderBottom: '1px solid var(--hairline)' }}
@@ -58,7 +58,7 @@ export default function PhraseBar({
               ) : (
                 <span style={{ fontSize: 18 }}>{card.emoji}</span>
               )}
-              <span className="text-sm" style={{ color: 'var(--ink)', fontWeight: 700 }}>
+              <span className="text-sm" style={{ color: 'var(--on-pastel)', fontWeight: 700 }}>
                 {card.word}
               </span>
               <span
@@ -93,7 +93,7 @@ export default function PhraseBar({
           style={{
             width: 46,
             height: 46,
-            background: '#F1F3F8',
+            background: 'var(--neutral-soft)',
             color: 'var(--ink-soft)',
             opacity: hasCards ? 1 : 0.4,
           }}
@@ -110,7 +110,7 @@ export default function PhraseBar({
           style={{
             width: 46,
             height: 46,
-            background: '#F1F3F8',
+            background: 'var(--neutral-soft)',
             color: 'var(--ink-soft)',
             opacity: hasCards ? 1 : 0.4,
           }}
@@ -128,7 +128,7 @@ export default function PhraseBar({
           }`}
           style={{
             minHeight: 46,
-            background: hasCards ? (isSpeaking ? 'var(--color-speak-dark)' : 'var(--color-speak)') : '#CBD5E1',
+            background: hasCards ? (isSpeaking ? 'var(--color-speak-dark)' : 'var(--color-speak)') : 'var(--switch-off)',
             fontSize: 15,
             letterSpacing: 0.3,
             boxShadow: hasCards && !isSpeaking ? '0 4px 14px rgba(5,150,105,0.28)' : 'none',

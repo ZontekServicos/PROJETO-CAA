@@ -25,7 +25,7 @@ export default function App() {
           maxWidth: 430,
           minHeight: '100svh',
           height: '100svh',
-          background: '#F5F7FF',
+          background: 'var(--surface-sunken)',
           boxShadow: '0 0 60px rgba(0,0,0,0.5)',
         }}
       >

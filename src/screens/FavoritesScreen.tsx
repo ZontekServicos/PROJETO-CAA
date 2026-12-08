@@ -25,10 +25,10 @@ export default function FavoritesScreen() {
 
   return (
     <div className="flex flex-col h-full" style={{ background: 'var(--surface-sunken)' }}>
-      <div className="px-4 pt-5 pb-3 bg-white" style={{ borderBottom: '1px solid var(--hairline)' }}>
+      <div className="px-4 pt-5 pb-3 bg-surface" style={{ borderBottom: '1px solid var(--hairline)' }}>
         <h2 className="font-800" style={{ color: 'var(--ink)', fontSize: 20 }}>Favoritos</h2>
 
-        <div className="flex mt-3 rounded-xl p-1" style={{ background: '#EEF1F6' }}>
+        <div className="flex mt-3 rounded-xl p-1" style={{ background: 'var(--neutral-track)' }}>
           {([
             { id: 'favorites', label: 'Frases favoritas', icon: Icon.favorite },
             { id: 'used', label: 'Mais usados', icon: Icon.used },
@@ -71,7 +71,7 @@ export default function FavoritesScreen() {
               {favorites.map((favorite) => (
                 <div
                   key={favorite.id}
-                  className="flex items-center gap-3 bg-white rounded-2xl px-3 py-3"
+                  className="flex items-center gap-3 bg-surface rounded-2xl px-3 py-3"
                   style={{ border: '1px solid var(--hairline)', boxShadow: 'var(--shadow-soft)' }}
                 >
                   <button
@@ -82,7 +82,7 @@ export default function FavoritesScreen() {
                   >
                     <span
                       className="flex items-center justify-center rounded-xl flex-shrink-0"
-                      style={{ width: 48, height: 48, background: '#EEF1FE' }}
+                      style={{ width: 48, height: 48, background: 'var(--color-primary-light)' }}
                       aria-hidden="true"
                     >
                       <span style={{ fontSize: 26 }}>{favorite.emoji}</span>
@@ -100,7 +100,7 @@ export default function FavoritesScreen() {
                     type="button"
                     onClick={() => phraseService.removeFavorite(favorite.id)}
                     className="press flex items-center justify-center rounded-xl flex-shrink-0"
-                    style={{ width: 44, height: 44, background: '#F1F3F8', color: 'var(--ink-soft)' }}
+                    style={{ width: 44, height: 44, background: 'var(--neutral-soft)', color: 'var(--ink-soft)' }}
                     aria-label={`Remover dos favoritos: ${favorite.text}`}
                   >
                     <Icon.favoriteOff size={18} strokeWidth={2.2} aria-hidden="true" />
@@ -118,7 +118,7 @@ export default function FavoritesScreen() {
             </p>
           </div>
         ) : (
-          <div className="grid gap-2" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
+          <div className="grid gap-2" style={{ gridTemplateColumns: 'repeat(var(--card-cols), minmax(0, 1fr))' }}>
             {mostUsed.map((card) => (
               <button
                 key={card.id}

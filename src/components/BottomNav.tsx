@@ -16,7 +16,7 @@ const tabs: { id: Tab; label: string; icon: typeof Icon.home }[] = [
 export default function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
   return (
     <nav
-      className="flex items-stretch bg-white"
+      className="flex items-stretch bg-surface"
       style={{
         borderTop: '1px solid var(--hairline)',
         paddingBottom: 'env(safe-area-inset-bottom)',
