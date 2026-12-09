@@ -30,6 +30,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The icons are PNGs, which this repo stores in Git LFS: without this
+          # the site would publish LFS pointer files instead of images.
+          lfs: true
 
       - uses: pnpm/action-setup@v4
 
