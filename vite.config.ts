@@ -17,8 +17,11 @@ export default defineConfig({
     port: parseInt(process.env.PORT || "8443"),
     strictPort: true,
   },
+  // `pnpm start` (Railway): Railway sets PORT and serves the app on its own
+  // domain, which vite preview would otherwise reject as an unknown host.
   preview: {
     host: "0.0.0.0",
     port: parseInt(process.env.PORT || "8443"),
+    allowedHosts: true,
   },
 });
