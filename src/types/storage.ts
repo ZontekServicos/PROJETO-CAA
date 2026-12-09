@@ -71,6 +71,9 @@ export type CustomCardPatch = Partial<
 /**
  * A phrase spoken with FALAR. Kept only on this device (no account):
  * changing phone or browser starts from zero.
+ *
+ * Each phrase is its own storage entry (`caa.history:<id>`): recording is a
+ * single atomic write that cannot erase what another tab recorded.
  */
 export interface SpokenPhrase {
   id: string
@@ -84,12 +87,22 @@ export interface SpokenPhrase {
   spokenAt: string
 }
 
-/** Recent phrases, newest first. One document, id `recent`. */
+/**
+ * A phrase saved as favorite. Stored one per key, the key being the
+ * normalized text, so two tabs favoriting the same phrase write the same
+ * entry (no duplicates) and never overwrite each other's other favorites.
+ */
+export interface FavoritePhrase extends SpokenPhrase {
+  /** ISO date-time it was favorited (list order). */
+  savedAt: string
+}
+
+/** LEGACY (read only, for migration): the whole history in one document. */
 export interface PhraseHistory {
   entries: SpokenPhrase[]
 }
 
-/** Phrases saved as favorite. One document, id `default`. */
+/** LEGACY (read only, for migration): all favorites in one document. */
 export interface FavoritePhrases {
   items: SpokenPhrase[]
 }

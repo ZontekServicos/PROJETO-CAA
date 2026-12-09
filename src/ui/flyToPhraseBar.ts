@@ -55,15 +55,28 @@ export function flyToPhraseBar(source: Element | null | undefined, card: CAACard
   // A small upward arc reads as "thrown" rather than "slid".
   const arc = Math.min(-40, dy * 0.35)
 
-  const animation = flyer.animate(
-    [
-      { transform: "translate(0, 0) scale(1)", opacity: 1 },
-      { transform: `translate(${dx * 0.5}px, ${dy * 0.5 + arc}px) scale(${(1 + scale) / 2 + 0.1})`, opacity: 1, offset: 0.5 },
-      { transform: `translate(${dx}px, ${dy}px) scale(${scale})`, opacity: 0.2 },
-    ],
-    { duration: FLIGHT_MS, easing: "cubic-bezier(0.3, 0, 0.2, 1)" },
-  )
-  const cleanup = () => flyer.remove()
-  animation.onfinish = cleanup
-  animation.oncancel = cleanup
+  // The flyer must never outlive its flight: removed when the animation ends
+  // or is cancelled, if animate() throws (bad keyframe value, engine
+  // quirk), and by a fallback timer in case no event ever arrives.
+  const cleanup = () => {
+    window.clearTimeout(fallback)
+    flyer.remove()
+  }
+  const fallback = window.setTimeout(cleanup, FLIGHT_MS + 250)
+
+  try {
+    const animation = flyer.animate(
+      [
+        { transform: "translate(0, 0) scale(1)", opacity: 1 },
+        { transform: `translate(${dx * 0.5}px, ${dy * 0.5 + arc}px) scale(${(1 + scale) / 2 + 0.1})`, opacity: 1, offset: 0.5 },
+        { transform: `translate(${dx}px, ${dy}px) scale(${scale})`, opacity: 0.2 },
+      ],
+      { duration: FLIGHT_MS, easing: "cubic-bezier(0.3, 0, 0.2, 1)" },
+    )
+    animation.onfinish = cleanup
+    animation.oncancel = cleanup
+  } catch {
+    // Decorative only: the card was already added to the phrase.
+    cleanup()
+  }
 }

@@ -1,10 +1,13 @@
-import type { CustomCard, FavoritePhrases, HomeLayout, PhraseHistory, Preferences } from "../types/storage"
+import type { CustomCard, FavoritePhrase, HomeLayout, Preferences, SpokenPhrase } from "../types/storage"
 import { StorageRepository } from "./StorageRepository"
 import {
+  phraseKey,
   validateCustomCard,
+  validateFavoritePhrase,
   validateFavoritePhrases,
   validateHomeLayout,
   validatePhraseHistory,
+  validateSpokenPhrase,
   validatePreferences,
 } from "./schemas"
 import { browserStorageDriver, type PersistenceStatus } from "./storageDriver"
@@ -35,16 +38,20 @@ export const customCardRepository = new StorageRepository<CustomCard>({
   validate: validateCustomCard,
 })
 
-/** `caa.phrases.history:recent` */
-export const phraseHistoryRepository = new StorageRepository<PhraseHistory>({
-  namespace: "caa.phrases.history",
-  validate: validatePhraseHistory,
+/**
+ * `caa.history:<phrase id>`: one entry per spoken phrase. Writing a phrase
+ * never rewrites the others, so two tabs recording at the same time cannot
+ * erase each other's phrases.
+ */
+export const phraseHistoryRepository = new StorageRepository<SpokenPhrase>({
+  namespace: "caa.history",
+  validate: validateSpokenPhrase,
 })
 
-/** `caa.phrases.favorite:default` */
-export const favoritePhrasesRepository = new StorageRepository<FavoritePhrases>({
-  namespace: "caa.phrases.favorite",
-  validate: validateFavoritePhrases,
+/** `caa.favorites.phrases:<normalized text>`: one entry per favorite phrase. */
+export const favoritePhrasesRepository = new StorageRepository<FavoritePhrase>({
+  namespace: "caa.favorites.phrases",
+  validate: validateFavoritePhrase,
 })
 
 /**
@@ -68,6 +75,48 @@ function migrateLegacyKeys(): void {
 }
 
 migrateLegacyKeys()
+
+/**
+ * One-time migration of the single-document phrase storage (history
+ * `caa.phrases.history:recent`, favorites `caa.phrases.favorite:default`)
+ * to one entry per phrase. The old document is deleted only once every
+ * entry really reached the disk: with a full storage it stays, and the
+ * migration simply runs again on the next start.
+ */
+function migrateLegacyPhraseDocuments(): void {
+  const migrate = <T>(legacyKey: string, parse: (value: unknown) => T[] | null, write: (item: T) => void) => {
+    const raw = browserStorageDriver.getItem(legacyKey)
+    if (raw === null) return
+    let items: T[] | null = null
+    try {
+      items = parse(JSON.parse(raw))
+    } catch {
+      items = []
+    }
+    for (const item of items ?? []) write(item)
+    if (browserStorageDriver.getStatus().mode === "persistent") browserStorageDriver.removeItem(legacyKey)
+  }
+
+  migrate(
+    "caa.phrases.history:recent",
+    (value) => validatePhraseHistory(value)?.entries ?? null,
+    (entry) => {
+      if (!phraseHistoryRepository.has(entry.id)) phraseHistoryRepository.set(entry.id, entry)
+    },
+  )
+  migrate(
+    "caa.phrases.favorite:default",
+    (value) => validateFavoritePhrases(value)?.items ?? null,
+    (item) => {
+      const id = phraseKey(item.text)
+      if (!favoritePhrasesRepository.has(id)) {
+        favoritePhrasesRepository.set(id, { ...item, id, savedAt: item.spokenAt })
+      }
+    },
+  )
+}
+
+migrateLegacyPhraseDocuments()
 
 // Dev only: on hot reload this module is re-created; release the old
 // instances' window listeners instead of accumulating them.

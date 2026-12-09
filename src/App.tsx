@@ -5,7 +5,7 @@ import FavoritesScreen from './screens/FavoritesScreen';
 import HistoryScreen from './screens/HistoryScreen';
 import SettingsScreen from './screens/SettingsScreen';
 import BottomNav from './components/BottomNav';
-import StorageWarning from './components/StorageWarning';
+import StorageWarning, { StorageAlertDialog } from './components/StorageWarning';
 
 /**
  * Opens straight on the communication home: no splash, onboarding, login or
@@ -39,6 +39,7 @@ export default function App() {
           {activeTab === 'settings' && <SettingsScreen />}
         </main>
         <BottomNav activeTab={activeTab} onTabChange={setActiveTab} />
+        <StorageAlertDialog />
       </div>
     </div>
   );

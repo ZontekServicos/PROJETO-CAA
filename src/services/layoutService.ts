@@ -99,6 +99,28 @@ export class LayoutService {
     return this.layout
   }
 
+  /**
+   * The layout as stored RIGHT NOW (not the cache), used before every write.
+   * The layout is one document, so another tab may have changed it since
+   * this tab last read it; re-reading first and changing only the field
+   * being edited keeps the other tab's change (e.g. tab A reorders while
+   * tab B pins a card: both survive). If it changed, cached results are
+   * dropped so derived values (home order) are recomputed from it.
+   */
+  private latestLayout(): HomeLayout {
+    const stored = this.repository.get(LAYOUT_ID)
+    if (
+      stored &&
+      (!this.layout ||
+        !sameIds(stored.cardOrder, this.layout.cardOrder) ||
+        !sameIds(stored.favoriteCardIds, this.layout.favoriteCardIds))
+    ) {
+      this.layout = stored
+      this.fresh.clear()
+    }
+    return this.getLayout()
+  }
+
   /** Home cards in their saved positions, with `favorite` flags applied. */
   getHomeLayout = (): readonly CAACard[] => this.getCategoryCards(HOME_CATEGORY_ID)
 
@@ -140,6 +162,7 @@ export class LayoutService {
    */
   moveCard(cardId: string, toIndex: number): void {
     const id = this.vocabulary.resolveId(cardId)
+    this.latestLayout()
     const ids = this.getHomeLayout().map((card) => card.id)
     const from = ids.indexOf(id)
     if (from === -1) return
@@ -156,7 +179,7 @@ export class LayoutService {
     if (!this.vocabulary.getCard(id)) {
       throw new Error(`Cartão inexistente: ${cardId}`)
     }
-    const layout = this.getLayout()
+    const layout = this.latestLayout()
     const isFavorite = layout.favoriteCardIds.includes(id)
     const favoriteCardIds = isFavorite
       ? layout.favoriteCardIds.filter((item) => item !== id)
@@ -177,11 +200,11 @@ export class LayoutService {
       homeIds.has(id),
     )
     const requestedSet = new Set(requested)
+    const layout = this.latestLayout()
     const remaining = this.getHomeLayout()
       .map((card) => card.id)
       .filter((id) => !requestedSet.has(id))
 
-    const layout = this.getLayout()
     const cardOrder = [...requested, ...remaining]
     if (sameIds(cardOrder, layout.cardOrder)) return
     this.repository.set(LAYOUT_ID, { ...layout, cardOrder })
@@ -189,7 +212,7 @@ export class LayoutService {
 
   /** Drops a card from the saved order and the anchors (e.g. a deleted custom card). */
   forgetCard(cardId: string): void {
-    const layout = this.getLayout()
+    const layout = this.latestLayout()
     if (!layout.cardOrder.includes(cardId) && !layout.favoriteCardIds.includes(cardId)) return
     this.repository.set(LAYOUT_ID, {
       cardOrder: layout.cardOrder.filter((id) => id !== cardId),
@@ -199,7 +222,7 @@ export class LayoutService {
 
   /** Back to the vocabulary's default order. Favorites are kept. */
   resetCardOrder(): void {
-    const layout = this.getLayout()
+    const layout = this.latestLayout()
     if (layout.cardOrder.length === 0) return
     this.repository.set(LAYOUT_ID, { ...layout, cardOrder: [] })
   }

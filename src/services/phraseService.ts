@@ -1,25 +1,25 @@
 import type { CAACard } from "../types"
-import type { FavoritePhrases, PhraseHistory, SpokenPhrase } from "../types/storage"
+import type { FavoritePhrase, SpokenPhrase } from "../types/storage"
 import { favoritePhrasesRepository, phraseHistoryRepository, type StorageRepository } from "../repositories"
-import { HISTORY_LIMIT } from "../repositories/schemas"
+import { HISTORY_LIMIT, phraseKey } from "../repositories/schemas"
 import { buildPhrase } from "../utils/phrase"
 
 /**
  * Phrases the child actually spoke (FALAR) and the ones saved as favorite.
  * Everything lives on this device only: there is no account, so another
  * phone or browser starts from zero.
+ *
+ * Integrity across tabs: every phrase and every favorite is its own storage
+ * entry. Each change is ONE write of ONE key (add / delete), never a
+ * read-modify-write of a shared list, so two tabs acting at the same time
+ * cannot erase each other's data. Lists are rebuilt by reading the keys.
  */
 export interface PhrasesSnapshot {
-  /** Newest first. */
+  /** Newest first, at most HISTORY_LIMIT. */
   readonly history: readonly SpokenPhrase[]
-  readonly favorites: readonly SpokenPhrase[]
+  /** In the order they were favorited. */
+  readonly favorites: readonly FavoritePhrase[]
 }
-
-const HISTORY_ID = "recent"
-const FAVORITES_ID = "default"
-
-/** Same phrase regardless of case/spacing ("Eu quero água" = "eu  quero água"). */
-const phraseKey = (text: string) => text.trim().replace(/\s+/g, " ").toLocaleLowerCase("pt-BR")
 
 function createId(): string {
   const random =
@@ -29,7 +29,11 @@ function createId(): string {
   return `${Date.now().toString(36)}-${random}`
 }
 
-/** Cards used most often in the given phrases, most used first (ties: most recent first). */
+/** Newest first; ties (same millisecond, two tabs) broken by id. */
+const newestFirst = (a: SpokenPhrase, b: SpokenPhrase) =>
+  b.spokenAt.localeCompare(a.spokenAt) || b.id.localeCompare(a.id)
+
+/** Cards used most often in the given phrases, most used first. */
 export function mostUsedCardIds(history: readonly SpokenPhrase[], limit: number): string[] {
   const counts = new Map<string, number>()
   for (const entry of history) {
@@ -47,9 +51,10 @@ export class PhraseService {
   private readonly unsubscribers: ReadonlyArray<() => void>
 
   constructor(
-    private readonly historyRepository: StorageRepository<PhraseHistory>,
-    private readonly favoritesRepository: StorageRepository<FavoritePhrases>,
+    private readonly historyRepository: StorageRepository<SpokenPhrase>,
+    private readonly favoritesRepository: StorageRepository<FavoritePhrase>,
   ) {
+    // Also fires for writes made in other tabs (storage events).
     const invalidate = () => {
       this.snapshot = null
       this.listeners.forEach((listener) => listener())
@@ -61,8 +66,10 @@ export class PhraseService {
   getSnapshot = (): PhrasesSnapshot => {
     if (!this.snapshot) {
       this.snapshot = {
-        history: this.historyRepository.get(HISTORY_ID)?.entries ?? [],
-        favorites: this.favoritesRepository.get(FAVORITES_ID)?.items ?? [],
+        history: this.historyRepository.list().sort(newestFirst).slice(0, HISTORY_LIMIT),
+        favorites: this.favoritesRepository
+          .list()
+          .sort((a, b) => a.savedAt.localeCompare(b.savedAt) || a.id.localeCompare(b.id)),
       }
     }
     return this.snapshot
@@ -77,7 +84,7 @@ export class PhraseService {
 
   // ---- History -----------------------------------------------------------
 
-  /** Saves a phrase that was just spoken. Returns it, or null if empty. */
+  /** Saves a phrase that was just spoken (one new key). Returns it, or null if empty. */
   recordPhrase(cards: readonly CAACard[], spokenAt: Date = new Date()): SpokenPhrase | null {
     const text = buildPhrase(cards)
     if (!text) return null
@@ -88,44 +95,56 @@ export class PhraseService {
       emoji: cards[0]?.emoji ?? "💬",
       spokenAt: spokenAt.toISOString(),
     }
-    const entries = [entry, ...this.getSnapshot().history].slice(0, HISTORY_LIMIT)
-    this.historyRepository.set(HISTORY_ID, { entries })
+    this.historyRepository.set(entry.id, entry)
+    this.pruneHistory()
     return entry
   }
 
-  removeFromHistory(id: string): void {
-    const history = this.getSnapshot().history
-    const entries = history.filter((entry) => entry.id !== id)
-    if (entries.length !== history.length) this.historyRepository.set(HISTORY_ID, { entries })
+  /**
+   * Keeps the newest HISTORY_LIMIT phrases. Deleting a key twice (two tabs
+   * pruning at once) is harmless.
+   */
+  private pruneHistory(): void {
+    const all = this.historyRepository.list()
+    if (all.length <= HISTORY_LIMIT) return
+    all
+      .sort(newestFirst)
+      .slice(HISTORY_LIMIT)
+      .forEach((entry) => this.historyRepository.delete(entry.id))
   }
 
+  removeFromHistory(id: string): void {
+    this.historyRepository.delete(id)
+  }
+
+  /** Deletes the phrases that exist now; a phrase recorded meanwhile by another tab stays. */
   clearHistory(): void {
-    if (this.getSnapshot().history.length > 0) this.historyRepository.set(HISTORY_ID, { entries: [] })
+    this.historyRepository.clear()
   }
 
   // ---- Favorites ---------------------------------------------------------
 
   isFavorite(text: string): boolean {
-    const key = phraseKey(text)
-    return this.getSnapshot().favorites.some((item) => phraseKey(item.text) === key)
+    return this.favoritesRepository.has(phraseKey(text))
   }
 
-  /** Adds the phrase to favorites, or removes it if it is already there. */
+  /**
+   * Adds the phrase to favorites, or removes it if it is already there.
+   * The key is the normalized text: the same phrase favorited in two tabs is
+   * one entry, and other favorites are never touched.
+   */
   toggleFavorite(phrase: SpokenPhrase): boolean {
-    const key = phraseKey(phrase.text)
-    const favorites = this.getSnapshot().favorites
-    const exists = favorites.some((item) => phraseKey(item.text) === key)
-    const items = exists
-      ? favorites.filter((item) => phraseKey(item.text) !== key)
-      : [...favorites, { ...phrase, id: createId() }]
-    this.favoritesRepository.set(FAVORITES_ID, { items })
-    return !exists
+    const id = phraseKey(phrase.text)
+    if (this.favoritesRepository.has(id)) {
+      this.favoritesRepository.delete(id)
+      return false
+    }
+    this.favoritesRepository.set(id, { ...phrase, id, savedAt: new Date().toISOString() })
+    return true
   }
 
   removeFavorite(id: string): void {
-    const favorites = this.getSnapshot().favorites
-    const items = favorites.filter((item) => item.id !== id)
-    if (items.length !== favorites.length) this.favoritesRepository.set(FAVORITES_ID, { items })
+    this.favoritesRepository.delete(id)
   }
 
   /** Releases subscriptions (dev hot reload). */

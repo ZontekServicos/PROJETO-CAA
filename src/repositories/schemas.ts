@@ -1,4 +1,13 @@
-import type { CardSize, CustomCard, FavoritePhrases, HomeLayout, PhraseHistory, Preferences, SpokenPhrase } from "../types/storage"
+import type {
+  CardSize,
+  CustomCard,
+  FavoritePhrase,
+  FavoritePhrases,
+  HomeLayout,
+  PhraseHistory,
+  Preferences,
+  SpokenPhrase,
+} from "../types/storage"
 
 /**
  * Mandatory prefix of every custom card id. Static vocabulary ids may never
@@ -129,7 +138,7 @@ export function validateCustomCard(value: unknown): CustomCard | null {
 /** Newest phrases kept in the history (older ones are dropped). */
 export const HISTORY_LIMIT = 100
 
-function validateSpokenPhrase(value: unknown): SpokenPhrase | null {
+export function validateSpokenPhrase(value: unknown): SpokenPhrase | null {
   if (!isRecord(value)) return null
   const { id, text, spokenAt } = value
   if (!isNonEmptyString(id) || !isNonEmptyString(text) || !isNonEmptyString(spokenAt)) return null
@@ -148,11 +157,24 @@ const validPhrases = (value: unknown): SpokenPhrase[] =>
     ? value.map(validateSpokenPhrase).filter((phrase): phrase is SpokenPhrase => phrase !== null)
     : []
 
+/** Same phrase regardless of case/spacing: also the favorite's storage id. */
+export const phraseKey = (text: string): string =>
+  text.trim().replace(/\s+/g, " ").toLocaleLowerCase("pt-BR")
+
+export function validateFavoritePhrase(value: unknown): FavoritePhrase | null {
+  const phrase = validateSpokenPhrase(value)
+  if (!phrase || !isRecord(value)) return null
+  const savedAt = isNonEmptyString(value.savedAt) && !Number.isNaN(Date.parse(value.savedAt)) ? value.savedAt : phrase.spokenAt
+  return { ...phrase, id: phraseKey(phrase.text), savedAt }
+}
+
+/** LEGACY document (migration only). */
 export function validatePhraseHistory(value: unknown): PhraseHistory | null {
   if (!isRecord(value)) return null
   return { entries: validPhrases(value.entries).slice(0, HISTORY_LIMIT) }
 }
 
+/** LEGACY document (migration only). */
 export function validateFavoritePhrases(value: unknown): FavoritePhrases | null {
   if (!isRecord(value)) return null
   return { items: validPhrases(value.items) }
